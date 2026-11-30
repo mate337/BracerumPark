@@ -26,6 +26,8 @@
     "Cadastra Leads"); se vier, precisa ser válido. Telefone continua obrigatório.
     lp "cadastro" = /cadastro/, o cadastro rápido da equipe (nome, telefone, empresa, interesse):
     vai com módulo "Cadastro rápido" e tag "cadastro-rapido" em vez de "Landing page".
+    lp "site" = formulário que as 7 páginas do site abrem antes do WhatsApp (contato.js, 2026-11-30):
+    módulo "Site — WhatsApp", tag "site-whatsapp", mídia "site-whatsapp" quando não há utm.
     produtos: [..] (opcional, no lugar de produto) = mais de um interesse; vira idempreendimento em
     lista ([4, 7]) — o CV aceita lista de empreendimentos de interesse — e uma tag por produto.
   Saída: { ok:true, idlead } · { ok:false, erro } — a página mostra o WhatsApp como saída
@@ -87,8 +89,11 @@ function montar(b, v) {
 
   const campanha = last.utm_campaign || first.utm_campaign || '';
   const rapido = lp === 'cadastro';
+  const site = lp === 'site';
   const linhas = [
-    rapido ? `Cadastro rápido da equipe (${limpa(b.pagina, 200) || '/cadastro/'})` : `Landing page: ${lp} (${limpa(b.pagina, 200) || '-'})`,
+    rapido ? `Cadastro rápido da equipe (${limpa(b.pagina, 200) || '/cadastro/'})`
+      : site ? `Formulário do site antes do WhatsApp (${limpa(b.pagina, 200) || '/'})`
+        : `Landing page: ${lp} (${limpa(b.pagina, 200) || '-'})`,
     `Idioma: ${limpa(b.idioma, 5) || 'pt'}`,
     b.perfil && `Perfil: ${limpa(b.perfil)}`,
     b.interesse && `Interesse: ${limpa(b.interesse, 200)}`,
@@ -109,10 +114,12 @@ function montar(b, v) {
     telefone: v.tel,
     ...(v.ddi ? { telefone_ddi: v.ddi } : {}),
     origem: origem({ ...first, ...last }),
-    midia: slug(campanha || last.utm_source || `site-${lp}`) || `site-${lp}`,
-    conversao: limpa(`${rapido ? 'Cadastro rápido' : 'LP ' + lp}${b.interesse ? ' — ' + b.interesse : ''}`, 100),
-    modulo: rapido ? 'Cadastro rápido' : 'Landing page',
-    tags: (rapido ? ['cadastro-rapido', ...produtos] : ['landing-page', lp, ...produtos, limpa(b.idioma, 5) || 'pt']).filter(Boolean),
+    midia: slug(campanha || last.utm_source || (site ? 'site-whatsapp' : `site-${lp}`)) || `site-${lp}`,
+    conversao: limpa(`${rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : 'LP ' + lp}${b.interesse ? ' — ' + b.interesse : ''}`, 100),
+    modulo: rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : 'Landing page',
+    tags: (rapido ? ['cadastro-rapido', ...produtos]
+      : site ? ['site-whatsapp', ...produtos, limpa(b.idioma, 5) || 'pt']
+        : ['landing-page', lp, ...produtos, limpa(b.idioma, 5) || 'pt']).filter(Boolean),
     interacoes: [{ tipo: 'A', descricao: linhas.join('\n') }],
   };
   if (idemp) corpo.idempreendimento = idemp;

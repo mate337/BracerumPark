@@ -10,6 +10,21 @@ O site tem **7 páginas**: `index.html`, `tributacao.html`, `bracerum.html`, `ho
 maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à toa. Ele roda depois do
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
+### Formulário de contato antes do WhatsApp (2026-11-30)
+- **Todo link `wa.me` das 7 páginas** (botão flutuante `.wa-float`, rodapé da home, bloco Contato do `bracerum.html`)
+  abre primeiro um formulário (`contato.js`, `<dialog>` nativo, estilos `.ctf` no `style.css`): **área de interesse**
+  (Lote industrial · Residence · Loja no Outlet · Hotel e Convenções · Outro — pode marcar mais de um; hotel/resort/select
+  já abrem com a área da página marcada), **nome, WhatsApp (DDI + número)**, empresa e e-mail opcionais.
+- Ao enviar: o **WhatsApp do Park abre no próprio toque** com nome, empresa e interesse na mensagem, e o lead vai ao CV
+  por **`/api/lead` com `lp: "site"`** (keepalive — termina mesmo saindo da página): módulo/conversão "Site — WhatsApp",
+  tag `site-whatsapp`, mídia `site-whatsapp` sem utm, empreendimentos pelas áreas (4/7/9/3). Se o CV falhar, o lead fica
+  no log da função e a mensagem chega ao WhatsApp do mesmo jeito.
+- Quem já preencheu (`localStorage` **`bp-lead`**, 90 dias) vai direto ao WhatsApp, com "Sou {nome} e voltei ao site".
+  Clique com Ctrl/⌘ passa direto. Eventos: `contact_form_open`, `whatsapp_click` (origem `formulario_contato`), `generate_lead` (`lp: site`).
+- Textos PT/EN/ES dentro do `contato.js` (`tr()`), re-renderiza no `langchange`. `window.bpContato.open()` abre de qualquer botão.
+- **Não cobre:** o número escrito no rodapé (`tel:`) e o e-mail continuam visíveis; linktree, cartões, LPs e maquete
+  têm fluxos próprios. `style.css` em `?v=23`, `contato.js?v=1`. Teste: `tests/lead.test.js`.
+
 ### Contato único do Bracerum Park (2026-11-24)
 - **Saíram os contatos do Cleber e do Sydney do site** (pedido do cliente). Em todo lugar o contato agora é
   **Bracerum Park — WhatsApp +55 47 99136-8987 (`5547991368987`) · `bracerumpark@bracerum.com`**.
