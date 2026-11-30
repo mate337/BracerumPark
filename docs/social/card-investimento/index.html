@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Card Investimento Brasileiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;800&display=block" rel="stylesheet" />
+<style>
+  /* Card animado 1080×1920. Mesmo layout do card estático enviado (1125×2000), na escala 0,96. */
+  :root { --cream:#f7f8f3; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
+  body { font-family:"Google Sans Flex", "Google Sans", Helvetica, Arial, sans-serif; color:#fff; position:relative; -webkit-font-smoothing:antialiased; }
+
+  .foto { position:absolute; left:0; top:0; width:1080px; height:727px; overflow:hidden; }
+  .foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:62% 55%; will-change:transform; }
+
+  .linha { position:absolute; left:0; right:0; text-align:center; overflow:hidden; white-space:nowrap; padding:0 0 .14em; }
+  .linha > span { display:inline-block; will-change:transform, opacity; }
+  .peq { font-weight:400; letter-spacing:-.012em; }
+  .big { font-weight:800; color:var(--cream); letter-spacing:-.02em; }
+  .big i { font-style:normal; display:inline-block; text-align:center; }
+  .fonte { position:absolute; left:0; right:0; bottom:118px; text-align:center; font-size:26px; color:#8d8d88; letter-spacing:.01em; opacity:0; }
+</style>
+</head>
+<body>
+  <div class="foto"><img id="foto" src="foto-brasil.jpg" alt="" /></div>
+  <div id="linhas"></div>
+  <p class="fonte" id="fonte"></p>
+
+<script>
+// Duas redações: ?v=original (a do card enviado) ou ?v=corrigida (o que o dado do BCP diz de fato:
+// US$ 2,19 bi é o estoque acumulado de investimento brasileiro até o fim de 2025, o maior entre os estrangeiros).
+const V = new URLSearchParams(location.search).get('v') || 'original';
+const TEXTOS = {
+  original:  { cima: ['Em 2025 o Paraguai', 'recebeu mais de'], baixo: ['em capital brasileiro', 'investido.'], fonte: '' },
+  corrigida: { cima: ['Até 2025, o Brasil', 'investiu no Paraguai'], baixo: ['e se tornou o maior', 'investidor estrangeiro.'],
+               fonte: 'Fonte: Banco Central do Paraguai — estoque de investimento direto, 2025' },
+};
+const TX = TEXTOS[V];
+const VALOR = 2.19;
+
+// posições medidas no card original (topo da tinta e largura de referência, já na escala 1080)
+const AJUSTE = { n: 12, b: 15 };   // correção fina (px) de cada linha, medida contra o card original
+const LAYOUT = [
+  { id: 'c1', cls: 'peq', txt: TX.cima[0],  topo: 859 },
+  { id: 'c2', cls: 'peq', txt: TX.cima[1],  topo: 953 },
+  { id: 'n',  cls: 'big', txt: 'US$ 2,19',  topo: 1116, largura: 672 },
+  { id: 'b',  cls: 'big', txt: 'Bilhões',   topo: 1268 },
+  { id: 'd1', cls: 'peq', txt: TX.baixo[0], topo: 1520 },
+  { id: 'd2', cls: 'peq', txt: TX.baixo[1], topo: 1614 },
+];
+const box = document.getElementById('linhas');
+const L = {};
+for (const l of LAYOUT) {
+  const div = document.createElement('div');
+  div.className = 'linha ' + l.cls;
+  div.innerHTML = `<span>${l.txt}</span>`;
+  box.appendChild(div);
+  L[l.id] = { ...l, div, span: div.firstChild };
+}
+document.getElementById('fonte').textContent = TX.fonte;
+
+// tamanho: o texto pequeno no corpo do card ("recebeu mais de" = 576 px), o grande pela largura de "US$ 2,19"
+function medeLargura(el) { return el.getBoundingClientRect().width; }
+function ajusta() {
+  const ref = document.createElement('span');
+  ref.className = 'peq'; ref.style.cssText = 'position:absolute;visibility:hidden;font-size:100px;white-space:nowrap';
+  ref.textContent = 'recebeu mais de'; document.body.appendChild(ref);
+  const tamPeq = 100 * 576 / medeLargura(ref); ref.remove();
+  L.n.span.parentNode.style.fontSize = '100px';
+  const tamBig = 100 * L.n.largura / medeLargura(L.n.span);
+  // posiciona pela tinta: topo do glifo mais alto de cada linha no lugar medido
+  const cv = document.createElement('canvas').getContext('2d');
+  for (const l of Object.values(L)) {
+    const tam = l.cls === 'big' ? tamBig : tamPeq;
+    l.div.style.fontSize = tam + 'px';
+    l.div.style.lineHeight = '1.2';
+    const peso = l.cls === 'big' ? 800 : 400;
+    cv.font = `${peso} ${tam}px "Google Sans Flex"`;
+    const m = cv.measureText(l.txt.replace(/[$]/g, 'S'));       // o "$" passa da altura das maiúsculas
+    const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    const baseNaLinha = (tam * 1.2 - (asc + desc)) / 2 + asc;     // baseline dentro da caixa de linha
+    l.div.style.top = (l.topo + (AJUSTE[l.id] || 0) - (baseNaLinha - m.actualBoundingBoxAscent)) + 'px';
+  }
+  // contador: cada algarismo numa caixa com a largura do algarismo final — o número não treme ao contar
+  const final = fmt(VALOR);
+  L.n.span.textContent = 'US$ ';
+  CEL = [...final].map(ch => {
+    const e = document.createElement('i'); e.textContent = ch; L.n.span.appendChild(e);
+    return { e, w: e.getBoundingClientRect().width };
+  });
+  // largura de cada algarismo, para a caixa crescer quando o da vez é mais largo que o final
+  const prova = CEL[0].e;
+  for (const d of '0123456789') { prova.style.width = ''; prova.textContent = d; LARG[d] = prova.getBoundingClientRect().width; }
+  prova.textContent = final[0];
+  CEL.forEach(c => { c.e.style.width = c.w + 'px'; });
+}
+let CEL = [];
+const LARG = {};
+
+// ---------- animação ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const easeOut = (t, p = 3) => 1 - Math.pow(1 - t, p);
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const DURACAO = 9.0;
+const CONTA = [1.75, 4.35];        // a contagem vai de 0 a 2,19 nesse intervalo
+const fmt = v => v.toFixed(2).replace('.', ',');
+
+function sobe(l, t, ini, dur = 0.95) {          // a linha sobe de trás de uma máscara
+  const p = easeOut(clamp((t - ini) / dur), 4);
+  l.span.style.transform = `translateY(${(1 - p) * 105}%)`;
+  l.span.style.opacity = clamp(p * 1.6);
+}
+
+window.render = function (t) {
+  // foto: abre de cima para baixo e vai se aproximando devagar o vídeo todo
+  const ab = easeIO(clamp(t / 1.15));
+  document.querySelector('.foto').style.clipPath = `inset(0 0 ${(1 - ab) * 100}% 0)`;
+  const z = 1.22 - 0.14 * easeOut(clamp(t / 1.6)) - 0.08 * clamp(t / DURACAO);
+  document.getElementById('foto').style.transform = `scale(${z}) translateY(${(1 - ab) * -30}px)`;
+
+  sobe(L.c1, t, 0.55);
+  sobe(L.c2, t, 0.72);
+  sobe(L.n, t, 1.35, 1.0);
+  sobe(L.b, t, 1.6, 1.0);
+
+  // contagem: rápida no começo, desacelerando até parar no valor
+  const c = easeOut(clamp((t - CONTA[0]) / (CONTA[1] - CONTA[0])), 4);
+  const txt = fmt(Math.round(VALOR * c * 100) / 100);
+  CEL.forEach((c, i) => {
+    c.e.textContent = txt[i];
+    c.e.style.width = Math.max(c.w, LARG[txt[i]] || 0) + 'px';
+  });
+  // pulsação ao chegar no valor
+  const k = clamp((t - CONTA[1]) / 0.6);
+  const pulso = 1 + 0.06 * Math.sin(Math.PI * easeOut(k, 2)) * (k < 1 ? 1 : 0);
+  for (const id of ['n', 'b']) L[id].div.style.transform = `scale(${pulso})`;
+
+  sobe(L.d1, t, 4.55);
+  sobe(L.d2, t, 4.72);
+  const f = easeOut(clamp((t - 5.4) / 0.9));
+  const fonte = document.getElementById('fonte');
+  fonte.style.opacity = f;
+  fonte.style.transform = `translateY(${(1 - f) * 12}px)`;
+};
+window.DURACAO = DURACAO;
+window.pronto = (async () => {
+  await document.fonts.load('400 80px "Google Sans Flex"');
+  await document.fonts.load('800 180px "Google Sans Flex"');
+  await document.fonts.ready;
+  const im = document.getElementById('foto');
+  if (!im.complete) await new Promise(r => { im.onload = im.onerror = r; });
+  ajusta();
+  render(0);
+})();
+</script>
+</body>
+</html>
