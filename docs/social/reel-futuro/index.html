@@ -24,13 +24,12 @@
   /* ---------- carrossel ---------- */
   .stage { position:absolute; left:0; right:0; top:880px; height:700px; }
   .card { position:absolute; top:50%; left:0; overflow:hidden; background:#d9d1c0; will-change:transform, width, height; }
-  .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; will-change:opacity, transform; }
 
   /* ---------- legenda da atribuição ---------- */
   .cap { position:absolute; left:0; right:0; top:1600px; height:150px; text-align:center; }
   .cap__item { position:absolute; inset:0; opacity:0; }
   .cap__eyebrow { font-size:24px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--brown); margin-bottom:16px; }
-  .cap__eyebrow span { color:#9a8c70; font-weight:400; margin-right:14px; }
   .cap__text { font-family:"Noto Serif", serif; font-size:44px; line-height:1.15; }
 
   /* ---------- fecho ---------- */
@@ -66,128 +65,189 @@
 
 <script>
 const FOTOS = '../../../assets/web/fotos/';
-// foto, enquadramento (object-position), rótulo, atribuição
-const ITENS = [
-  ['park-aereo-rio',       '50% 50%', 'Cidade industrial', 'Uma cidade industrial no Mercosul'],
-  ['galpao-docas',         '22% 50%', 'Lotes industriais',  '614 lotes à venda, a partir de 1.250 m²'],
-  ['park-boulevard-aereo', '18% 50%', 'Regime de maquila',  'Produza e exporte pagando 1%'],
-  ['aero-pista-aerea',     '30% 50%', 'Aeroporto',          'Pista de pouso de 1.460 m'],
-  ['hangar-bracerum',      '58% 50%', 'Hangares',           'Hangares e heliponto no parque'],
-  ['hotel-cupula-dia',     '62% 50%', 'Bracerum Hotel',     'Hotel no mesmo endereço da fábrica'],
-  ['convencoes-auditorio', '50% 50%', 'Centro de Convenções','Auditório para 1.200 pessoas'],
-  ['resort-lago',          '60% 50%', 'Bracerum Residence', 'Casas e apartamentos para a sua equipe'],
-  ['portaria',             '62% 50%', 'Portaria',           'Acesso controlado, 24 horas'],
-  ['posto-caminhoes',      '40% 50%', 'Logística',          'Posto e apoio ao caminhoneiro'],
+// Um cartão por atributo: rótulo, frase e as fotos que se alternam dentro dele
+// ([arquivo, enquadramento]). Com uma foto só, o cartão fica estático.
+const TEMAS = [
+  ['Cidade industrial', 'Uma cidade industrial no Mercosul', [
+    ['park-aereo-rio', '50%'], ['park-boulevard-aereo-2', '30%'], ['vias-rotatoria', '50%'], ['vias-boulevard', '45%']]],
+  ['Lotes industriais', '614 lotes à venda, a partir de 1.250 m²', [
+    ['galpao-docas', '22%'], ['galpao-via', '62%'], ['galpao-portico-azul', '45%']]],
+  ['Regime de maquila', 'Produza e exporte pagando 1%', [
+    ['park-boulevard-aereo', '18%']]],
+  ['Aeroporto', 'Pista de pouso de 1.460 m', [
+    ['aero-pista-aerea', '30%'], ['aero-cabeceira', '50%'], ['aero-patio-jato', '74%']]],
+  ['Hangares', 'Hangares e heliponto no parque', [
+    ['hangar-bracerum', '58%'], ['hangar-interior', '38%']]],
+  ['Bracerum Hotel', 'Hotel no mesmo endereço da fábrica', [
+    ['hotel-cupula-dia', '62%'], ['hotel-fachada-varandas', '50%'], ['hotel-recepcao', '70%'], ['hotel-suite', '50%'], ['hotel-quarto', '55%']]],
+  ['Centro de Convenções', 'Auditório para 1.200 pessoas', [
+    ['convencoes-auditorio', '50%'], ['convencoes-foyer', '50%'], ['convencoes-galeria-2', '55%'], ['convencoes-auditorio-2', '50%'], ['convencoes-restaurante-noite', '50%']]],
+  ['Bracerum Residence', 'Casas e apartamentos para a sua equipe', [
+    ['resort-lago', '60%'], ['resort-casas-rua', '50%'], ['resort-casa', '42%'], ['amen-piscina-quincho', '62%'], ['amen-quadra', '50%']]],
+  ['Portaria', 'Acesso controlado, 24 horas', [
+    ['portaria', '62%']]],
+  ['Logística', 'Posto e apoio ao caminhoneiro', [
+    ['posto-caminhoes', '40%']]],
 ];
-const N = ITENS.length;
+const N = TEMAS.length;
 
 // ---------- tempos (s) ----------
-const T0 = 0.9;        // primeira foto chega ao centro
-const STEP = 1.25;     // uma foto a cada 1,25 s
-const MOVE = 0.55;     // dos quais 0,55 s de movimento
-const T_FADE = T0 + (N - 1) * STEP + 0.95;   // começa o fade para o preto
-const FADE = 0.8;
-const DURACAO = T_FADE + FADE + 4.6;
+const T0 = 2.4;          // primeiro tema no centro
+const STEP = 3.6;        // um tema a cada 3,6 s
+const A = 0.9;           // quanto a rolagem desacelera no centro (0 = velocidade constante, 1 = para)
+const T_FADE = T0 + (N - 1) * STEP + 1.1;   // começa o fade para o preto
+const FADE = 1.8;
+const DURACAO = T_FADE + FADE + 4.8;
 
-// ---------- geometria do carrossel ----------
-const W = 1080, GAP = 18;
-const WID = [640, 132, 92, 72, 60, 52];      // largura por distância ao centro
-const HEI = [700, 470, 420, 380, 350, 330];  // altura
+// troca de foto dentro do cartão: devagar nas cápsulas, mais viva quando o cartão abre no centro,
+// e cada cartão no seu próprio ritmo (nada troca ao mesmo tempo)
+const LADO_MIN = 2.3, LADO_VAR = 1.3;     // s por foto nas cápsulas
+const CENTRO_MIN = 1.05, CENTRO_VAR = 0.3; // s por foto no centro
+const DISSOLVE = 0.38;                     // fração de cada ciclo gasta no dissolve
+
+// ---------- utilidades ----------
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;   // easeInOutCubic
-const easeOut = t => 1 - Math.pow(1 - t, 3);
 const smooth = t => t * t * (3 - 2 * t);
-function prof(arr, d) {           // valor contínuo na distância d
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeIO = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+function rand(seed) {                       // mulberry32: mesmo vídeo a cada render
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+
+// ---------- geometria ----------
+const W = 1080, GAP = 18;
+const WID = [640, 132, 92, 72, 60, 52];
+const HEI = [700, 470, 420, 380, 350, 330];
+const PLATO = 0.14;                         // o cartão fica cheio um pouco antes e depois do centro
+function prof(arr, d) {
   d = Math.abs(d);
+  if (d < 1) return lerp(arr[0], arr[1], smooth(clamp((d - PLATO) / (1 - PLATO))));
   const i = Math.min(Math.floor(d), arr.length - 2);
   return lerp(arr[i], arr[i + 1], smooth(clamp(d - i)));
 }
-// distância acumulada do centro até a posição d (soma de meias larguras + vãos)
-const PASSO = WID.slice(0, -1).map((w, i) => (w + WID[i + 1]) / 2 + GAP);
-function posX(d) {
-  const s = Math.sign(d); d = Math.abs(d);
-  let x = 0, i = 0;
-  while (d >= 1 && i < PASSO.length) { x += PASSO[i]; d -= 1; i++; }
-  x += (PASSO[Math.min(i, PASSO.length - 1)]) * d;
-  return s * x;
+
+// rolagem contínua: nunca para, só desacelera quando um tema passa pelo centro
+function pos(t) {
+  const u = (t - T0) / STEP;
+  return u - (A / (2 * Math.PI)) * Math.sin(2 * Math.PI * u);
 }
 
-// cartões: a lista se repete para as cápsulas laterais nunca acabarem
-const VIS = 5, cards = [];
+// ---------- montagem ----------
+const VIS = 6, cards = [];
 const stage = document.getElementById('stage');
-for (let k = -VIS - 1; k < N + VIS + 1; k++) {
-  const it = ITENS[((k % N) + N) % N];
+for (let k = -VIS - 1; k < N + VIS + 2; k++) {
+  const tema = TEMAS[((k % N) + N) % N];
+  const r = rand(1000 + k * 7919);
   const el = document.createElement('div');
   el.className = 'card';
-  el.innerHTML = `<img src="${FOTOS}${it[0]}.jpg" style="object-position:${it[1]}" alt="">`;
+  el.innerHTML = tema[2].map(([f, x]) => `<img src="${FOTOS}${f}.jpg" style="object-position:${x} 50%" alt="">`).join('');
   stage.appendChild(el);
-  cards.push({ k, el });
+  cards.push({ k, el, imgs: [...el.children],
+    lado: LADO_MIN + r() * LADO_VAR,           // ritmo próprio
+    centro: CENTRO_MIN + r() * CENTRO_VAR,
+    fase: r() });                              // e ponto de partida próprio
+}
+// relógio de cada cartão: integra a velocidade de troca ao longo do vídeo (render(t) continua sem estado)
+const DT = 1 / 60;
+for (const c of cards) {
+  const n = Math.ceil(DURACAO / DT) + 2, tau = new Float32Array(n);
+  for (let j = 1; j < n; j++) {
+    const d = Math.abs(c.k - pos(j * DT));
+    const aberto = 1 - smooth(clamp((d - 0.1) / 0.5));
+    tau[j] = tau[j - 1] + DT * lerp(1 / c.lado, 1 / c.centro, aberto);
+  }
+  c.tau = t => { const x = clamp(t / DT, 0, tau.length - 1), j = Math.floor(x);
+    return j + 1 < tau.length ? lerp(tau[j], tau[j + 1], x - j) : tau[j]; };
 }
 const cap = document.getElementById('cap');
-const caps = ITENS.map((it, i) => {
+const caps = TEMAS.map(tema => {
   const el = document.createElement('div');
   el.className = 'cap__item';
-  el.innerHTML = `<p class="cap__eyebrow"><span>${String(i + 1).padStart(2, '0')}</span>${it[2]}</p><p class="cap__text">${it[3]}</p>`;
+  el.innerHTML = `<p class="cap__eyebrow">${tema[0]}</p><p class="cap__text">${tema[1]}</p>`;
   cap.appendChild(el);
   return el;
 });
 
-// posição do carrossel (índice contínuo no centro) no tempo t
-function pos(t) {
-  if (t <= T0) return 0;
-  const u = (t - T0) / STEP, i = Math.floor(u), f = (u - i) * STEP;
-  const hold = STEP - MOVE;
-  return Math.min(N - 1, i + (f < hold ? 0 : ease((f - hold) / MOVE)));   // para na última foto
-}
 const $ = id => document.getElementById(id);
-function rise(el, t, start, dur = .7, dy = 40) {
+function rise(el, t, start, dur = 1.2, dy = 36) {
   const p = easeOut(clamp((t - start) / dur));
   el.style.opacity = p;
   el.style.transform = `translateY(${(1 - p) * dy}px)`;
 }
 
+function fotos(c, t, d) {
+  const n = c.imgs.length;
+  const zoomLado = 0.07 * clamp(Math.abs(d));       // nas cápsulas a foto fica um pouco mais perto
+  if (n === 1) {
+    c.imgs[0].style.opacity = 1;
+    c.imgs[0].style.transform = `scale(${1.04 + zoomLado - 0.03 * clamp(t / DURACAO)})`;
+    return;
+  }
+  const u = c.tau(t) + c.fase * n;
+  const i = Math.floor(u), f = u - i;
+  const cur = ((i % n) + n) % n, nxt = (cur + 1) % n;
+  const a = smooth(clamp((f - (1 - DISSOLVE)) / DISSOLVE));
+  c.imgs.forEach((im, j) => {
+    let op = 0, z = 0, vida = 0;
+    if (j === cur) { op = 1; z = 1; vida = f; }
+    else if (j === nxt && a > 0) { op = a; z = 2; vida = f - 1; }
+    im.style.opacity = op;
+    im.style.zIndex = z;
+    if (op > 0) im.style.transform = `scale(${1.08 - 0.06 * clamp((vida + 1) / 2) + zoomLado})`;  // aproximação lenta
+  });
+}
+
 window.render = function (t) {
   // cabeçalho
-  rise($('mark'), t, 0.0);
-  rise($('brand'), t, 0.10);
-  rise($('headline'), t, 0.20, .8, 50);
-  rise($('sub'), t, 0.34);
+  rise($('mark'), t, 0.15);
+  rise($('brand'), t, 0.4);
+  rise($('headline'), t, 0.65, 1.4, 44);
+  rise($('sub'), t, 1.0);
 
   // carrossel
   const p = pos(t);
-  const entra = easeOut(clamp((t - 0.15) / 0.9));
+  const entra = easeIO(clamp((t - 0.5) / 1.8));
   stage.style.opacity = entra;
-  stage.style.transform = `translateY(${(1 - entra) * 80}px)`;
+  stage.style.transform = `translateY(${(1 - entra) * 70}px)`;
+
+  // encadeia os cartões a partir do par que está em volta do centro
+  const i0 = Math.floor(p), f = p - i0;
+  const geo = new Map();
+  for (const c of cards) { const d = c.k - p; geo.set(c.k, { d, w: prof(WID, d), h: prof(HEI, d) }); }
+  const g0 = geo.get(i0), g1 = geo.get(i0 + 1);
+  const x = new Map([[i0, W / 2 - f * (g0.w / 2 + GAP + g1.w / 2)]]);
+  for (let k = i0 + 1; geo.has(k); k++) x.set(k, x.get(k - 1) + geo.get(k - 1).w / 2 + GAP + geo.get(k).w / 2);
+  for (let k = i0 - 1; geo.has(k); k--) x.set(k, x.get(k + 1) - geo.get(k + 1).w / 2 - GAP - geo.get(k).w / 2);
+
   for (const c of cards) {
-    const d = c.k - p;
-    if (Math.abs(d) > VIS + .5) { c.el.style.display = 'none'; continue; }
+    const { d, w, h } = geo.get(c.k), cx = x.get(c.k);
+    if (cx + w / 2 < -40 || cx - w / 2 > W + 40) { c.el.style.display = 'none'; continue; }
     c.el.style.display = '';
-    const w = prof(WID, d), h = prof(HEI, d);
-    const x = W / 2 + posX(d) - w / 2;
-    const r = Math.min(w / 2, lerp(58, w / 2, clamp(Math.abs(d))));   // quadrado arredondado → cápsula
+    const r = Math.min(w / 2, lerp(58, w / 2, clamp((Math.abs(d) - PLATO) / (1 - PLATO))));
     c.el.style.width = w + 'px';
     c.el.style.height = h + 'px';
     c.el.style.borderRadius = r + 'px';
-    c.el.style.transform = `translate(${x}px, ${-h / 2}px)`;
+    c.el.style.transform = `translate(${cx - w / 2}px, ${-h / 2}px)`;
     c.el.style.zIndex = 100 - Math.round(Math.abs(d) * 10);
+    fotos(c, t, d);
   }
 
-  // legenda da foto do centro
+  // legenda do tema do centro, acompanhando a rolagem
   caps.forEach((el, i) => {
-    const d = Math.abs(i - p);
-    const a = clamp(1 - d * 2.6);
-    el.style.opacity = a * clamp((t - 0.5) / 0.5);
-    el.style.transform = `translateY(${(i - p) * -26}px)`;
+    const d = i - p;   // sem dar a volta: a legenda do primeiro tema não reaparece no fade
+    el.style.opacity = smooth(clamp(1.3 - Math.abs(d) * 2.9)) * clamp((t - 1.6) / 1.0);
+    el.style.transform = `translateX(${-d * 70}px)`;
   });
 
   // fade para o preto + fecho
   $('black').style.opacity = smooth(clamp((t - T_FADE) / FADE));
-  const ends = $('end').children, base = T_FADE + FADE + 0.15;
-  [0, .18, .36, .6, .72].forEach((dt, i) => {
-    const q = easeOut(clamp((t - base - dt) / 1.0));
+  const ends = $('end').children, base = T_FADE + FADE - 0.2;
+  [0, .35, .7, 1.15, 1.4].forEach((dt, i) => {
+    const q = easeOut(clamp((t - base - dt) / 1.6));
     ends[i].style.opacity = q;
-    ends[i].style.transform = `translateY(${(1 - q) * 30}px)`;
+    ends[i].style.transform = `translateY(${(1 - q) * 28}px)`;
   });
 };
 window.DURACAO = DURACAO;
