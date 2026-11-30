@@ -3,52 +3,48 @@
 <head>
 <meta charset="utf-8" />
 <title>Reel Bracerum Park</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&display=block" rel="stylesheet" />
 <style>
-  :root { --ink:#0e0d0b; --paper:#f7f3ea; --sand:#cbb88f; --brown:#473315; }
+  /* Helvetica em tudo. Sem Helvetica instalada, a Nimbus Sans (clone da URW: apt install fonts-urw-base35). */
+  :root { --ink:#0e0d0b; --paper:#f7f3ea; --sand:#cbb88f; --brown:#473315;
+          --helv:Helvetica, "Nimbus Sans", "Nimbus Sans L", Arial, sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { width:1080px; height:1920px; overflow:hidden; background:var(--paper); }
-  body { font-family:"Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif; color:var(--ink); position:relative; -webkit-font-smoothing:antialiased; }
+  body { font-family:var(--helv); color:var(--ink); position:relative; -webkit-font-smoothing:antialiased; }
 
   /* ---------- cabeçalho fixo ---------- */
-  .head { position:absolute; left:0; right:0; top:250px; text-align:center; }
+  .head { position:absolute; left:0; right:0; top:240px; text-align:center; }
   .head > * { will-change:transform, opacity; }
-  .mark { display:block; width:150px; height:auto; margin:0 auto 46px; }
-  .brand { font-size:38px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:34px; }
-  .headline { font-family:"Noto Serif", serif; font-weight:400; font-size:74px; line-height:1.08; letter-spacing:-.015em; padding:0 70px; }
-  .headline em { font-style:italic; color:var(--brown); }
-  .sub { font-size:34px; line-height:1.36; color:#3b362d; margin-top:34px; padding:0 110px; }
+  .logo { display:block; width:236px; height:auto; margin:0 auto 52px; }
+  .headline { font-weight:400; font-size:72px; line-height:1.08; letter-spacing:-.03em; padding:0 70px; }
+  .headline em { font-style:normal; font-weight:700; color:var(--brown); }
+  .sub { font-size:33px; line-height:1.36; color:#3b362d; margin-top:30px; padding:0 110px; letter-spacing:-.005em; }
 
   /* ---------- carrossel ---------- */
-  .stage { position:absolute; left:0; right:0; top:880px; height:700px; }
+  .stage { position:absolute; left:0; right:0; top:900px; height:700px; }
   .card { position:absolute; top:50%; left:0; overflow:hidden; background:#d9d1c0; will-change:transform, width, height; }
   .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; will-change:opacity, transform; }
 
   /* ---------- legenda da atribuição ---------- */
-  .cap { position:absolute; left:0; right:0; top:1600px; height:150px; text-align:center; }
+  .cap { position:absolute; left:0; right:0; top:1615px; height:150px; text-align:center; }
   .cap__item { position:absolute; inset:0; opacity:0; }
-  .cap__eyebrow { font-size:24px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--brown); margin-bottom:16px; }
-  .cap__text { font-family:"Noto Serif", serif; font-size:44px; line-height:1.15; }
+  .cap__eyebrow { font-size:24px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--brown); margin-bottom:14px; }
+  .cap__text { font-size:42px; line-height:1.15; letter-spacing:-.02em; }
 
   /* ---------- fecho ---------- */
   .black { position:absolute; inset:0; background:#000; opacity:0; }
-  .end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding-bottom:60px; }
+  .end { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; padding-bottom:40px; }
   .end > * { opacity:0; will-change:transform, opacity; }
-  .end__mark { width:190px; margin-bottom:70px; }
-  .end__name { font-family:"Noto Serif", serif; font-size:112px; line-height:1; letter-spacing:-.02em; }
-  .end__place { font-size:32px; letter-spacing:.24em; text-transform:uppercase; color:var(--sand); margin-top:38px; }
-  .end__rule { width:90px; height:2px; background:rgba(255,255,255,.5); margin:76px 0 48px; }
-  .end__cta { font-family:"Noto Serif", serif; font-style:italic; font-size:52px; }
+  .end__logo { width:380px; height:auto; }
+  .end__place { font-size:31px; letter-spacing:.24em; text-transform:uppercase; color:var(--sand); margin-top:64px; }
+  .end__rule { width:90px; height:2px; background:rgba(255,255,255,.5); margin:72px 0 46px; }
+  .end__cta { font-size:48px; letter-spacing:-.02em; }
 </style>
 </head>
 <body>
   <header class="head">
-    <img class="mark" id="mark" src="../../../assets/FavIconPreto.svg" alt="" />
-    <p class="brand" id="brand">Bracerum Park</p>
-    <h1 class="headline" id="headline">O Futuro da sua Indústria no Paraguai <em>tem nome.</em></h1>
-    <p class="sub" id="sub">Acesse o link da bio e conheça a melhor oportunidade de investimento.</p>
+    <img class="logo" id="mark" src="logo-vertical-preta.svg" alt="Bracerum Park" />
+    <h1 class="headline" id="headline">O Futuro da sua Indústria<br />no Paraguai <em>tem nome.</em></h1>
+    <p class="sub" id="sub">Acesse o link da bio e conheça<br />a melhor oportunidade de investimento.</p>
   </header>
 
   <div class="stage" id="stage"></div>
@@ -56,8 +52,7 @@
 
   <div class="black" id="black"></div>
   <div class="end" id="end">
-    <img class="end__mark" src="../../../assets/FavIconBranco.svg" alt="" />
-    <p class="end__name">Bracerum Park</p>
+    <img class="end__logo" src="logo-vertical-branca.svg" alt="Bracerum Park" />
     <p class="end__place">Cidade Industrial – Villeta PY</p>
     <span class="end__rule"></span>
     <p class="end__cta">Acesse o link da bio.</p>
@@ -201,10 +196,9 @@ function fotos(c, t, d) {
 
 window.render = function (t) {
   // cabeçalho
-  rise($('mark'), t, 0.15);
-  rise($('brand'), t, 0.4);
-  rise($('headline'), t, 0.65, 1.4, 44);
-  rise($('sub'), t, 1.0);
+  rise($('mark'), t, 0.15, 1.4);
+  rise($('headline'), t, 0.55, 1.4, 44);
+  rise($('sub'), t, 0.95);
 
   // carrossel
   const p = pos(t);
@@ -244,13 +238,30 @@ window.render = function (t) {
   // fade para o preto + fecho
   $('black').style.opacity = smooth(clamp((t - T_FADE) / FADE));
   const ends = $('end').children, base = T_FADE + FADE - 0.2;
-  [0, .35, .7, 1.15, 1.4].forEach((dt, i) => {
+  [0, .55, .95, 1.2].forEach((dt, i) => {
     const q = easeOut(clamp((t - base - dt) / 1.6));
     ends[i].style.opacity = q;
     ends[i].style.transform = `translateY(${(1 - q) * 28}px)`;
   });
 };
 window.DURACAO = DURACAO;
+// momentos que a trilha usa: chegada de cada tema, passagens e trocas de foto no cartão do centro
+window.eventos = function () {
+  const trocas = [];
+  for (const c of cards) {
+    const n = c.imgs.length; if (n < 2) continue;
+    let antes = null;
+    for (let t = 0; t < T_FADE; t += DT) {
+      const u = c.tau(t) + c.fase * n, f = u - Math.floor(u), dentro = f > 1 - DISSOLVE;
+      const d = c.k - pos(t);
+      if (dentro && antes === false && Math.abs(d) < 0.32) trocas.push({ t: +t.toFixed(3), d: +d.toFixed(3) });
+      antes = dentro;
+    }
+  }
+  trocas.sort((a, b) => a.t - b.t);
+  const chegadas = TEMAS.map((_, k) => T0 + k * STEP);
+  return { T0, STEP, N, T_FADE, FADE, DURACAO, FECHO: T_FADE + FADE - 0.2, chegadas, trocas };
+};
 window.pronto = Promise.all([
   document.fonts.ready,
   ...[...document.images].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; })),
