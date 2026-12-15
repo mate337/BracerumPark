@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia — carrossel Paraguai 2027</title>
+<style>
+body{margin:0;background:#050504;color:#f7f3ea;font:14px/1.4 Helvetica,Arial,sans-serif;display:grid;place-items:center;min-height:100vh}
+.phone{width:min(420px,94vw)}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail video{flex:none;width:100%;aspect-ratio:4/5;scroll-snap-align:start;background:#0e0d0b;display:block}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+.dots i{width:6px;height:6px;background:#f7f3ea55}.dots i.on{background:#cbb88f}
+p{color:#f7f3ea88;text-align:center}
+</style></head><body>
+<div class="phone">
+  <div class="rail" id="rail"></div>
+  <div class="dots" id="dots"></div>
+  <p>Arraste para o lado. Cada vídeo toca em loop, como no Instagram.</p>
+</div>
+<script>
+const F=['01-capa','02-movimento','03-empresas','04-mercado','05-cadeia','06-vantagem','07-bracerum-park'];
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+const V=F.map((f,i)=>{const v=document.createElement('video');v.src='exports/'+f+'.mp4';v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';rail.appendChild(v);
+  const d=document.createElement('i');dots.appendChild(d);return v;});
+function cur(){return Math.round(rail.scrollLeft/rail.clientWidth);}
+let last=-1;function upd(){const c=cur();if(c===last)return;last=c;
+  V.forEach((v,i)=>{if(i===c){v.currentTime=0;v.play();}else v.pause();dots.children[i].className=i===c?'on':'';});}
+rail.addEventListener('scroll',()=>requestAnimationFrame(upd));upd();
+</script>
+</body></html>

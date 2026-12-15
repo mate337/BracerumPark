@@ -10,6 +10,13 @@ O site tem **7 páginas**: `index.html`, `tributacao.html`, `bracerum.html`, `ho
 maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à toa. Ele roda depois do
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
+### Carrossel Instagram "Paraguai 2027" (2026-12-15, só em `docs/`)
+- **`docs/instagram/carrossel-paraguai-2027/`**: 7 vídeos MP4 1080×1350 (`exports/`) + PNG estáticos, legenda, alt text e
+  fontes em `legenda.md`. Uma linha do tempo só em `carrossel.js` (`render(T)` determinístico); `render.js` (Playwright +
+  ffmpeg) grava cada slide — o último quadro de um é o primeiro do seguinte (match cut ao arrastar). Noto Serif local em `fonts/`.
+- Números conferidos na imprensa em 15/12; **Sudati saiu como "+US$ 200 mi"** (os US$ 215 mi eram do polo da Paracel);
+  **Karsten US$ 40 mi e Lupo R$ 30 mi não confirmados** — ver tabela no `legenda.md`. Não vai ao ar no site (fica em `docs/`).
+
 ### Formulário de contato antes do WhatsApp (2026-11-30)
 - **Todo link `wa.me` das 7 páginas** (botão flutuante `.wa-float`, rodapé da home, bloco Contato do `bracerum.html`)
   abre primeiro um formulário (`contato.js`, `<dialog>` nativo, estilos `.ctf` no `style.css`): **área de interesse**
