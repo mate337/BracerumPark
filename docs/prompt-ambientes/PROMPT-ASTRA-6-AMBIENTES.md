@@ -1,0 +1,629 @@
+# Prompts — fotos editoriais dos ambientes do Bracerum Park (ChatGPT Astra-6)
+
+Objetivo: imagens dos ambientes do parque — **galpões logísticos, apartamentos (Bracerum Residence),
+casas (Bracerum Resort) e shopping (Bracerum Outlet Premium e Bracerum Market)** — com a linguagem
+das seis referências enviadas pelo cliente em 2026-12-15: fotografia de arquitetura de revista
+(quatro posts AD100 e dois renders de torres residenciais), e não o render publicitário dos folders.
+
+A arquitetura continua a dos folders V3 (Park, Residence, Residence Casas e Business Center V03),
+que são o que o cliente já aprovou. Muda a forma de fotografar.
+
+## Como usar
+
+1. Abra uma conversa nova no ChatGPT (Astra-6) para cada imagem, ou pelo menos uma para cada
+   ambiente. Na mesma conversa, a imagem seguinte tende a copiar a anterior.
+2. Anexe a referência de arquitetura indicada no prompt (os arquivos `ref-*.jpg` desta pasta). Ela
+   segura a forma e os materiais do prédio. O prompt diz para **não** copiar o estilo de render dela.
+3. Se quiser, anexe também uma das fotos de estilo do cliente (as AD100). Antes, **recorte o logo
+   "AD100"**: gerador copia texto de referência para a imagem. A foto 4 (pavilhões entre folhas) e a 6
+   (torre à beira d'água) já não têm texto. Os prompts funcionam sem elas: o estilo está escrito.
+4. Cole o prompt inteiro (o bloco `text`) e envie.
+5. Confira com o **checklist** (seção 5). Para corrigir, use os **ajustes** (seção 4) na mesma
+   conversa, **um problema por vez**.
+6. Aprovada a imagem, peça a versão final no maior tamanho disponível.
+
+**Formato.** Os prompts pedem **vertical 4:5** (o formato das referências e do feed do Instagram).
+Se o Astra-6 não tiver 4:5, ele usa 2:3. Para site, folder ou capa de LP, cada prompt tem uma
+variação horizontal 3:2 na seção 4.
+
+---
+
+## 1. Leitura das referências
+
+### 1.1 Foto a foto
+
+**Foto 1 — varanda coberta com deck (AD100).**
+- **Enquadramento:** perspectiva de um ponto de fuga. O deck de madeira, o corrimão e a fileira de
+  pilares finos correm para o mesmo ponto e levam o olho até as espreguiçadeiras e a vista.
+- **Planos:** o forro de madeira escura ocupa o terço de cima e funciona como moldura. A pedra do
+  pilar segura a borda esquerda e os canteiros fecham a de baixo. A paisagem só aparece no recorte
+  claro do centro.
+- **Luz:** céu encoberto de manhã, difusa. O céu estoura quase em branco e o forro fica em sombra
+  com detalhe, sem contraluz duro. O deck está **molhado ou recém-oleado** e reflete o céu.
+- **Materiais:** forro de madeira em réguas, pilares de aço muito finos em grafite, corrimão de
+  cabos horizontais, pilar revestido de pedra escura em lâminas, deck em réguas estreitas.
+- **Paisagismo:** canteiro baixo, com pedrisco escuro, colado à passarela, com bananeiras,
+  helicônias e folhagens largas. A vegetação encosta na arquitetura.
+- **Humanização:** nenhuma pessoa. Duas espreguiçadeiras e uma mesinha lateral bastam.
+
+**Foto 2 — pergolado, balanço e piscina (AD100).**
+- **Enquadramento:** primeiro plano forte, uma poltrona cortada na borda inferior esquerda, perto
+  da câmera. O olho atravessa a piscina e chega à cama suspensa, no centro.
+- **Planos:** poltrona → piscina com reflexos → cama suspensa e piso de pedra → guarda-corpo e
+  jardim → mata e céu. São cinco camadas.
+- **Luz:** sol alto e duro, com nuvens cúmulo. O pergolado projeta sombras listradas no piso e a
+  água devolve o céu e as plantas.
+- **Materiais:** vigas do pergolado claras, cordas de sisal, almofadas de linho cru, piso de pedra
+  calcária clara, vasos suspensos com jiboia caindo.
+- **Paisagismo:** trepadeiras pendentes, maciço tropical atrás do guarda-corpo, copas de árvore ao
+  fundo. Há flor vermelha (helicônia): no Bracerum Park ela vira branca ou amarela (regra da marca).
+- **Humanização:** só objetos (almofadas, poltrona, balanço). A vida está implícita.
+
+**Foto 3 — escada sob o ripado (AD100).**
+- **Enquadramento:** simetria central rigorosa, câmera no eixo e verticais retas. A escada desce, o
+  ripado do teto converge e, no fim, um pano de vidro com caixilho escuro mostra a mata.
+- **Luz:** fim de tarde, quente e lateral. O sol entra pelos vãos e desenha o piso. O túnel fica
+  escuro e o fundo claro.
+- **Materiais:** paleta escura e terrosa (madeira escura, reboco grafite e bronze, concreto),
+  floreiras embutidas nos muros.
+- **Paisagismo:** palmeiras e folhagens nas floreiras laterais, que fazem a transição da sombra
+  para a luz.
+- **Humanização:** nenhuma.
+
+**Foto 4 — pavilhões entre o jardim (AD100).**
+- **Enquadramento:** a foto é feita através da vegetação. Uma massa de folhas escura e desfocada
+  fecha o canto superior esquerdo e um galho atravessa o céu. A arquitetura fica no terço do meio,
+  meio escondida.
+- **Planos:** jardim denso e nítido embaixo → pavilhões de cobertura fina em balanço, com brises
+  verticais de madeira → árvore e céu.
+- **Luz:** manhã dourada e baixa. As bordas das lajes brilham e o resto fica em meia-luz.
+- **Arquitetura:** volumes baixos, beirais finíssimos e bem projetados, pilares delgados, ripado
+  vertical. A arquitetura parece **pousada no jardim**.
+- **Paisagismo:** camadas de alturas (forração, arbustos, folhagens grandes, árvore), com textura
+  e pouca flor.
+- **Humanização:** nenhuma. É a foto mais "revista" das seis.
+
+**Foto 5 — torre vista de baixo (render de lançamento).**
+- **Enquadramento:** câmera no chão apontada para cima (contra-plongée), com as verticais
+  convergindo **de propósito**. A torre é uma flecha no céu.
+- **Primeiro plano:** galhos e folhas fora de foco nas bordas, e **folhas caindo** em
+  movimento. É o que dá vida sem pôr gente.
+- **Luz:** sol baixo atrás das árvores, à direita, com uma estrela de luz pequena e real. O céu vai
+  do azul ao pêssego.
+- **Arquitetura:** embasamento com ripado vertical irregular (paramétrico) em madeira, torre com
+  aletas brancas verticais.
+- Os letreiros vermelhos da foto **não** entram aqui.
+
+**Foto 6 — torre à beira d'água (render de lançamento).**
+- **Enquadramento:** teleobjetiva vista da água. A água ocupa a metade de baixo, a torre fica no
+  terço direito e o horizonte é baixo. Muito espaço vazio (céu e água).
+- **Luz:** crepúsculo. Gradiente do azul-escuro ao dourado no horizonte e a fachada pegando a
+  última luz.
+- **Escala:** uma lancha pequena com rastro na água e casas baixas ao pé da torre.
+- **Arquitetura:** varandas com jardim vertical e lajes brancas curvas.
+- Morros e mar **não** existem em Villeta. O que se aproveita é a água parada em primeiro plano, o
+  horizonte baixo e a teleobjetiva.
+
+### 1.2 A gramática comum
+
+| | O que as seis fazem |
+|---|---|
+| **Fotografia** | Parece foto, não render: tripé, verticais corrigidas (exceto a contra-plongée intencional), profundidade de campo grande com primeiro plano desfocado, grão fino, leve vinheta, altas-luzes do céu que estouram de leve. |
+| **Luz** | Uma luz só por foto, e escolhida. Há quatro registros: **encoberto suave** (1), **sol alto e duro com sombras desenhadas** (2), **luz baixa dourada e lateral** (3, 4) e **crepúsculo/contraluz** (5, 6). Nada de "tudo iluminado". |
+| **Enquadramento** | **Fragmento** em vez do prédio inteiro. Linhas que conduzem (deck, ripado, escada, pilares), simetria ou ponto de fuga único. Formato vertical. |
+| **Planos** | Três a cinco camadas, sempre com primeiro plano (folhas, móvel, água), arquitetura nítida no meio e paisagem/céu no fundo. |
+| **Moldura** | O próprio lugar emoldura a foto: forro, pergolado, copa de árvore, galho. |
+| **Materiais** | Madeira cor de mel e madeira escura, pedra em lâminas, pedra calcária clara, concreto, aço grafite/bronze muito fino, linho, corda, vidro com caixilho escuro. Ritmo de elementos repetidos (pilares, ripas, cabos). |
+| **Paisagismo** | Tropical, denso e em camadas. Folhagem grande (bananeira, ave-do-paraíso, filodendro), trepadeiras pendentes, canteiros com pedrisco escuro. A vegetação encosta na arquitetura e às vezes passa por cima dela. |
+| **Humanização** | Quase sem gente. A vida aparece nos objetos (espreguiçadeira, almofada, balanço, poltrona, mesinha) e no movimento (folhas caindo, lancha). |
+| **Cor** | Contida: verdes oliva e sálvia, madeira, creme, grafite e céu claro. A saturação fica abaixo da de um folheto e a única cor forte é a da vegetação. |
+
+### 1.3 O que muda em relação aos renders dos folders
+
+| Folders V3 (hoje) | Referências (o que queremos) |
+|---|---|
+| Prédio inteiro, enquadrado de frente, tudo à mostra | Um trecho bem escolhido do prédio, com linhas que conduzem |
+| Pôr do sol dourado em quase todas as imagens | Uma luz escolhida por cena (encoberto, sol duro, dourado lateral, crepúsculo) |
+| Tudo nítido, tudo iluminado, céu azul saturado | Sombras profundas, céu claro e quase branco, cor contida |
+| Muita gente andando, carros, sacolas | Nenhuma ou uma pessoa; a vida está nos objetos |
+| Vegetação de enfeite nos canteiros | Vegetação em camadas, emoldurando e encostando na arquitetura |
+| Câmera na altura dos olhos, lente média | Câmera baixa, eixo central, contra-plongée ou teleobjetiva, conforme a cena |
+
+### 1.4 Como isso vira Bracerum Park
+
+- **Sem morro nem mar.** Villeta é planície, perto do rio Paraguai. O lugar dos morros da foto 1 e
+  do mar da 6 fica com **horizonte baixo e reto e céu grande**, linha de mata nativa, palmeiras
+  karanda'y e, onde houver água, o lago do condomínio ou a praia artificial.
+- **Flores sem vermelho.** A helicônia vermelha das fotos 1 e 2 vira helicônia só verde,
+  ave-do-paraíso branca (*Strelitzia nicolai*), lírio-da-paz, gengibre branco ou o amarelo do
+  lapacho (ipê-amarelo). Regra da marca: zero vermelho, laranja ou rosa.
+- **Humanização paraguaia, sem gente.** Uma **guampa de tereré** com bombilla e a térmica sobre a
+  mesa e uma **hamaca paraguaia** de algodão cru no lugar do balanço da foto 2. Nas cenas de água,
+  uma garça-branca. São coisas do lugar e não exigem pessoas.
+- **Vegetação local:** palmeira karanda'y e pindó, lapacho amarelo, timbó, mangueira, grama
+  esmeralda e capins nativos, mais o paisagismo tropical dos folders (bananeira ornamental,
+  filodendro, costela-de-adão, samambaia). Solo bege-acinzentado, não terra vermelha.
+
+---
+
+## 2. Referências anexas (nesta pasta)
+
+Recortadas dos folders V3 sem os títulos, logos e QR Codes. Ficaram só os letreiros dos prédios.
+
+| Arquivo | Usar em | O que segura |
+|---|---|---|
+| `ref-G-galpao-folder.jpg` | G1–G4 | Galpão Triple A: telha branca, pórtico em treliça azul, docas, muro de gabião com jardim, avenida |
+| `ref-A-torre-residence.jpg` | A1, A4, A5 | Torre do Residence: pilotis com garagem, reboco branco, faixas de pedra, painéis de tijolinho, pergolado na cobertura |
+| `ref-A-praia-artificial.jpg` | A2, A4 | A praia artificial entre as torres: areia, entrada gradual, pedras, espreguiçadeiras, ombrelone |
+| `ref-A-varanda-humanizacao.jpg` | A3, A6 | Materiais da varanda (ripado de madeira, banco, pedra) e o tom da humanização que o cliente aprovou |
+| `ref-C-casa-fachada.jpg` | C1–C5 | A casa do Resort: volumes em concreto/pedra texturizada, laje em balanço da garagem, ripado vertical escuro, guarda-corpo de vidro |
+| `ref-C-lago-deck.jpg` | C4 | O lago do condomínio com o deck circular de madeira |
+| `ref-C-clube-piscina.jpg` | C3 | Bar do clube: cobertura de madeira, balcão em pedra, piscina |
+| `ref-S-outlet-boulevard.jpg` | S1, S3 | O Outlet: pedra calcária creme, pilares de pedra, ripado de madeira, beirais forrados de madeira, vitrines altas |
+| `ref-S-outlet-entrada.jpg` | S2 | Pórtico de entrada do Outlet e o letreiro "BRACERUM OUTLET" |
+| `ref-S-market.jpg` | S4 | Bracerum Market: supermercado térreo, marquise escura, ripado, estacionamento arborizado |
+
+---
+
+## 3. Prompts
+
+Cada prompt é completo e pode ser colado sozinho numa conversa nova. O fim de cada um repete as
+regras de estilo, de lugar e de marca, porque são elas que impedem o gerador de voltar ao render
+de folheto.
+
+### 3.1 Galpões logísticos (Parque Industrial)
+
+**G1 — A doca depois da chuva** (gramática da foto 1). Anexar `ref-G-galpao-folder.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de um galpão logístico Triple A recém-construído no Bracerum Park, uma cidade industrial planejada em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a arquitetura aprovada do galpão: telha metálica trapezoidal branca, embasamento de concreto cinza, docas com portas seccionais e abrigos de doca pretos. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render publicitário dela, nem a luz, nem as pessoas.
+
+CENA: a fachada das docas, fotografada ao longo dela. Uma marquise metálica profunda, em balanço, cobre as docas. O forro dela é de chapa metálica clara com luminárias lineares embutidas, que correm em perspectiva. Embaixo, uma fileira de dez docas iguais se afasta da câmera até um ponto de fuga único. O pátio de concreto está molhado depois da chuva e reflete o céu e as docas. Há um único caminhão parado na terceira doca: cavalo branco sem marca e baú cinza-claro. Uma empilhadeira está parada junto a uma coluna.
+
+CÂMERA: lente de 24 mm, câmera baixa a 1,2 m do chão, verticais retas, f/8, tripé. Composição em perspectiva de um ponto: a marquise e a linha das docas convergem para o centro, onde a marquise termina e se abre o céu claro.
+
+LUZ: manhã encoberta logo depois da chuva, luz difusa e suave. O céu estoura quase em branco, a parte de baixo da marquise fica em sombra com detalhe e o chão brilha.
+
+PLANOS E PAISAGISMO: na borda esquerda, um canteiro baixo com pedrisco escuro, folhagens largas e helicônias verdes sem flor, levemente desfocado. No fim da perspectiva, uma palmeira karanda'y e um maciço de vegetação nativa. Ao fundo, campo plano.
+
+PESSOAS: no máximo uma, um operador de uniforme cinza-claro, pequeno, de costas, andando longe.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida e natural: brancos, cinzas, concreto, verdes oliva e céu claro. Sombras profundas com detalhe, altas-luzes do céu que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem céu azul intenso, sem halo, sem flare artificial, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana perto do rio Paraguai, clima subtropical. Nenhum morro, serra ou mar; horizonte baixo e reto. Solo bege-acinzentado, não terra vermelha.
+REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa, nenhum veículo, faixa ou sinalização vermelha ou laranja. Nenhum texto, logotipo, placa legível ou marca d'água.
+```
+
+**G2 — A fachada entre as folhas** (gramática da foto 4). Anexar `ref-G-galpao-folder.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de um galpão logístico Triple A no Bracerum Park, uma cidade industrial planejada em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a arquitetura aprovada: galpão de telha metálica trapezoidal branca, bloco de escritórios com pele de vidro e caixilhos escuros e um pórtico de entrada em treliça metálica azul-institucional, além do muro de gabião de pedra com jardim tropical na calçada. Mantenha essa arquitetura, o pórtico azul e o muro de gabião. Não copie o estilo de render, a luz nem as pessoas.
+
+CENA: a frente do galpão, vista do outro lado da avenida, através da vegetação. O pórtico azul e o bloco de escritórios ficam no terço do meio da imagem, meio encobertos pelas plantas. A arquitetura parece pousada no jardim.
+
+CÂMERA: lente de 35 mm, altura dos olhos, verticais retas, f/8. Composição em camadas, fotografada através da vegetação.
+
+PLANOS:
+1. Primeiro plano: uma massa escura e desfocada de folhas de mangueira fecha o canto superior esquerdo, e um galho atravessa parte do céu.
+2. Embaixo, nítido: o muro de gabião de pedras cinza-bege e, sobre ele, um canteiro em camadas com filodendros, ave-do-paraíso branca, capim-do-texas verde e samambaias.
+3. Meio: o pórtico azul, a fachada de vidro e a telha branca do galpão, com o ritmo das nervuras da telha marcado pela luz rasante.
+4. Fundo: duas palmeiras karanda'y e um céu claro, com nuvens leves e esparsas.
+
+LUZ: manhã cedo, sol baixo e dourado vindo da esquerda, rasante sobre a telha. As bordas brilham e o resto fica em meia-luz quente.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida e natural: brancos, cinzas, o azul do pórtico, verdes oliva e sálvia, pedra bege. Sombras profundas com detalhe, altas-luzes que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem céu azul intenso, sem halo, sem flare artificial, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana perto do rio Paraguai, clima subtropical. Nenhum morro, serra ou mar; horizonte baixo e reto. Solo bege-acinzentado, não terra vermelha.
+REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum texto, logotipo, placa legível ou marca d'água.
+```
+
+**G3 — Por dentro, em simetria** (gramática da foto 3). Anexar `ref-G-galpao-folder.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do interior de um galpão logístico Triple A, novo e vazio, no Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra o galpão por fora (telha metálica branca, docas pretas). Use-a só para manter os materiais. Não copie o estilo de render.
+
+CENA: o interior visto exatamente pelo eixo central. Pé-direito de 12 m, pórticos de aço cinza-grafite repetidos em ritmo até o fundo e faixas de telha translúcida no telhado, que fazem entrar a luz natural em feixes suaves no ar levemente enevoado. O piso é de concreto polido cinza-claro, com faixas de demarcação brancas e reflexo suave. Dos dois lados há estantes porta-paletes altas, metade vazias e metade com paletes de caixas de papelão neutras e filme branco. No fundo, centralizado, um portão de doca totalmente aberto emoldura a luz de fora: uma palmeira karanda'y e o campo plano sob o céu claro.
+
+CÂMERA: lente de 24 mm tilt-shift, câmera no eixo exato, a 1,5 m do chão, verticais perfeitamente retas, f/8, tripé. Simetria rigorosa: o ponto de fuga fica no portão aberto.
+
+LUZ: dentro, luz natural fria e difusa das telhas translúcidas; fora, sol quente de fim de tarde. O túnel fica em meia-luz e o fundo claro e quente, como uma moldura de luz.
+
+PESSOAS: nenhuma. No máximo uma empilhadeira parada, pequena, no meio do caminho.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: cinzas, grafite, concreto, papelão neutro e um pouco de verde no fundo. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície plana; o que se vê pelo portão é campo plano, sem morro nem mar.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum palete, caixa, faixa ou equipamento vermelho, laranja ou amarelo-ovo. Nenhum texto, logotipo, placa legível ou marca d'água.
+```
+
+**G4 — Sombra de palmeira na telha** (detalhe, para redes sociais). Anexar `ref-G-galpao-folder.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto de detalhe de arquitetura, minimalista e editorial, de um galpão logístico novo no Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra o galpão aprovado (telha metálica trapezoidal branca, embasamento de concreto cinza). Mantenha os materiais e não copie o estilo de render.
+
+CENA: a quina do galpão, vista de perto. Dois terços da imagem são a parede de telha metálica branca, com as nervuras verticais bem marcadas. Sobre ela, a sombra nítida e grande do leque de uma palmeira karanda'y, projetada pelo sol baixo. Na faixa de cima, a borda reta da platibanda contra um céu azul-claro limpo. Na base, o embasamento de concreto cinza e um canteiro estreito de capim nativo verde-palha com pedrisco escuro.
+
+CÂMERA: teleobjetiva de 85 mm, frontal à parede, verticais perfeitamente retas, f/8. Composição limpa, com muito espaço vazio e geometria pura: as linhas verticais da telha contra o desenho orgânico da sombra.
+
+LUZ: fim de tarde, sol baixo e lateral, luz quente sobre o branco e sombra nítida e azulada.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão. Cor contida: branco quente, cinza, sombra azulada, verde-palha. Grão fino de filme. Sem HDR, sem saturação, sem aspecto de CGI.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+### 3.2 Apartamentos (Bracerum Residence)
+
+Dados dos folders: 67 torres e 1.452 apartamentos de 1, 2 e 3 quartos (48–97 m²), mais as
+coberturas duplex de 194 m² com terraço gourmet e pergolado. Varanda com churrasqueira, ar-condicionado
+split, porcelanato e **praia artificial entre as torres**.
+
+**A1 — A torre vista de baixo** (gramática da foto 5). Anexar `ref-A-torre-residence.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de uma torre residencial do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a torre aprovada: pilotis com garagem no térreo, cinco andares de reboco branco com faixas verticais de pedra bege, varandas recuadas emolduradas por painéis de tijolinho aparente e guarda-corpos metálicos escuros, e um pergolado de madeira com plantas na cobertura. Mantenha essa arquitetura e esses materiais. O tijolinho deve ter um tom terroso, caramelo-escuro (não laranja). Não copie o estilo de render.
+
+CENA: a quina da torre, vista do jardim, de baixo para cima. A torre sobe na diagonal como uma flecha no céu e o ritmo das varandas se repete até o pergolado da cobertura, de onde caem plantas pendentes.
+
+CÂMERA: grande-angular de 16 mm, câmera no chão apontada para cima (contra-plongée). As verticais convergem de propósito. f/8.
+
+PRIMEIRO PLANO: galhos de um lapacho amarelo (ipê-amarelo) entram pelas bordas, fora de foco, e algumas flores amarelas caem pelo ar, levemente borradas pelo movimento. É o que dá vida à imagem.
+
+LUZ: fim de tarde dourado. O sol está quase escondido atrás da quina da torre, à direita, e produz uma pequena estrela de luz real na borda, sem flare exagerado. A fachada do lado da luz fica dourada e a outra em sombra azulada. O céu vai do azul-claro ao pêssego suave.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: branco quente, pedra bege, tijolo terroso, madeira, amarelo do lapacho, céu claro. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície plana, clima subtropical. Nenhum morro, serra ou mar.
+REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa, nenhum letreiro. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A2 — A varanda gourmet de frente para a praia** (gramática da foto 2). Anexar `ref-A-praia-artificial.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da varanda gourmet de um apartamento no 3º andar do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a praia artificial do condomínio, que fica entre as torres: areia clara com entrada gradual na água verde-turquesa, pedras arredondadas, espreguiçadeiras de madeira e ombrelones creme no meio de um jardim tropical. É ela que se vê lá embaixo, da varanda. Não copie o estilo de render.
+
+CENA E PLANOS:
+1. Primeiro plano, cortado na borda inferior esquerda e levemente desfocado: uma poltrona de madeira com almofada de linho cru.
+2. A varanda: piso de porcelanato claro, ripado de madeira cor de mel numa parede lateral e uma churrasqueira embutida revestida de pedra bege. Uma hamaca paraguaya de algodão cru, com franjas, está pendurada na diagonal entre dois ganchos. Numa mesinha de madeira, uma guampa de tereré com bombilla de metal e uma garrafa térmica.
+3. O guarda-corpo de vidro com perfil metálico escuro e, na quina, um vaso com jiboia caindo.
+4. Lá embaixo: a praia artificial vista de cima em diagonal, com a areia, a água e as espreguiçadeiras, entre palmeiras karanda'y e maciços tropicais.
+5. Fundo: a lateral de outra torre igual, parcialmente, e o horizonte plano com a linha da mata nativa sob o céu.
+
+CÂMERA: lente de 28 mm, de dentro da varanda, altura dos olhos sentado, verticais retas, f/8.
+
+LUZ: tarde de sol forte, com nuvens cúmulo brancas no céu azul-claro. A cobertura da varanda projeta uma sombra nítida no piso e a água brilha lá embaixo.
+
+PESSOAS: nenhuma. A vida está nos objetos: a hamaca, o tereré, a almofada amassada.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: linho, madeira, pedra bege, verde da vegetação, água verde-turquesa suave (não neon). Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar; a água é a piscina-praia do condomínio.
+REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa, nenhuma almofada, toalha ou ombrelone vermelho. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A3 — O terraço da cobertura** (gramática das fotos 1 e 2). Anexar `ref-A-varanda-humanizacao.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do terraço gourmet de uma cobertura duplex do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra os materiais aprovados do Residence: ripado vertical de madeira cor de mel, banco de madeira, parede de pedra clara e caixilhos escuros. Use os materiais. Não copie a pessoa nem o estilo de render.
+
+CENA: o terraço no último andar, visto de uma ponta à outra. Um pergolado de vigas de madeira cobre metade dele e as vigas desenham sombras listradas nítidas no piso de pedra clara. Das vigas caem trepadeiras pendentes (jiboia e filodendro). Embaixo do pergolado há uma mesa de jantar de madeira maciça para oito pessoas, com cadeiras de corda. Na parte aberta, duas espreguiçadeiras de madeira com almofadas de linho e floreiras de concreto com ave-do-paraíso branca e capins. O guarda-corpo é de vidro com perfil escuro.
+
+CÂMERA: lente de 24 mm, perspectiva de um ponto ao longo do terraço, verticais retas, f/8. O pergolado ocupa a parte de cima da imagem e emoldura a vista.
+
+FUNDO: a vista do alto sobre a copa das árvores do condomínio, outras torres baixas iguais e, longe, os telhados brancos dos galpões do parque industrial e o horizonte totalmente plano.
+
+LUZ: meio-dia de sol duro com nuvens cúmulo. Sombras listradas e nítidas do pergolado e céu azul-claro.
+
+PESSOAS: nenhuma. Sobre a mesa, uma guampa de tereré com a térmica e um livro aberto virado para baixo.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira, linho, pedra clara, verde, céu claro. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no horizonte.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A4 — A praia entre as torres, vista da água** (gramática da foto 6). Anexar `ref-A-praia-artificial.jpg` e `ref-A-torre-residence.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai, ao entardecer.
+
+IMAGENS ANEXADAS: (1) a praia artificial aprovada, com areia clara, entrada gradual na água, pedras arredondadas, espreguiçadeiras e ombrelones creme; (2) a torre residencial aprovada, com reboco branco, faixas de pedra bege, varandas com tijolinho terroso e pergolado na cobertura. Mantenha as duas arquiteturas. Não copie o estilo de render.
+
+CENA: a praia artificial vista do lado oposto, com a câmera quase na superfície da água. A água parada ocupa a metade de baixo da imagem, como um espelho, refletindo o céu e as torres. Depois dela vêm a faixa de areia clara com duas espreguiçadeiras e um ombrelone fechado, pedras e maciços tropicais com palmeiras karanda'y. Atrás, duas torres do Residence: uma no terço direito, inteira, e outra cortada na borda. As janelas começam a acender.
+
+CÂMERA: teleobjetiva de 70 mm, a 40 cm da água, o que comprime as torres e a praia. Horizonte baixo e muito espaço de céu e de água.
+
+LUZ: crepúsculo, dez minutos depois do pôr do sol. O céu vai de um azul profundo, em cima, a um dourado suave junto à linha das árvores. A fachada pega a última luz quente e as varandas mostram luz âmbar interna.
+
+ESCALA E VIDA: uma única pessoa, pequena, sentada na beira da areia com os pés na água, de costas. Ou, em vez dela, uma garça-branca parada na água rasa.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, dourado suave, branco quente, verde escuro e a água verde-azulada calma (não turquesa neon). Grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra, mar ou praia oceânica. A água é a piscina-praia do condomínio.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A5 — Chegada pelos pilotis** (gramática da foto 3). Anexar `ref-A-torre-residence.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da chegada a uma torre do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a torre aprovada, apoiada em pilotis com garagem no térreo. Mantenha os materiais (reboco branco, pedra bege, madeira e metal escuro). Não copie o estilo de render.
+
+CENA: o caminho de pedestres que atravessa o térreo sob a torre, visto exatamente pelo eixo. O teto baixo é forrado de ripado de madeira cor de mel, com as ripas correndo na direção do ponto de fuga. Dos dois lados há pilares de concreto aparente claro em ritmo e floreiras baixas embutidas com filodendros e samambaias. À direita, a porta de vidro do hall, com caixilho escuro e luz interna quente. O piso é de pedra clara com junta fina. No fim do túnel, a abertura emoldura o jardim ensolarado da praia artificial: palmeiras karanda'y e um brilho de água.
+
+CÂMERA: lente de 24 mm tilt-shift, no eixo exato, a 1,5 m do chão, simetria rigorosa, verticais retas, f/8.
+
+LUZ: fim de tarde. Um raio de sol baixo entra de lado e risca o piso. O túnel fica em meia-luz e o fundo claro e quente.
+
+PESSOAS: nenhuma. Uma bicicleta encostada num pilar é o único sinal de vida.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira, concreto claro, pedra, verde. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, número ou marca d'água.
+```
+
+**A6 — O apartamento por dentro** (interior). Anexar `ref-A-varanda-humanizacao.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de interiores de um apartamento de 2 quartos do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra os materiais aprovados (ripado de madeira cor de mel, pedra clara, caixilhos escuros) e o tom de humanização que o cliente gostou. Use os materiais. Não copie a pessoa nem o estilo de render.
+
+CENA: o living integrado visto da cozinha, em direção à varanda. O piso é de porcelanato grande, cinza-claro e fosco. Há um sofá de linho cru baixo, mesa de centro de madeira maciça, um tapete de lã natural, uma luminária de piso de papel de arroz e um vaso de cerâmica com um galho seco. A porta de correr de vidro, com perfil escuro e piso a teto, está toda aberta para a varanda, onde se vê a churrasqueira em pedra e o guarda-corpo de vidro. Lá fora, a copa das palmeiras e um pedaço da praia artificial. O ar-condicionado split é discreto, branco, na parede lateral.
+
+CÂMERA: lente de 24 mm, a 1,3 m do chão, verticais retas, f/8. Composição de um ponto, pelo eixo da sala até a varanda.
+
+LUZ: só luz natural, fim de tarde. O sol baixo entra pela varanda em faixas longas sobre o piso e o sofá; o fundo da sala fica em penumbra quente.
+
+PESSOAS: nenhuma. Sobre a mesa, uma guampa de tereré e um livro aberto; uma manta de algodão jogada no braço do sofá.
+
+ESTILO FOTOGRÁFICO: fotografia de interiores editorial, de revista de alto padrão. Cor contida: linho, madeira, cinza-claro, verde lá fora. Sombras com detalhe, grão fino de filme. Sem HDR, sem aspecto de CGI, sem decoração de catálogo.
+REGRAS: zero vermelho, laranja ou rosa (nenhuma almofada, objeto ou flor vermelha). Nenhum texto, logotipo, quadro com letras ou marca d'água.
+```
+
+### 3.3 Casas (Bracerum Resort, condomínio de casas)
+
+Dados dos folders: lotes a partir de 600 m², casas contemporâneas de dois pavimentos com living
+integrado, cozinha gourmet, piscina, deck e suítes; lago com deck circular, Bracerum Club e
+piscina-praia.
+
+**C1 — A fachada através das folhas** (gramática da foto 4). Anexar `ref-C-casa-fachada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de uma casa contemporânea do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a casa aprovada: dois pavimentos com volumes em concreto/pedra texturizada bege-acinzentada, uma laje em balanço profunda cobrindo a garagem, um painel alto de ripado vertical de madeira escura, guarda-corpo de vidro na varanda de cima, caixilhos escuros e um muro baixo de pedra. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render nem os carros.
+
+CENA: a casa vista da calçada do condomínio, através do jardim. O volume de cima e a laje em balanço ficam no terço do meio da imagem, meio encobertos pela vegetação, e a casa parece pousada no jardim.
+
+PLANOS:
+1. Primeiro plano: uma massa escura e desfocada de folhas de timbó fecha o canto superior esquerdo e um galho fino atravessa o céu.
+2. Embaixo, nítido: o jardim da frente em camadas — capins nativos, agaves, ave-do-paraíso branca, samambaias e o muro de pedra — com pedrisco claro.
+3. Meio: a casa, com a textura da parede revelada pela luz rasante e o ripado escuro.
+4. Fundo: copa de árvores e céu claro com poucas nuvens.
+
+CÂMERA: lente de 35 mm, altura dos olhos, verticais retas, f/8.
+
+LUZ: nascer do sol, luz dourada, baixa e lateral vinda da esquerda. A borda da laje brilha e o resto fica em meia-luz quente. A janela do living tem uma luz interna suave.
+
+PESSOAS: nenhuma. Nenhum carro, ou no máximo um carro cinza parcialmente visível sob a laje.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: bege-acinzentado, madeira escura, verdes oliva e sálvia, céu claro. Sombras com detalhe, altas-luzes que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem flare artificial, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana, clima subtropical. Nenhum morro, serra ou mar. Solo bege-acinzentado.
+REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum texto, logotipo, número de casa ou marca d'água.
+```
+
+**C2 — A varanda coberta depois da chuva** (gramática da foto 1). Anexar `ref-C-casa-fachada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da varanda de uma casa contemporânea do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a casa aprovada (volumes em concreto/pedra texturizada bege-acinzentada, ripado de madeira escura, laje em balanço, caixilhos escuros). Mantenha os materiais. Não copie o estilo de render.
+
+CENA: a varanda que corre ao longo da casa, de frente para a piscina e o jardim, vista de uma ponta. O deck é de réguas estreitas de cumaru, molhadas e brilhando depois da chuva. O forro é de réguas de madeira cor de mel. Pilares de aço bronze-escuro, muito finos, se repetem em ritmo à direita. À esquerda há uma parede revestida de pedra natural em lâminas cinza. No fim da varanda, duas espreguiçadeiras de madeira e uma mesinha lateral. Além delas, a borda da piscina e o jardim.
+
+CÂMERA: lente de 24 mm, altura dos olhos, verticais retas, f/8. Perspectiva de um ponto: deck, forro e pilares convergem para o fim da varanda.
+
+PLANOS: o forro escuro ocupa o terço de cima e emoldura a cena. À direita, colado ao deck, há um canteiro baixo com pedrisco escuro, bananeiras ornamentais, ave-do-paraíso branca, helicônias só verdes e costela-de-adão. No recorte claro do fundo aparecem o gramado, palmeiras karanda'y e o céu.
+
+LUZ: manhã encoberta logo depois da chuva, luz difusa e suave. O céu estoura quase em branco, o forro fica em sombra com detalhe e o deck reflete o céu.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira cor de mel, pedra cinza, bronze-escuro, verdes oliva, céu claro. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no fundo.
+REGRAS: zero vermelho, laranja ou rosa — nenhuma helicônia vermelha. Nenhum texto, logotipo ou marca d'água.
+```
+
+**C3 — Piscina, pergolado e hamaca** (gramática da foto 2). Anexar `ref-C-casa-fachada.jpg` e `ref-C-clube-piscina.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da área da piscina de uma casa do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai.
+
+IMAGENS ANEXADAS: (1) a casa aprovada (concreto/pedra texturizada bege-acinzentada, ripado de madeira escura, caixilhos escuros); (2) a cobertura de madeira e o balcão de pedra do clube, como referência dos materiais do pergolado. Mantenha os materiais. Não copie o estilo de render.
+
+CENA E PLANOS:
+1. Primeiro plano, cortado na borda inferior esquerda e perto da câmera: uma poltrona de madeira com almofada de linho cru, levemente desfocada.
+2. Uma piscina retangular de borda de pedra clara, com água calma que reflete o pergolado, as plantas e o céu.
+3. Do outro lado da piscina, sob um pergolado de vigas de madeira, uma hamaca paraguaya de algodão cru com franjas, pendurada, com duas almofadas de linho. O piso é de pedra calcária clara. Das vigas caem jiboias e filodendros em vasos suspensos.
+4. Ao fundo, o muro do lote coberto de vegetação, com bananeiras, ave-do-paraíso branca, palmeiras karanda'y e a copa de uma mangueira. Atrás do muro, só céu.
+
+CÂMERA: lente de 28 mm, altura dos olhos sentado, verticais retas, f/8.
+
+LUZ: tarde de sol forte com nuvens cúmulo brancas. O pergolado desenha sombras listradas nítidas no piso e a água brilha.
+
+PESSOAS: nenhuma. Numa mesinha ao lado da poltrona, uma guampa de tereré com bombilla e uma térmica.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: linho, madeira, pedra clara, verdes, água verde-azulada calma. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar atrás do muro.
+REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**C4 — O lago ao amanhecer** (gramática da foto 6). Anexar `ref-C-lago-deck.jpg` e `ref-C-casa-fachada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial do lago do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai, ao amanhecer.
+
+IMAGENS ANEXADAS: (1) o lago aprovado, com o passeio de pedra e o deck circular de madeira sobre a água; (2) a casa contemporânea aprovada, que aparece pequena na outra margem. Mantenha os dois. Não copie o estilo de render nem as pessoas.
+
+CENA: o lago calmo como um espelho, com uma névoa baixa sobre a água. A água ocupa a metade de baixo da imagem. O deck circular de madeira, com guarda-corpo de cabos e passarela, entra pela esquerda até o centro. Na outra margem, uma fileira de casas contemporâneas baixas entre palmeiras karanda'y e árvores, com uma ou duas janelas ainda acesas. As silhuetas das palmeiras e das casas se refletem na água.
+
+CÂMERA: teleobjetiva de 85 mm, a 1 m da margem, que comprime os planos. Horizonte baixo e muito espaço de céu e de água.
+
+LUZ: nascer do sol em contraluz, com o sol baixo atrás das casas da outra margem, encoberto pela névoa. Luz dourada e difusa e céu do creme ao azul-claro.
+
+VIDA: uma garça-branca parada na água rasa, em primeiro plano à direita. No deck, no máximo uma pessoa pequena, sentada, de costas, com uma caneca.
+
+ESTILO FOTOGRÁFICO: fotografia editorial de paisagem e arquitetura, de revista de alto padrão, não render publicitário. Cor contida: creme, dourado suave, verde escuro, madeira, água prateada. Grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem halo, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**C5 — O living aberto para o jardim** (interior). Anexar `ref-C-casa-fachada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de interiores de uma casa contemporânea do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a casa aprovada por fora (concreto/pedra texturizada bege-acinzentada, ripado escuro, caixilhos escuros). Use os mesmos materiais por dentro. Não copie o estilo de render.
+
+CENA: o living integrado com a cozinha gourmet, visto do fundo da sala em direção ao jardim. O pé-direito é alto, com forro de réguas de madeira cor de mel, e o piso é de pedra clara fosca. Há uma parede de concreto texturizado, um sofá baixo de linho cru, poltronas de couro natural, uma mesa de centro de madeira maciça, um tapete de lã e uma luminária de piso. À esquerda, a ilha da cozinha em pedra clara com banquetas de madeira. Toda a parede do fundo é de portas de correr de vidro com caixilho escuro, todas abertas, e mostra o deck, a piscina e o jardim tropical com palmeiras karanda'y.
+
+CÂMERA: lente de 24 mm, a 1,3 m do chão, verticais retas, f/8. Composição de um ponto, pelo eixo, até o jardim.
+
+LUZ: só luz natural, fim de tarde. O sol baixo entra em faixas longas sobre o piso e o tapete; o fundo da sala fica em penumbra quente e o jardim claro.
+
+PESSOAS: nenhuma. Sobre a mesa de centro, uma guampa de tereré e uma pilha de livros; uma manta de algodão no braço do sofá.
+
+ESTILO FOTOGRÁFICO: fotografia de interiores editorial, de revista de alto padrão. Cor contida: linho, madeira, couro natural, concreto, verde lá fora. Sombras com detalhe, grão fino de filme. Sem HDR, sem aspecto de CGI, sem decoração de catálogo.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, quadro com letras ou marca d'água.
+```
+
+### 3.4 Shopping (Bracerum Outlet Premium e Bracerum Market)
+
+Dados do folder Business Center V03: Outlet a céu aberto, 1ª fase com 57 lojas, em L ao longo da
+PY-19; Bracerum Market = supermercado + 12 lojas.
+
+**S1 — A galeria coberta na hora azul** (gramática das fotos 1 e 3). Anexar `ref-S-outlet-boulevard.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do Bracerum Outlet Premium, centro comercial a céu aberto do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a arquitetura aprovada: fachadas em pedra calcária creme, pilares revestidos de pedra bege, painéis de ripado vertical de madeira, beirais profundos forrados de madeira com spots embutidos, vitrines altas de vidro com caixilhos bronze-escuro, palmeiras e floreiras elevadas. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render, nem a multidão, nem os nomes das lojas.
+
+CENA: a galeria coberta que corre na frente das lojas, fotografada ao longo dela. O forro de madeira, com uma fileira de spots acesos, corre em perspectiva até um ponto de fuga único. À esquerda, as vitrines iluminadas por dentro, quentes, com araras e mesas de produtos neutros, uma loja depois da outra. À direita, os pilares de pedra se repetem em ritmo e, entre eles, floreiras com palmeiras e folhagens, o estacionamento arborizado e o céu. O piso é de pedra clara com brilho suave.
+
+CÂMERA: lente de 24 mm, altura dos olhos, verticais retas, tripé, exposição longa de 2 segundos.
+
+LUZ: hora azul, quinze minutos depois do pôr do sol. O céu fica azul-profundo e o interior das lojas e os spots, âmbar quente. É o equilíbrio entre azul e âmbar.
+
+PESSOAS: duas ou três, borradas pelo movimento da exposição longa, andando com sacolas de papel kraft. Ninguém posando, ninguém nítido.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, âmbar, pedra creme, madeira, verde escuro. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
+REGRAS: zero vermelho, laranja ou rosa — nenhuma vitrine, roupa, sacola, letreiro ou placa de liquidação vermelha. Nenhum texto legível, nome de loja, logotipo ou marca d'água.
+```
+
+**S2 — O pórtico de entrada, de baixo** (gramática da foto 5). Anexar `ref-S-outlet-entrada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da entrada principal do Bracerum Outlet Premium, no Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra o pórtico aprovado: volume alto revestido de pedra calcária creme, letreiro "BRACERUM OUTLET" em letras de relevo, marquise com forro de madeira e spots, caixilhos bronze-escuro e vitrines altas. Mantenha essa arquitetura. Não copie o estilo de render nem as pessoas.
+
+CENA: o pórtico visto de muito perto e de baixo para cima. O volume de pedra sobe na diagonal contra o céu e a marquise de madeira avança por cima da câmera. No alto, o letreiro BRACERUM OUTLET, em letras de bronze escovado, em relevo sobre a pedra, escrito exatamente assim e nítido. Ao lado, um painel de ripado vertical de madeira.
+
+CÂMERA: grande-angular de 16 mm, câmera baixa apontada para cima (contra-plongée). As verticais convergem de propósito. f/8.
+
+PRIMEIRO PLANO: folhas de uma palmeira entram pela borda direita, fora de foco.
+
+LUZ: fim de tarde dourado. O sol baixo bate de lado na pedra creme, revela a textura e deixa a quina dourada; a sombra fica azulada. Uma pequena estrela de luz real aparece na quina, sem flare exagerado. O céu é azul-claro com nuvens finas.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: pedra creme, bronze, madeira, céu claro, verde. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem halo, sem aspecto de CGI.
+REGRAS: zero vermelho, laranja ou rosa. O único texto da imagem é o letreiro BRACERUM OUTLET; nenhum outro texto, logotipo ou marca d'água.
+```
+
+**S3 — A pausa entre as lojas** (gramática das fotos 2 e 4). Anexar `ref-S-outlet-boulevard.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de uma área de estar do Bracerum Outlet Premium, centro comercial a céu aberto do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a arquitetura aprovada do Outlet (pedra calcária creme, pilares de pedra bege, ripado de madeira, beirais forrados de madeira, vitrines altas com caixilho bronze-escuro, palmeiras e floreiras). Mantenha os materiais. Não copie o estilo de render, a multidão nem os nomes das lojas.
+
+CENA: um recanto de estar entre as lojas. Um pergolado de vigas de madeira faz sombra sobre um banco longo de madeira maciça encostado numa floreira elevada de pedra, de onde saem filodendros, samambaias e uma palmeira. Diante dele, uma mesinha redonda de café com duas cadeiras de metal bronze-escuro, uma xícara e uma guampa de tereré. No fundo, desfocadas, as vitrines de duas lojas e um pilar de pedra.
+
+CÂMERA: lente de 35 mm, através das plantas. Uma folhagem grande, fora de foco, ocupa a borda inferior esquerda em primeiro plano. Verticais retas, f/5.6.
+
+LUZ: meio-dia de sol forte. As vigas do pergolado desenham sombras listradas nítidas no piso de pedra clara, no banco e na mesa. Céu azul-claro com nuvens cúmulo.
+
+PESSOAS: no máximo uma, sentada no banco, lendo, de perfil e um pouco cortada pela folhagem.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: pedra creme, madeira, bronze, verdes. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REGRAS: zero vermelho, laranja ou rosa. Nenhum texto legível, nome de loja, logotipo ou marca d'água.
+```
+
+**S4 — O Market ao entardecer** (gramática das fotos 6 e 4). Anexar `ref-S-market.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do Bracerum Market, o supermercado com lojas do Bracerum Park, em Villeta, Paraguai.
+
+A IMAGEM ANEXADA mostra a arquitetura aprovada: edifício térreo comprido, platibanda de concreto claro, marquise escura contínua, painéis de ripado vertical de madeira e uma fachada de vidro alta que deixa ver o interior iluminado. Mantenha essa arquitetura. Não copie o estilo de render.
+
+CENA: o Market visto do estacionamento arborizado, em diagonal. A fachada de vidro iluminada ocupa a faixa do meio da imagem, com a luz âmbar das gôndolas e da padaria lá dentro. Na metade de baixo, o asfalto escuro do estacionamento, ainda molhado, reflete a fachada acesa. Ilhas de canteiro com capins e duas árvores timbó de copa larga. Só dois carros estacionados, em cinza e branco. Na metade de cima, o céu.
+
+CÂMERA: lente de 50 mm, altura dos olhos, verticais retas, tripé. Horizonte baixo e muito céu.
+
+PRIMEIRO PLANO: o tronco e as folhas de uma palmeira karanda'y entram pela borda esquerda, quase em silhueta.
+
+LUZ: crepúsculo, logo depois do pôr do sol. O céu vai do azul-profundo, em cima, ao dourado suave junto à linha das árvores, e a fachada brilha por dentro.
+
+PESSOAS: duas, pequenas, saindo com sacolas de papel, levemente borradas pelo movimento.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, âmbar, concreto claro, madeira, verde escuro. Grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no horizonte.
+REGRAS: zero vermelho, laranja ou rosa — nenhum carro, placa, carrinho ou letreiro vermelho. Nenhum texto legível, logotipo ou marca d'água.
+```
+
+---
+
+## 4. Ajustes (colar na mesma conversa, um por vez)
+
+| Problema | Texto para colar |
+|---|---|
+| Ficou com cara de render | `Mantenha tudo, mas faça parecer uma fotografia de verdade: menos saturação, céu mais claro e quase branco, sombras mais profundas, grão fino de filme, leve vinheta, sem brilho de CGI e sem nitidez exagerada.` |
+| Apareceu morro, serra ou mar | `Mantenha tudo, mas o horizonte tem que ser totalmente plano: tire os morros e o mar. No lugar, linha baixa de mata nativa e palmeiras karanda'y sob o céu.` |
+| Flor ou objeto vermelho, laranja ou rosa | `Mantenha tudo, mas troque toda flor ou objeto vermelho, laranja ou rosa por branco, creme ou verde. Nenhum vermelho na imagem.` |
+| Texto ou logo copiado | `Mantenha tudo, mas apague todo texto, logotipo e letreiro da imagem.` (Em S2, acrescentar: `exceto o letreiro BRACERUM OUTLET`.) |
+| Gente demais | `Mantenha tudo, mas tire as pessoas — deixe no máximo uma, pequena e de costas.` |
+| A arquitetura mudou demais | `Volte a arquitetura para a da imagem anexada: mesmas formas, mesmos materiais e mesmas cores; mude só a luz e o enquadramento.` |
+| Verticais tortas | `Mantenha tudo, mas corrija a perspectiva: verticais perfeitamente retas, como numa lente tilt-shift.` |
+| Sem o primeiro plano | `Mantenha tudo, mas acrescente o primeiro plano desfocado descrito no prompt (folhas, móvel ou água), cortado na borda.` |
+| Variação horizontal (site, folder, LP) | `Faça a mesma imagem em formato paisagem 3:2, ampliando o enquadramento para os lados, sem mudar a luz, a arquitetura nem o estilo.` |
+| Outra luz | `Mesma imagem, mesmo enquadramento, mas com [manhã encoberta depois da chuva / sol duro do meio-dia com nuvens cúmulo / sol baixo dourado e lateral / crepúsculo azul com luz interna acesa].` |
+
+## 5. Checklist antes de aprovar
+
+- [ ] Parece **foto**, não render: céu claro, sombras com detalhe, cor contida, grão.
+- [ ] Tem **primeiro plano** (folha, móvel ou água), **arquitetura nítida no meio** e **fundo**.
+- [ ] Mostra um **trecho** bem escolhido, não o prédio inteiro de frente (exceto A4, C4 e S4).
+- [ ] **Uma luz** clara, a do prompt.
+- [ ] Arquitetura igual à do folder: formas, materiais e cores (o pórtico azul do galpão, a pedra
+      creme do Outlet, o tijolinho terroso do Residence, o ripado escuro da casa).
+- [ ] **Horizonte plano**: nenhum morro, serra ou mar.
+- [ ] **Zero vermelho, laranja ou rosa** (flores, carros, toldos, sacolas, sinalização).
+- [ ] **Nenhum texto** (exceto o letreiro BRACERUM OUTLET em S2), logo ou marca d'água.
+- [ ] No máximo o número de pessoas do prompt, nenhuma posando.
+- [ ] Verticais retas (exceto A1 e S2, que convergem de propósito).
