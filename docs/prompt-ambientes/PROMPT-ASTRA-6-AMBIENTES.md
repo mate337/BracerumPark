@@ -497,6 +497,49 @@ LUGAR: Villeta, Paraguai, planície totalmente plana, clima subtropical. Nenhum 
 REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum texto, logotipo, número de casa ou marca d'água.
 ```
 
+**C1-BMW — A fachada através das folhas, com o BMW na entrada (convite do evento com a BMW, 16/12).**
+Anexar `ref-C-casa-fachada.jpg` + `estilo-4` (jardim em camadas) + **uma foto oficial do carro** (foto de
+imprensa da BMW, de frente em três quartos), que segura a grade, os faróis e as proporções; sem ela o
+gerador inventa a frente. Antes do prompt: "a foto do carro serve só para o desenho do carro".
+O cliente pediu "BMW 350i 2025", mas **não existe 350i na linha 2025** (a Série 3 tem 320i, 330i, 330e
+e M340i): o prompt descreve um Série 3 sedã 2025. Confirmar o modelo com a BMW e trocar a linha do carro se for outro.
+**Zero vermelho vale para o carro também**: cinza, preto ou branco, nunca vermelho. O emblema que sai
+da IA costuma vir deformado: no convite final, a BMW deve aprovar a imagem e o emblema pode ser
+trocado pelo oficial na edição.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de uma casa contemporânea do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai, com um BMW estacionado na entrada. A imagem vai ser a capa de um convite de evento.
+
+A PRIMEIRA IMAGEM ANEXADA mostra a casa aprovada: dois pavimentos com volumes em concreto/pedra texturizada bege-acinzentada, uma laje em balanço profunda cobrindo a garagem, um painel alto de ripado vertical de madeira escura, guarda-corpo de vidro na varanda de cima, caixilhos escuros e um muro baixo de pedra. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render nem os carros dessa imagem.
+
+O CARRO: um BMW Série 3 sedã 2025 (geração G20 reestilizada), cor cinza Brooklyn metálico, rodas de liga escuras, faróis de LED finos com a assinatura em L acesa. Siga a foto do carro anexada para a grade duplo rim, os faróis, os vincos do capô e as proporções: carro real, de fábrica, sem modificação, sem nada inventado. O emblema BMW aparece pequeno e correto no capô e na grade. Placa lisa, sem letras nem números.
+
+CENA: a casa vista da calçada do condomínio, através do jardim. O carro está parado no acesso de pedrisco claro, diante da garagem, logo abaixo da laje em balanço, de frente em três quartos para a câmera, rodas dianteiras levemente esterçadas. Carro e casa formam um conjunto só: o carro ocupa o terço de baixo e a largura do meio da imagem, nítido, e a casa sobe atrás dele. O terço de cima é céu claro e calmo, sem elementos, para receber o texto do convite.
+
+PLANOS:
+1. Primeiro plano: uma massa escura e desfocada de folhas de timbó entra só pela borda esquerda e um capim alto desfocado passa no canto de baixo à direita, sem cobrir o carro.
+2. Jardim nítido em camadas dos dois lados do acesso: capins nativos, agaves, ave-do-paraíso branca, samambaias e o muro baixo de pedra.
+3. Meio: o carro e a casa, com a textura da parede revelada pela luz rasante e o ripado escuro.
+4. Fundo: copa de árvores baixa e o céu claro ocupando todo o terço de cima.
+
+CÂMERA: lente de 35 mm, um pouco abaixo da altura dos olhos (1,20 m), verticais retas, f/8, carro e casa em foco.
+
+LUZ: fim de tarde, logo depois do pôr do sol, céu ainda claro e pálido. A luz ambiente é suave e neutra; o living e o forro da laje têm luz interna branca e suave, que cai sobre o teto do carro. A pintura cinza do carro reflete com nitidez a laje, o ripado e o céu. Faróis com a assinatura de LED acesa, discreta. Nenhum tom amarelado ou alaranjado.
+
+PESSOAS: nenhuma.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário nem foto de catálogo de carro. Cor contida: bege-acinzentado, madeira escura, cinza do carro, verdes oliva e sálvia, céu claro. Sombras com detalhe, altas-luzes que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem flare artificial, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas no pedrisco e perto dos pneus. O carro está limpo, mas é um carro real fotografado, não um modelo 3D.
+LUGAR: Villeta, Paraguai, planície totalmente plana, clima subtropical. Nenhum morro, serra ou mar. Solo bege-acinzentado.
+REGRAS: zero vermelho, laranja ou rosa — inclusive no carro, nas lanternas visíveis e nas flores. Nenhum texto, número de casa ou marca d'água. A única marca na imagem é o emblema BMW no próprio carro.
+```
+
+Ajustes do C1-BMW (na mesma conversa, um por vez):
+- Carro em outra cor: "Troque só a cor do carro para preto safira metálico (ou branco mineral metálico). Mantenha todo o resto."
+- Carro deformado: "Refaça só o carro seguindo exatamente a foto do carro anexada: grade, faróis, para-choque e rodas. Mantenha a casa, a luz e o enquadramento."
+- Pouco espaço para o texto: "Abaixe a câmera e afaste o enquadramento para que o terço de cima seja só céu claro e liso. Mantenha o resto."
+- Convite horizontal: "Refaça a mesma foto em formato horizontal 3:2, com o carro e a casa no terço da direita e céu e jardim calmos à esquerda para o texto."
+
 **C2 — A varanda coberta depois da chuva** (gramática da foto 1). Anexar `ref-C-casa-fachada.jpg`.
 
 ```text
