@@ -420,6 +420,9 @@ Mantenha exatamente este enquadramento, as torres, a praia, a garça e o reflexo
 > neutro, pretos levemente levantados) e `refazer_reflexo.py` (espelha a cena acima da linha d'água,
 > com ondulação suave e tom de água). Uso: `python3 tratamento/corrigir_cor.py entrada.webp cor.jpg`
 > e `python3 tratamento/refazer_reflexo.py cor.jpg final.jpg <linha d'água em px>`.
+> Versão mais quente (pedido de 16/12): `python3 tratamento/aquecer.py final.jpg quente.jpg 0.6` (ou `1.0`)
+> esquenta só meios-tons e luzes, para creme e não para laranja, e deixa as sombras neutras.
+> Antes do `aquecer.py`, o `corrigir_cor.py` rodou mais brando (dessaturação dos laranjas 0,45, branco 0,4).
 
 **A5 — Chegada pelos pilotis** (gramática da foto 3). Anexar `ref-A-torre-residence.jpg`.
 
