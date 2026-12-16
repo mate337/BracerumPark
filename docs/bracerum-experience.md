@@ -37,4 +37,5 @@ R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC)**.
   o fim é estimado — trocar a duração em `ics_experience()`/`EV_GCAL` se o cliente informar.
 - **Acompanhantes** — a página aceita até +3 por confirmação; confirmar se o evento permite.
 - Nome do local: o convite escreve "BMWTOP CAR"; a página usa "BMW Top Car" (no OpenStreetMap: "Top Car").
-- Foto do hero: `assets/lp/experience-hero.jpg` (+ `-900`), a arte do convite sem texto enviada pelo cliente.
+- Foto do hero: `assets/lp/experience-hero.jpg` (+ `-900`) no desktop e `experience-hero-vertical.jpg` (+ `-720`) até 980 px, as artes do convite sem texto enviadas pelo cliente.
+- **Celular (pedido de 2026-12-16):** o formulário vem na primeira tela — no topo só o convite (eyebrow, título, uma frase); data, hora e local viram a faixa `.ev-when` dentro do formulário (leva ao #local). Data grande e botões do hero só no desktop (`.ev-desk`).

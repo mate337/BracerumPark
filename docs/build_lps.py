@@ -1245,6 +1245,7 @@ def formulario_rsvp(p):
                      ("residence", T("Bracerum Residence")), ("resort", T("Bracerum Resort")),
                      ("outlet", T("Bracerum Outlet"))])
     return f'''<div class="form rv" id="form" data-kind="rsvp">
+  <a class="ev-when" href="#local" data-track="form_local"><b>26.{p.tx("span", T("JAN", "JAN", "ENE"))}</b><span>{p.tx("span", T("Terça · 19h", "Tuesday · 7 pm", "Martes · 19 h"))}<br />BMW Top Car · Blumenau</span><i aria-hidden="true">→</i></a>
   <div class="form__head">{p.tx("p", T("Confirme sua <em>presença</em>", "Confirm your <em>attendance</em>", "Confirme su <em>asistencia</em>"), "form__title")}<span class="form__date">26.01.2027</span></div>
   {p.tx("p", T("Leva menos de um minuto. A equipe do Bracerum Park guarda o seu lugar e fala com você pelo WhatsApp.",
                "It takes less than a minute. The Bracerum Park team saves your seat and contacts you on WhatsApp.",
@@ -1343,13 +1344,16 @@ def pg_experience():
     p = Pagina("experience", "experience", "geral", "Bracerum Experience",
                cta=T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))
     corpo = f'''<section class="hero ev-hero" id="topo">
-  <div class="hero__bg" aria-hidden="true">{img("assets/lp/experience-hero.jpg", lazy=False, big=True)}</div>
+  <div class="hero__bg" aria-hidden="true"><picture>
+    <source media="(max-width:980px)" srcset="../assets/lp/experience-hero-vertical-720.jpg 720w, ../assets/lp/experience-hero-vertical.jpg 1122w" sizes="100vw" />
+    {img("assets/lp/experience-hero.jpg", lazy=False, big=True)}</picture></div>
   <div class="hero__copy">
     {p.tx("span", T("Você está convidado", "You are invited", "Usted está invitado"), "eyebrow")}
     <h1 class="hero__title display ev-title">Bracerum <em>Experience</em></h1>
     {p.tx("p", T("Conheça o futuro da sua expansão para o Paraguai. Com Bracerum Residence, Resort, Outlet, loteamentos e muito mais.",
                  "Discover the future of your expansion into Paraguay. With Bracerum Residence, Resort, Outlet, industrial lots and much more.",
                  "Conozca el futuro de su expansión a Paraguay. Con Bracerum Residence, Resort, Outlet, loteos y mucho más."), "ev-lead")}
+    <div class="ev-desk">
     <div class="ev-date">
       <b>26.{p.tx("span", T("JAN", "JAN", "ENE"))}</b>
       <div><strong>{p.tx("span", T("Terça · 19h", "Tuesday · 7 pm", "Martes · 19 h"))}</strong><strong>BMW Top Car</strong><span>R. Hermann Huscher, 729</span><span>Vila Formosa, Blumenau — SC</span></div>
@@ -1357,6 +1361,7 @@ def pg_experience():
     <div class="btns">
       <a class="btn btn--sand" href="#local" data-track="hero_local">{p.tx("span", T("Como chegar", "Getting there", "Cómo llegar"))}<span class="arrow" aria-hidden="true">→</span></a>
       <a class="btn btn--line" href="{EV_GCAL}" target="_blank" rel="noopener" data-track="add_calendar">{p.tx("span", T("Salvar na agenda", "Add to calendar", "Guardar en la agenda"))}</a>
+    </div>
     </div>
   </div>
   {formulario_rsvp(p)}
@@ -1462,7 +1467,7 @@ def pg_experience():
                     "Hello! I received the invitation to Bracerum Experience (26 Jan, Blumenau) and would like to know more.",
                     "¡Hola! Recibí la invitación a Bracerum Experience (26/01, Blumenau) y me gustaría saber más."),
                   cfg_extra={"envio": "/api/lead", "evento": EVENTO, "gcal": EV_GCAL},
-                  head_extra='<link rel="stylesheet" href="../experience/experience.css?v=2" />\n<script src="../experience/experience.js?v=2" defer></script>')
+                  head_extra='<link rel="stylesheet" href="../experience/experience.css?v=4" />\n<script src="../experience/experience.js?v=2" defer></script>')
 
 
 PAGINAS = {
