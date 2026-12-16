@@ -24,6 +24,10 @@ R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC)**.
   WhatsApp, Empresa, E-mail, Pessoas, Interesse, Abrir conversa, Idioma, Origem, Lead no CV, Página.
   A pessoa vê "confirmado" se um dos dois gravar; o que falhar fica no log da função (`[lead]`/`[experience]`).
 
+**Ligada em 2026-12-16:** Apps Script publicado pelo Matheus, `EXPERIENCE_PLANILHA_URL` sensível em Production
+(redeploy `dpl_8M65nW1xi92Vqt4EYNctjqYLDEFg`). Teste real: lead **#102** no CV e linha 2 da planilha,
+"TESTE Claude - apagar" — **apagar a linha 2 da planilha e descartar o lead #102 no CV**.
+
 ## Ligar a planilha (uma vez, pelo dono da planilha)
 1. Abrir a planilha → **Extensões → Apps Script**, apagar o que houver e colar `docs/experience-planilha.gs`. Salvar.
 2. **Implantar → Nova implantação → App da Web**: Executar como **Eu**, Quem pode acessar **Qualquer pessoa**.

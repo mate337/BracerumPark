@@ -16,7 +16,8 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
   WhatsApp, empresa/e-mail opcionais, +1/+2/+3, interesses) → `/api/lead` com `lp: "experience"` (módulo
   "Evento", tag `bracerum-experience`); mapa MapLibre/OpenFreeMap do local e do parque, guia do parque que
   abre a área na maquete, maquete 3D embutida. **19h.** Confirmados vão ao CV **e** à planilha "Confirmados Evento - Top Car 26.01"
-  (Apps Script `docs/experience-planilha.gs`, variável `EXPERIENCE_PLANILHA_URL`) — tudo em `docs/bracerum-experience.md`.
+  (Apps Script `docs/experience-planilha.gs`, variável `EXPERIENCE_PLANILHA_URL`, **ligada e testada em 16/12** — apagar o teste:
+  linha 2 da planilha e lead #102 no CV). No celular o formulário vem na primeira tela. Tudo em `docs/bracerum-experience.md`.
 
 ### Formulário de contato antes do WhatsApp (2026-11-30)
 - **Todo link `wa.me` das 7 páginas** (botão flutuante `.wa-float`, rodapé da home, bloco Contato do `bracerum.html`)
