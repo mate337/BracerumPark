@@ -31,7 +31,10 @@
     lp "experience" = confirmação de presença no Bracerum Experience (/experience, evento de 26/01/2027 em
     Blumenau): módulo "Evento", tag "bracerum-experience", mídia "bracerum-experience" sem utm, conversão
     "Bracerum Experience — presença confirmada" e as pessoas a mais na anotação (acompanhantes: 0–3).
-    Sem interesse marcado vai produto "geral", sem empreendimento.
+    Sem interesse marcado vai produto "geral", sem empreendimento. Cada confirmação também vira uma linha
+    na planilha "Confirmados Evento - Top Car 26.01" do Drive, pelo Apps Script publicado nela
+    (docs/experience-planilha.gs): EXPERIENCE_PLANILHA_URL = URL /exec [segredo]. A pessoa vê "confirmado"
+    se o CV OU a planilha gravar; o que falhar vai para o log ("[lead]" / "[experience]").
     produtos: [..] (opcional, no lugar de produto) = mais de um interesse; vira idempreendimento em
     lista ([4, 7]) — o CV aceita lista de empreendimentos de interesse — e uma tag por produto.
   Saída: { ok:true, idlead } · { ok:false, erro } — a página mostra o WhatsApp como saída
@@ -163,6 +166,63 @@ async function enviar(corpo) {
   return d.idlead || d.id || (d.dados && d.dados.idlead) || null;
 }
 
+// +55 47 99136-8987 no Brasil; nos outros países, +595 985516065 (igual ao /api/corretor).
+function formataTel(ddi, tel) {
+  const d = String(ddi || '').replace(/\D/g, '');
+  if (d === '55' && (tel.length === 10 || tel.length === 11)) {
+    const ddd = tel.slice(0, 2), n = tel.slice(2);
+    return `+55 ${ddd} ${n.slice(0, -4)}-${n.slice(-4)}`;
+  }
+  return d ? `+${d} ${tel}` : tel;
+}
+
+// Linha da planilha de confirmados do Bracerum Experience.
+function linhaEvento(b, v, idlead, cvErro) {
+  const at = (b.attrib && typeof b.attrib === 'object') ? b.attrib : {};
+  const last = at.last || {}, first = at.first || {};
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => last[k] || first[k]).filter(Boolean);
+  const ref = last.referrer || first.referrer;
+  let origem = utm.length ? utm.join(' / ') : 'direto';
+  if (!utm.length && ref) { try { origem = new URL(ref).hostname; } catch (e) { origem = limpa(ref, 80); } }
+  const ddi = v.ddi.replace(/\D/g, '');
+  return {
+    data: new Date().toISOString(),
+    nome: v.nome,
+    whatsapp: formataTel(ddi, v.tel),
+    empresa: limpa(b.empresa),
+    email: v.email,
+    pessoas: 1 + Math.max(0, Math.min(9, Number(b.acompanhantes) || 0)),
+    interesse: limpa(b.interesse, 200),
+    conversa: `https://wa.me/${ddi}${v.tel}`,
+    idioma: limpa(b.idioma, 5) || 'pt',
+    origem: limpa(origem, 120),
+    lead: idlead ? `#${idlead}` : cvErro ? 'não entrou no CV' : '',
+    pagina: limpa(b.pagina, 200),
+  };
+}
+
+async function gravarPlanilha(row) {
+  const url = process.env.EXPERIENCE_PLANILHA_URL;
+  if (!url) throw new Error('EXPERIENCE_PLANILHA_URL não configurada');
+  const ctrl = new AbortController();
+  const tempo = setTimeout(() => ctrl.abort(), 15000);   // o Apps Script frio leva alguns segundos
+  try {
+    // O /exec responde com 302 para script.googleusercontent.com; o fetch segue e devolve o JSON do doPost.
+    const r = await fetch(url, {
+      method: 'POST', redirect: 'follow', signal: ctrl.signal,
+      headers: { 'content-type': 'text/plain;charset=utf-8', accept: 'application/json' },
+      body: JSON.stringify(row),
+    });
+    const txt = await r.text();
+    let d = {};
+    try { d = JSON.parse(txt); } catch (e) { d = { bruto: txt.replace(/\s+/g, ' ').slice(0, 160) }; }
+    if (!r.ok || d.ok !== true) throw new Error(`planilha respondeu ${r.status}: ${d.erro || d.bruto || 'erro'}`);
+    return d.linha || null;
+  } finally {
+    clearTimeout(tempo);
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
@@ -181,7 +241,19 @@ module.exports = async (req, res) => {
   const corpo = montar(b, v);
 
   const dry = b.dry === true || /[?&]dry=1/.test(req.url || '');
-  if (dry) return fim(200, { ok: true, dry: true, corpo });
+  const evento = slug(b.lp) === 'experience';
+  if (dry) return fim(200, { ok: true, dry: true, corpo, ...(evento ? { planilha: linhaEvento(b, v, null, null) } : {}) });
+
+  // Bracerum Experience: CV primeiro (o número do lead vai para a planilha), depois a planilha.
+  if (evento) {
+    let idlead = null, cvErr = null, linha = null, plErr = null;
+    try { idlead = await enviar(corpo); } catch (err) { cvErr = err; }
+    try { linha = await gravarPlanilha(linhaEvento(b, v, idlead, cvErr)); } catch (err) { plErr = err; }
+    if (cvErr) console.error('[lead] falhou', cvErr.message, JSON.stringify({ nome: corpo.nome, telefone: (corpo.telefone_ddi || '') + corpo.telefone, conversao: corpo.conversao }));
+    if (plErr) console.error('[experience] planilha falhou', plErr.message, JSON.stringify(linhaEvento(b, v, idlead, cvErr)));
+    if (cvErr && plErr) return fim(cvErr.status || 502, { ok: false, erro: 'CV e planilha indisponíveis' });
+    return fim(200, { ok: true, idlead, planilha: !plErr, linha });
+  }
 
   try {
     const idlead = await enviar(corpo);
@@ -197,3 +269,4 @@ module.exports = async (req, res) => {
 module.exports.origem = origem;
 module.exports.montar = montar;
 module.exports.validar = validar;
+module.exports.linhaEvento = linhaEvento;

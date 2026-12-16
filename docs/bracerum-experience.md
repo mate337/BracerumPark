@@ -1,7 +1,7 @@
 # Bracerum Experience — LP de confirmação de presença (2026-12-16)
 
 **Endereço:** `bracerumpark.com/experience` (também `/BracerumExperience` e `/Experience`, redirecionam).
-Feita a partir dos dois convites do cliente (feed e story): **26 de janeiro de 2027 (terça), BMW Top Car,
+Feita a partir dos dois convites do cliente (feed e story): **26 de janeiro de 2027 (terça), às 19h (horário de Brasília), BMW Top Car,
 R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC)**.
 
 - **Gerada por `docs/build_lps.py`** (`pg_experience`, constantes `EVENTO`) como as outras LPs — não editar
@@ -18,12 +18,23 @@ R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC)**.
   sem utm, empreendimentos pelos interesses (sem interesse = sem empreendimento) e o número de pessoas na
   anotação. Se o CV falhar, a página oferece confirmar pelo WhatsApp com a mensagem pronta.
   Eventos: `rsvp_submit`, `rsvp_confirm`, `generate_lead`, `add_calendar`, `map_view`, `open_3d`.
-- **Lista de confirmados:** no CV, filtrar leads pela tag `bracerum-experience` (ou mídia/conversão).
+- **Lista de confirmados:** planilha **"Confirmados Evento - Top Car 26.01"** no Drive
+  (`1a3McLmB2Iiv1SedIrrKNdl8JTtilGs49bVKqFKkuRIU`) e, no CV, a tag `bracerum-experience`.
+  O `/api/lead` manda ao CV primeiro e depois grava a linha na planilha (com o número do lead): Data, Nome,
+  WhatsApp, Empresa, E-mail, Pessoas, Interesse, Abrir conversa, Idioma, Origem, Lead no CV, Página.
+  A pessoa vê "confirmado" se um dos dois gravar; o que falhar fica no log da função (`[lead]`/`[experience]`).
+
+## Ligar a planilha (uma vez, pelo dono da planilha)
+1. Abrir a planilha → **Extensões → Apps Script**, apagar o que houver e colar `docs/experience-planilha.gs`. Salvar.
+2. **Implantar → Nova implantação → App da Web**: Executar como **Eu**, Quem pode acessar **Qualquer pessoa**.
+   Autorizar com a conta Google (o aviso "app não verificado" é normal: Avançado → Acessar).
+3. Copiar a URL que termina em `/exec` e pôr na Vercel como **`EXPERIENCE_PLANILHA_URL`** (Production,
+   sensível) — ou mandar ao Claude, que cadastra pela API. Abrir a URL no navegador deve mostrar `{"ok":true,…}`.
+4. Sem a variável, as confirmações vão só para o CV (e o log avisa "EXPERIENCE_PLANILHA_URL não configurada").
 
 ## A confirmar com o cliente
-- **Horário** — não está nos convites. A página diz que a equipe confirma pelo WhatsApp; quando vier,
-  pôr em `EVENTO["hora"]` (a agenda .ics passa a ter hora) e trocar o texto "Horário" do Local.
+- **Horário: 19h** (cliente, 2026-12-16) em `EVENTO["hora"]`. A agenda (.ics e Google) marca **19h–22h**:
+  o fim é estimado — trocar a duração em `ics_experience()`/`EV_GCAL` se o cliente informar.
 - **Acompanhantes** — a página aceita até +3 por confirmação; confirmar se o evento permite.
 - Nome do local: o convite escreve "BMWTOP CAR"; a página usa "BMW Top Car" (no OpenStreetMap: "Top Car").
-- Foto do hero: `assets/lp/resort-casa-modelo.jpg`, a mesma casa do convite sem o carro e sem texto. Se o
-  cliente mandar a arte do convite sem texto, trocar.
+- Foto do hero: `assets/lp/experience-hero.jpg` (+ `-900`), a arte do convite sem texto enviada pelo cliente.

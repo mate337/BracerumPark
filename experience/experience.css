@@ -9,7 +9,7 @@
 .ev-date{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-top:26px;flex-wrap:wrap}
 .ev-date>b{font:700 clamp(3rem,5.4vw,4.8rem)/.85 var(--sans);letter-spacing:-.02em}
 .ev-date>div{display:flex;flex-direction:column;font-size:clamp(.95rem,1.4vw,1.15rem);line-height:1.25;color:var(--t-soft)}
-.ev-date strong{color:var(--t);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ev-date strong{display:block;color:var(--t);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .ev-hero .hero__bg::after{background:linear-gradient(180deg,rgba(14,13,11,.62) 0%,rgba(14,13,11,.2) 38%,rgba(14,13,11,.6) 66%,rgba(14,13,11,.95) 100%),
   linear-gradient(100deg,rgba(14,13,11,.72) 0%,rgba(14,13,11,0) 64%)}
 

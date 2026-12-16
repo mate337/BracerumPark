@@ -1202,7 +1202,7 @@ def pg_corretores():
 # Fluxo e o que confirmar: docs/bracerum-experience.md.
 EVENTO = {
     "data": "2027-01-26",
-    "hora": None,            # "19:00" quando o cliente passar; None = evento do dia inteiro na agenda
+    "hora": "19:00",         # horário de Brasília (cliente, 2026-12-16); None = dia inteiro na agenda
     "local": "BMW Top Car",
     "endereco": "R. Hermann Huscher, 729 — Vila Formosa, Blumenau — SC, 89023-000",
     "lat": -26.9359395, "lng": -49.0673961,   # OpenStreetMap: "Top Car, 729, Rua Hermann Huscher"
@@ -1211,7 +1211,7 @@ EVENTO = {
 EV_GMAPS = "https://www.google.com/maps/search/?api=1&query=Top+Car+BMW+Rua+Hermann+Huscher+729+Blumenau+SC"
 EV_WAZE = "https://waze.com/ul?ll=-26.9359395,-49.0673961&navigate=yes"
 EV_GCAL = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bracerum+Experience"
-           "&dates=20270126/20270127&location=BMW+Top+Car,+R.+Hermann+Huscher,+729+-+Vila+Formosa,+Blumenau+-+SC"
+           "&dates=20270126T190000/20270126T220000&ctz=America/Sao_Paulo&location=BMW+Top+Car,+R.+Hermann+Huscher,+729+-+Vila+Formosa,+Blumenau+-+SC"
            "&details=Bracerum+Park+%E2%80%94+cidade+industrial+em+Villeta,+Paraguai.+https://bracerumpark.com/experience")
 
 
@@ -1219,8 +1219,9 @@ def ics_experience():
     """experience/bracerum-experience.ics — o mesmo arquivo para o botão e para quem já confirmou."""
     d = EVENTO["data"].replace("-", "")
     if EVENTO["hora"]:
-        h = EVENTO["hora"].replace(":", "") + "00"
-        quando = f"DTSTART;TZID=America/Sao_Paulo:{d}T{h}\r\nDURATION:PT3H"
+        # Brasília é UTC−3 o ano todo (sem horário de verão desde 2019): grava em UTC, sem VTIMEZONE
+        hh, mm = (int(x) for x in EVENTO["hora"].split(":"))
+        quando = f"DTSTART:{d}T{hh + 3:02d}{mm:02d}00Z\r\nDURATION:PT3H"
     else:
         quando = f"DTSTART;VALUE=DATE:{d}\r\nDTEND;VALUE=DATE:{int(d) + 1}"
     return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bracerum Park//Experience//PT\r\nCALSCALE:GREGORIAN\r\n"
@@ -1342,7 +1343,7 @@ def pg_experience():
     p = Pagina("experience", "experience", "geral", "Bracerum Experience",
                cta=T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))
     corpo = f'''<section class="hero ev-hero" id="topo">
-  <div class="hero__bg" aria-hidden="true">{img("assets/lp/resort-casa-modelo.jpg", lazy=False, big=True)}</div>
+  <div class="hero__bg" aria-hidden="true">{img("assets/lp/experience-hero.jpg", lazy=False, big=True)}</div>
   <div class="hero__copy">
     {p.tx("span", T("Você está convidado", "You are invited", "Usted está invitado"), "eyebrow")}
     <h1 class="hero__title display ev-title">Bracerum <em>Experience</em></h1>
@@ -1351,7 +1352,7 @@ def pg_experience():
                  "Conozca el futuro de su expansión a Paraguay. Con Bracerum Residence, Resort, Outlet, loteos y mucho más."), "ev-lead")}
     <div class="ev-date">
       <b>26.{p.tx("span", T("JAN", "JAN", "ENE"))}</b>
-      <div><strong>BMW Top Car</strong><span>R. Hermann Huscher, 729</span><span>Vila Formosa, Blumenau — SC</span></div>
+      <div><strong>{p.tx("span", T("Terça · 19h", "Tuesday · 7 pm", "Martes · 19 h"))}</strong><strong>BMW Top Car</strong><span>R. Hermann Huscher, 729</span><span>Vila Formosa, Blumenau — SC</span></div>
     </div>
     <div class="btns">
       <a class="btn btn--sand" href="#local" data-track="hero_local">{p.tx("span", T("Como chegar", "Getting there", "Cómo llegar"))}<span class="arrow" aria-hidden="true">→</span></a>
@@ -1361,7 +1362,7 @@ def pg_experience():
   {formulario_rsvp(p)}
 </section>
 <section class="sec" id="evento">
-  {stats(p, [(T("26.01"), T("terça-feira, 26 de janeiro de 2027", "Tuesday, 26 January 2027", "martes, 26 de enero de 2027")),
+  {stats(p, [(T("26.01"), T("terça-feira, 26 de janeiro de 2027, às 19h", "Tuesday, 26 January 2027, at 7 pm", "martes, 26 de enero de 2027, a las 19 h")),
              (T("Blumenau"), T("na BMW Top Car, Vila Formosa (SC)", "at BMW Top Car, Vila Formosa (SC)", "en BMW Top Car, Vila Formosa (SC)")),
              (T("4"), T("produtos à venda: lotes industriais, Residence, Resort e Outlet", "products for sale: industrial lots, Residence, Resort and Outlet", "productos en venta: lotes industriales, Residence, Resort y Outlet")),
              (T("1%"), T("tributo único sobre o valor agregado, no regime de Maquila", "single tax on value added, under the Maquila regime", "tributo único sobre el valor agregado, en el régimen de Maquila"))])}
@@ -1397,9 +1398,9 @@ def pg_experience():
         <button type="button" data-go="ambos" aria-pressed="false">{p.tx("span", T("Os dois", "Both", "Los dos"))}</button>
       </div>
       <dl class="evmap__dl">
-        <div>{p.tx("dt", T("Quando", "When", "Cuándo"))}{p.tx("dd", T("Terça-feira, 26 de janeiro de 2027", "Tuesday, 26 January 2027", "Martes, 26 de enero de 2027"))}</div>
+        <div>{p.tx("dt", T("Quando", "When", "Cuándo"))}{p.tx("dd", T("Terça-feira, 26 de janeiro de 2027, às 19h", "Tuesday, 26 January 2027, at 7 pm", "Martes, 26 de enero de 2027, a las 19 h"))}</div>
         <div>{p.tx("dt", T("Onde", "Where", "Dónde"))}<dd>BMW Top Car<br />R. Hermann Huscher, 729<br />Vila Formosa, Blumenau — SC</dd></div>
-        <div>{p.tx("dt", T("Horário", "Time", "Horario"))}{p.tx("dd", T("A equipe confirma pelo WhatsApp de quem confirmar presença.", "The team confirms it on WhatsApp to everyone who RSVPs.", "El equipo lo confirma por WhatsApp a quien confirme asistencia."))}</div>
+        <div>{p.tx("dt", T("Horário", "Time", "Horario"))}{p.tx("dd", T("19h (horário de Brasília)", "7 pm (Brasília time)", "19 h (hora de Brasilia)"))}</div>
       </dl>
       <div class="btns">
         <a class="btn btn--sand" href="{EV_GMAPS}" target="_blank" rel="noopener" data-track="map_google">Google Maps<span class="arrow" aria-hidden="true">→</span></a>
@@ -1437,9 +1438,9 @@ def pg_experience():
 {sec_paraguai(p)}
 {sec_faq(p, [
     (T("Qual o horário do evento?", "What time is the event?", "¿A qué hora es el evento?"),
-     T("A equipe do Bracerum Park confirma o horário e os detalhes pelo WhatsApp de quem confirmar presença neste formulário.",
-       "The Bracerum Park team confirms the time and details on WhatsApp to everyone who confirms through this form.",
-       "El equipo de Bracerum Park confirma el horario y los detalles por WhatsApp a quien confirme asistencia en este formulario.")),
+     T("Às 19h de terça-feira, 26 de janeiro de 2027, na BMW Top Car — R. Hermann Huscher, 729, Vila Formosa, Blumenau (SC).",
+       "At 7 pm on Tuesday, 26 January 2027, at BMW Top Car — R. Hermann Huscher, 729, Vila Formosa, Blumenau (SC).",
+       "A las 19 h del martes 26 de enero de 2027, en BMW Top Car — R. Hermann Huscher, 729, Vila Formosa, Blumenau (SC).")),
     (T("Posso levar alguém?", "Can I bring someone?", "¿Puedo llevar a alguien?"),
      T("Informe no formulário quantas pessoas vão com você — assim a equipe prepara o lugar de todos.",
        "Tell us in the form how many people are coming with you — so the team can prepare a seat for everyone.",
@@ -1455,13 +1456,13 @@ def pg_experience():
          "Confirme su asistencia o hable con el equipo de Bracerum Park por WhatsApp."),
        cta=T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))}'''
     return montar(p, T("Bracerum Experience · 26 de janeiro · Blumenau", "Bracerum Experience · 26 January · Blumenau", "Bracerum Experience · 26 de enero · Blumenau"),
-                  "Você está convidado: Bracerum Experience, 26 de janeiro de 2027, na BMW Top Car em Blumenau (SC). Confirme sua presença e conheça o Bracerum Park.",
+                  "Você está convidado: Bracerum Experience, 26 de janeiro de 2027, às 19h, na BMW Top Car em Blumenau (SC). Confirme sua presença e conheça o Bracerum Park.",
                   "experience", corpo,
                   T("Olá! Recebi o convite do Bracerum Experience (26/01, Blumenau) e gostaria de saber mais.",
                     "Hello! I received the invitation to Bracerum Experience (26 Jan, Blumenau) and would like to know more.",
                     "¡Hola! Recibí la invitación a Bracerum Experience (26/01, Blumenau) y me gustaría saber más."),
                   cfg_extra={"envio": "/api/lead", "evento": EVENTO, "gcal": EV_GCAL},
-                  head_extra='<link rel="stylesheet" href="../experience/experience.css?v=1" />\n<script src="../experience/experience.js?v=1" defer></script>')
+                  head_extra='<link rel="stylesheet" href="../experience/experience.css?v=2" />\n<script src="../experience/experience.js?v=2" defer></script>')
 
 
 PAGINAS = {
@@ -1472,7 +1473,7 @@ PAGINAS = {
     "foldermapadisponibilidade": (pg_mapa, "3dmasterplan/data/poster.jpg"),
     "folderlp": (pg_geral, "assets/web/fotos/park-aereo-rio.jpg"),
     "corretores": (pg_corretores, "assets/web/fotos/park-boulevard-aereo.jpg"),
-    "experience": (pg_experience, "assets/lp/resort-casa-modelo.jpg"),
+    "experience": (pg_experience, "assets/lp/experience-hero.jpg"),
 }
 
 
