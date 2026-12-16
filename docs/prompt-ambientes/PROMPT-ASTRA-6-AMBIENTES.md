@@ -501,8 +501,8 @@ REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum te
 Anexar `ref-C-casa-fachada.jpg` + `estilo-4` (jardim em camadas) + **uma foto oficial do carro** (foto de
 imprensa da BMW, de frente em três quartos), que segura a grade, os faróis e as proporções; sem ela o
 gerador inventa a frente. Antes do prompt: "a foto do carro serve só para o desenho do carro".
-O cliente pediu "BMW 350i 2025", mas **não existe 350i na linha 2025** (a Série 3 tem 320i, 330i, 330e
-e M340i): o prompt descreve um Série 3 sedã 2025. Confirmar o modelo com a BMW e trocar a linha do carro se for outro.
+Carro: **BMW 330i 2025** (Série 3 sedã), confirmado pelo cliente em 16/12. O pedido original era
+"350i", que não existe na linha 2025.
 **Zero vermelho vale para o carro também**: cinza, preto ou branco, nunca vermelho. O emblema que sai
 da IA costuma vir deformado: no convite final, a BMW deve aprovar a imagem e o emblema pode ser
 trocado pelo oficial na edição.
@@ -512,7 +512,7 @@ Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho
 
 A PRIMEIRA IMAGEM ANEXADA mostra a casa aprovada: dois pavimentos com volumes em concreto/pedra texturizada bege-acinzentada, uma laje em balanço profunda cobrindo a garagem, um painel alto de ripado vertical de madeira escura, guarda-corpo de vidro na varanda de cima, caixilhos escuros e um muro baixo de pedra. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render nem os carros dessa imagem.
 
-O CARRO: um BMW Série 3 sedã 2025 (geração G20 reestilizada), cor cinza Brooklyn metálico, rodas de liga escuras, faróis de LED finos com a assinatura em L acesa. Siga a foto do carro anexada para a grade duplo rim, os faróis, os vincos do capô e as proporções: carro real, de fábrica, sem modificação, sem nada inventado. O emblema BMW aparece pequeno e correto no capô e na grade. Placa lisa, sem letras nem números.
+O CARRO: um BMW 330i 2025, sedã da Série 3 (geração G20 reestilizada), cor cinza Brooklyn metálico, rodas de liga escuras, faróis de LED finos com a assinatura em L acesa. Siga a foto do carro anexada para a grade duplo rim, os faróis, os vincos do capô e as proporções: carro real, de fábrica, sem modificação, sem nada inventado. O emblema BMW aparece pequeno e correto no capô e na grade. Placa lisa, sem letras nem números.
 
 CENA: a casa vista da calçada do condomínio, através do jardim. O carro está parado no acesso de pedrisco claro, diante da garagem, logo abaixo da laje em balanço, de frente em três quartos para a câmera, rodas dianteiras levemente esterçadas. Carro e casa formam um conjunto só: o carro ocupa o terço de baixo e a largura do meio da imagem, nítido, e a casa sobe atrás dele. O terço de cima é céu claro e calmo, sem elementos, para receber o texto do convite.
 
