@@ -109,6 +109,36 @@
       "source": "/PortalCorretor",
       "destination": "/PortalCorretores",
       "permanent": false
+    },
+    {
+      "source": "/Experience",
+      "destination": "/experience",
+      "permanent": false
+    },
+    {
+      "source": "/Experience/",
+      "destination": "/experience",
+      "permanent": false
+    },
+    {
+      "source": "/BracerumExperience",
+      "destination": "/experience",
+      "permanent": false
+    },
+    {
+      "source": "/BracerumExperience/",
+      "destination": "/experience",
+      "permanent": false
+    },
+    {
+      "source": "/bracerumexperience",
+      "destination": "/experience",
+      "permanent": false
+    },
+    {
+      "source": "/bracerumexperience/",
+      "destination": "/experience",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -227,6 +257,10 @@
     {
       "source": "/PortalCorretores",
       "destination": "/portalcorretores/index.html"
+    },
+    {
+      "source": "/experience",
+      "destination": "/experience/index.html"
     }
   ],
   "functions": {

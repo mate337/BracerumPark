@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bracerum Park//Experience//PT
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:bracerum-experience-20270126@bracerumpark.com
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Bracerum Experience
+LOCATION:BMW Top Car\, R. Hermann Huscher\, 729 - Vila Formosa\, Blumenau - SC
+GEO:-26.9359395;-49.0673961
+DESCRIPTION:Bracerum Park — cidade industrial multiuso em Villeta\, Paraguai: lotes industriais\, Bracerum Residence\, Resort e Outlet. https://bracerumpark.com/experience
+URL:https://bracerumpark.com/experience
+END:VEVENT
+END:VCALENDAR

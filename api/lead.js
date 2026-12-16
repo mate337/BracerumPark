@@ -28,6 +28,10 @@
     vai com módulo "Cadastro rápido" e tag "cadastro-rapido" em vez de "Landing page".
     lp "site" = formulário que as 7 páginas do site abrem antes do WhatsApp (contato.js, 2026-11-30):
     módulo "Site — WhatsApp", tag "site-whatsapp", mídia "site-whatsapp" quando não há utm.
+    lp "experience" = confirmação de presença no Bracerum Experience (/experience, evento de 26/01/2027 em
+    Blumenau): módulo "Evento", tag "bracerum-experience", mídia "bracerum-experience" sem utm, conversão
+    "Bracerum Experience — presença confirmada" e as pessoas a mais na anotação (acompanhantes: 0–3).
+    Sem interesse marcado vai produto "geral", sem empreendimento.
     produtos: [..] (opcional, no lugar de produto) = mais de um interesse; vira idempreendimento em
     lista ([4, 7]) — o CV aceita lista de empreendimentos de interesse — e uma tag por produto.
   Saída: { ok:true, idlead } · { ok:false, erro } — a página mostra o WhatsApp como saída
@@ -90,10 +94,14 @@ function montar(b, v) {
   const campanha = last.utm_campaign || first.utm_campaign || '';
   const rapido = lp === 'cadastro';
   const site = lp === 'site';
+  const evento = lp === 'experience';
+  const acomp = Math.max(0, Math.min(9, Number(b.acompanhantes) || 0));
   const linhas = [
     rapido ? `Cadastro rápido da equipe (${limpa(b.pagina, 200) || '/cadastro/'})`
       : site ? `Formulário do site antes do WhatsApp (${limpa(b.pagina, 200) || '/'})`
-        : `Landing page: ${lp} (${limpa(b.pagina, 200) || '-'})`,
+        : evento ? `Evento: Bracerum Experience — 26/01/2027, BMW Top Car, Blumenau (SC) — PRESENÇA CONFIRMADA (${limpa(b.pagina, 200) || '/experience'})`
+          : `Landing page: ${lp} (${limpa(b.pagina, 200) || '-'})`,
+    evento && `Pessoas: ${1 + acomp} (${acomp ? `+${acomp} acompanhante${acomp > 1 ? 's' : ''}` : 'só a pessoa'})`,
     `Idioma: ${limpa(b.idioma, 5) || 'pt'}`,
     b.perfil && `Perfil: ${limpa(b.perfil)}`,
     b.interesse && `Interesse: ${limpa(b.interesse, 200)}`,
@@ -114,12 +122,14 @@ function montar(b, v) {
     telefone: v.tel,
     ...(v.ddi ? { telefone_ddi: v.ddi } : {}),
     origem: origem({ ...first, ...last }),
-    midia: slug(campanha || last.utm_source || (site ? 'site-whatsapp' : `site-${lp}`)) || `site-${lp}`,
-    conversao: limpa(`${rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : 'LP ' + lp}${b.interesse ? ' — ' + b.interesse : ''}`, 100),
-    modulo: rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : 'Landing page',
+    midia: slug(campanha || last.utm_source || (site ? 'site-whatsapp' : evento ? 'bracerum-experience' : `site-${lp}`)) || `site-${lp}`,
+    conversao: limpa(evento ? `Bracerum Experience — presença confirmada${acomp ? ` (+${acomp})` : ''}`
+      : `${rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : 'LP ' + lp}${b.interesse ? ' — ' + b.interesse : ''}`, 100),
+    modulo: rapido ? 'Cadastro rápido' : site ? 'Site — WhatsApp' : evento ? 'Evento' : 'Landing page',
     tags: (rapido ? ['cadastro-rapido', ...produtos]
       : site ? ['site-whatsapp', ...produtos, limpa(b.idioma, 5) || 'pt']
-        : ['landing-page', lp, ...produtos, limpa(b.idioma, 5) || 'pt']).filter(Boolean),
+        : evento ? ['bracerum-experience', 'evento', ...produtos.filter((x) => x !== 'geral'), limpa(b.idioma, 5) || 'pt']
+          : ['landing-page', lp, ...produtos, limpa(b.idioma, 5) || 'pt']).filter(Boolean),
     interacoes: [{ tipo: 'A', descricao: linhas.join('\n') }],
   };
   if (idemp) corpo.idempreendimento = idemp;

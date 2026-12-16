@@ -10,6 +10,13 @@ O site tem **7 páginas**: `index.html`, `tributacao.html`, `bracerum.html`, `ho
 maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à toa. Ele roda depois do
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
+### LP do evento Bracerum Experience — `/experience` (2026-12-16)
+- Confirmação de presença no **Bracerum Experience (26/01/2027, BMW Top Car, Blumenau)**, gerada por
+  `docs/build_lps.py` (`pg_experience`) + `experience/experience.{css,js}` à mão. Hero com formulário (nome,
+  WhatsApp, empresa/e-mail opcionais, +1/+2/+3, interesses) → `/api/lead` com `lp: "experience"` (módulo
+  "Evento", tag `bracerum-experience`); mapa MapLibre/OpenFreeMap do local e do parque, guia do parque que
+  abre a área na maquete, maquete 3D embutida. **Horário ainda não informado** — tudo em `docs/bracerum-experience.md`.
+
 ### Formulário de contato antes do WhatsApp (2026-11-30)
 - **Todo link `wa.me` das 7 páginas** (botão flutuante `.wa-float`, rodapé da home, bloco Contato do `bracerum.html`)
   abre primeiro um formulário (`contato.js`, `<dialog>` nativo, estilos `.ctf` no `style.css`): **área de interesse**

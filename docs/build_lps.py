@@ -301,13 +301,14 @@ def lotes_map():
     return {l["id"]: l["cat"] for l in d["lotes"]}
 
 
-def montar(p, titulo_doc, desc, og, corpo, wa_msg, maquete=True, lotes=False, cfg_extra=None):
+def montar(p, titulo_doc, desc, og, corpo, wa_msg, maquete=True, lotes=False, cfg_extra=None, head_extra=""):
     p.key(*wa_msg, k="wa.msg")
     p.key(titulo_doc[0], titulo_doc[1], titulo_doc[2], k="_title")
     cfg = {"lp": p.lp, "produto": p.produto, "nome": p.nome, "maquete": "../3dmasterplan/" if maquete else ""}
     cfg.update(cfg_extra or {})
     lm = f'<script type="application/json" id="lp-lotes">{json.dumps(lotes_map(), separators=(",", ":"))}</script>' if lotes else ""
     url = f"{SITE}/{p.slug}"
+    head_extra = "\n" + head_extra if head_extra else ""
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -333,7 +334,7 @@ def montar(p, titulo_doc, desc, og, corpo, wa_msg, maquete=True, lotes=False, cf
 <link rel="stylesheet" href="../lp/lp.css?v={VERSAO}" />
 <!-- Gerado por docs/build_lps.py — não editar à mão. -->
 <script src="../tracking.js?v=1" defer></script>
-<script src="../lp/lp.js?v={VERSAO}" defer></script>
+<script src="../lp/lp.js?v={VERSAO}" defer></script>{head_extra}
 </head>
 <body>
 {topbar(p)}
@@ -1193,6 +1194,276 @@ def pg_corretores():
                   cfg_extra={"envio": "/api/corretor"})
 
 
+# ===================================================================== 8. Bracerum Experience (evento)
+# Confirmação de presença no Bracerum Experience — 26/01/2027, BMW Top Car, Blumenau (SC), a partir
+# dos convites do cliente (feed e story, 2026-12-16). O formulário do hero manda para /api/lead com
+# lp "experience" (lead no CV, módulo "Evento", tag bracerum-experience). Mapa (MapLibre +
+# OpenFreeMap, sem chave), guia do parque e a maquete 3D embutida ficam em experience/experience.js.
+# Fluxo e o que confirmar: docs/bracerum-experience.md.
+EVENTO = {
+    "data": "2027-01-26",
+    "hora": None,            # "19:00" quando o cliente passar; None = evento do dia inteiro na agenda
+    "local": "BMW Top Car",
+    "endereco": "R. Hermann Huscher, 729 — Vila Formosa, Blumenau — SC, 89023-000",
+    "lat": -26.9359395, "lng": -49.0673961,   # OpenStreetMap: "Top Car, 729, Rua Hermann Huscher"
+    "park": [-25.7715, -57.7333],
+}
+EV_GMAPS = "https://www.google.com/maps/search/?api=1&query=Top+Car+BMW+Rua+Hermann+Huscher+729+Blumenau+SC"
+EV_WAZE = "https://waze.com/ul?ll=-26.9359395,-49.0673961&navigate=yes"
+EV_GCAL = ("https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bracerum+Experience"
+           "&dates=20270126/20270127&location=BMW+Top+Car,+R.+Hermann+Huscher,+729+-+Vila+Formosa,+Blumenau+-+SC"
+           "&details=Bracerum+Park+%E2%80%94+cidade+industrial+em+Villeta,+Paraguai.+https://bracerumpark.com/experience")
+
+
+def ics_experience():
+    """experience/bracerum-experience.ics — o mesmo arquivo para o botão e para quem já confirmou."""
+    d = EVENTO["data"].replace("-", "")
+    if EVENTO["hora"]:
+        h = EVENTO["hora"].replace(":", "") + "00"
+        quando = f"DTSTART;TZID=America/Sao_Paulo:{d}T{h}\r\nDURATION:PT3H"
+    else:
+        quando = f"DTSTART;VALUE=DATE:{d}\r\nDTEND;VALUE=DATE:{int(d) + 1}"
+    return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bracerum Park//Experience//PT\r\nCALSCALE:GREGORIAN\r\n"
+            "BEGIN:VEVENT\r\nUID:bracerum-experience-20270126@bracerumpark.com\r\nDTSTAMP:20261216T120000Z\r\n"
+            f"{quando}\r\nSUMMARY:Bracerum Experience\r\n"
+            "LOCATION:BMW Top Car\\, R. Hermann Huscher\\, 729 - Vila Formosa\\, Blumenau - SC\r\n"
+            f"GEO:{EVENTO['lat']};{EVENTO['lng']}\r\n"
+            "DESCRIPTION:Bracerum Park — cidade industrial multiuso em Villeta\\, Paraguai: lotes industriais\\, "
+            "Bracerum Residence\\, Resort e Outlet. https://bracerumpark.com/experience\r\n"
+            "URL:https://bracerumpark.com/experience\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+
+
+def formulario_rsvp(p):
+    ddi = "".join(f'<option value="{v}">{t}</option>' for v, t in DDI)
+    acomp = "".join(
+        f'<label class="opt"><input type="radio" name="acompanhantes" value="{v}"{" checked" if v == "0" else ""} /><span>{p.tx("b", t)}</span></label>'
+        for v, t in [("0", T("Só eu", "Just me", "Solo yo")), ("1", T("+1")), ("2", T("+2")), ("3", T("+3"))])
+    ints = "".join(
+        f'<label class="opt"><input type="checkbox" name="produtos" value="{v}" /><span>{p.tx("b", t)}</span></label>'
+        for v, t in [("park", T("Lotes industriais", "Industrial lots", "Lotes industriales")),
+                     ("residence", T("Bracerum Residence")), ("resort", T("Bracerum Resort")),
+                     ("outlet", T("Bracerum Outlet"))])
+    return f'''<div class="form rv" id="form" data-kind="rsvp">
+  <div class="form__head">{p.tx("p", T("Confirme sua <em>presença</em>", "Confirm your <em>attendance</em>", "Confirme su <em>asistencia</em>"), "form__title")}<span class="form__date">26.01.2027</span></div>
+  {p.tx("p", T("Leva menos de um minuto. A equipe do Bracerum Park guarda o seu lugar e fala com você pelo WhatsApp.",
+               "It takes less than a minute. The Bracerum Park team saves your seat and contacts you on WhatsApp.",
+               "Lleva menos de un minuto. El equipo de Bracerum Park reserva su lugar y le escribe por WhatsApp."), "form__sub")}
+  <div class="form__bar"></div>
+  <form novalidate>
+    <label class="field">{p.tx("span", T("Nome", "Name", "Nombre"))}<input name="nome" autocomplete="name" required maxlength="100" /></label>
+    <label class="field">{p.tx("span", T("WhatsApp"))}
+      <span class="tel"><select name="ddi"{p.attr("ta", T("Código do país", "Country code", "Código de país"))}>{ddi}</select><input name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" /></span></label>
+    <div class="ev-two">
+      <label class="field">{p.tx("span", T("Empresa (opcional)", "Company (optional)", "Empresa (opcional)"))}<input name="empresa" autocomplete="organization" maxlength="100" /></label>
+      <label class="field">{p.tx("span", T("E-mail (opcional)", "E-mail (optional)", "E-mail (opcional)"))}<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" /></label>
+    </div>
+    <fieldset class="fgroup ev-fg">{p.tx("legend", T("Quantas pessoas?", "How many people?", "¿Cuántas personas?"))}<div class="opts opts--row ev-row4">{acomp}</div></fieldset>
+    <fieldset class="fgroup ev-fg">{p.tx("legend", T("O que mais te interessa? (opcional)", "What interests you most? (optional)", "¿Qué le interesa más? (opcional)"))}<div class="opts opts--row ev-row2">{ints}</div></fieldset>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <label class="check"><input type="checkbox" name="consentimento" required />{p.tx("span", T(
+        "Autorizo o Bracerum Park a falar comigo por WhatsApp, telefone e e-mail sobre o evento e os empreendimentos.",
+        "I authorise Bracerum Park to contact me by WhatsApp, phone and e-mail about the event and the developments.",
+        "Autorizo a Bracerum Park a contactarme por WhatsApp, teléfono y e-mail sobre el evento y los emprendimientos."))}</label>
+    <p class="form__err" role="alert"></p>
+    <button type="submit" class="btn btn--ink" data-track="rsvp_submit">{p.tx("span", T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))}<span class="arrow" aria-hidden="true">→</span></button>
+  </form>
+  <div class="done" hidden aria-live="polite"></div>
+  <p class="form__trust">{LOCK_SVG}{p.tx("span", T(
+      "Seus dados vão só para a equipe do Bracerum Park.",
+      "Your details go only to the Bracerum Park team.",
+      "Sus datos van solo al equipo de Bracerum Park."))}</p>
+</div>'''
+
+
+# Guia do parque: id da área na maquete (3dmasterplan/app.js, AREAS), foto, nome e uma linha.
+GUIA = [
+    ("industrial", "assets/lp/park-galpao-avenida.jpg", T("Lotes industriais", "Industrial lots", "Lotes industriales"),
+     T("614 lotes de 1.250 m² (25 × 50 m): compre um ou junte vários, até quadras inteiras. Vias para bitrem, drenagem e iluminação entregues pelo parque.",
+       "614 lots of 1,250 m² (25 × 50 m): buy one or combine several, up to whole blocks. Roads for B-double trucks, drainage and lighting delivered by the park.",
+       "614 lotes de 1.250 m² (25 × 50 m): compre uno o junte varios, hasta manzanas enteras. Vías para bitrén, drenaje e iluminación entregados por el parque.")),
+    ("condo", "assets/lp/residence-praia.jpg", T("Bracerum Residence"),
+     T("Apartamentos de 1, 2 e 3 quartos e coberturas, com praia artificial entre as torres — moradia a poucos passos do trabalho.",
+       "1, 2 and 3-bedroom flats and penthouses, with an artificial beach between the towers — homes a few steps from work.",
+       "Departamentos de 1, 2 y 3 dormitorios y penthouses, con playa artificial entre las torres — vivienda a pocos pasos del trabajo.")),
+    ("resort", "assets/lp/resort-casa-modelo.jpg", T("Bracerum Resort"),
+     T("31 lotes para casas a partir de 600 m², em condomínio fechado em volta de um lago, na borda leste do parque.",
+       "31 house lots from 600 m², in a gated community around a lake, on the park’s eastern edge.",
+       "31 lotes para casas desde 600 m², en barrio cerrado alrededor de un lago, en el borde este del parque.")),
+    ("outlet", "assets/lp/outlet-boulevard.jpg", T("Bracerum Outlet Premium"),
+     T("57 lojas na 1ª fase, de frente para a PY-19 e ao lado da entrada, à vista de todo o tráfego da rodovia.",
+       "57 stores in phase 1, facing the PY-19 next to the entrance, in full view of highway traffic.",
+       "57 locales en la 1ª fase, frente a la PY-19 y al lado de la entrada, a la vista de todo el tránsito de la ruta.")),
+    ("hotel", "assets/web/fotos/hotel-cupula-dia.jpg", T("Bracerum Hotel"),
+     T("384 studios para o técnico em missão, o executivo em visita e o comprador que quer conhecer a operação.",
+       "384 studios for the technician on assignment, the visiting executive and the buyer who wants to see the operation.",
+       "384 studios para el técnico en misión, el ejecutivo de visita y el comprador que quiere conocer la operación.")),
+    ("eventos", "assets/web/fotos/convencoes-auditorio.jpg", T("Centro de Convenções", "Convention Center", "Centro de Convenciones"),
+     T("13.500 m² sob a cúpula de vidro e um anfiteatro de 1.200 lugares, ao lado do hotel.",
+       "13,500 m² under the glass dome and a 1,200-seat amphitheatre, next to the hotel.",
+       "13.500 m² bajo la cúpula de vidrio y un anfiteatro de 1.200 lugares, al lado del hotel.")),
+    ("club", "assets/web/fotos/amen-piscina-quincho.jpg", T("Bracerum Club"),
+     T("Piscina olímpica, quadras de tênis e padel e salão de eventos para quem mora e trabalha no parque.",
+       "Olympic pool, tennis and padel courts and an event hall for those who live and work in the park.",
+       "Piscina olímpica, canchas de tenis y pádel y salón de eventos para quien vive y trabaja en el parque.")),
+    ("pista", "assets/web/fotos/aero-pista-aerea.jpg", T("Pista de pouso", "Airstrip", "Pista de aterrizaje"),
+     T("1.460 m de pista dentro do parque, com hangares e heliponto no pátio do Bracerum Cargo Airport.",
+       "A 1,460 m runway inside the park, with hangars and a helipad on the Bracerum Cargo Airport apron.",
+       "1.460 m de pista dentro del parque, con hangares y helipuerto en la plataforma del Bracerum Cargo Airport.")),
+    ("portaria", "assets/web/fotos/portaria.jpg", T("Entrada e Gate", "Entrance and gate", "Entrada y acceso"),
+     T("Acesso pela PY-19 no meio da frente do parque; o caminhão espera no pátio, fora da área industrial, e entra quando é chamado.",
+       "Access from the PY-19 in the middle of the frontage; trucks wait in the yard, outside the industrial area, and enter when called.",
+       "Acceso por la PY-19 en el medio del frente; el camión espera en el patio, fuera del área industrial, y entra cuando lo llaman.")),
+]
+GUIA_MAIS = [
+    ("tecnologico", T("Centro Tecnológico", "Technology Center", "Centro Tecnológico")),
+    ("supermercado", T("Bracerum Market")),
+    ("escola", T("Escola e creche", "School and daycare", "Escuela y guardería")),
+    ("ambulatorio", T("Ambulatório", "Outpatient clinic", "Ambulatorio")),
+    ("bombeiros", T("Bombeiros e posto policial", "Fire station and police post", "Bomberos y puesto policial")),
+    ("hangares", T("Hangares", "Hangars", "Hangares")),
+    ("posto", T("Posto e Clube do Caminhoneiro", "Fuel station and Truckers’ Club", "Estación y Club del Camionero")),
+]
+
+
+def guia(p):
+    cards = []
+    for i, (aid, foto, nome, txt) in enumerate(GUIA, 1):
+        cards.append(f'''<article class="gcard">
+  <div class="gcard__img">{img(foto)}<span class="gcard__n">{i:02d}</span></div>
+  <div class="gcard__body">{p.tx("h3", nome, "h3")}{p.tx("p", txt)}
+  <a class="linkarrow" href="../3dmasterplan/#{aid}" data-area="{aid}" data-track="guide_area">{p.tx("span", T("Ver na maquete 3D", "See it in the 3D model", "Ver en la maqueta 3D"))}<span class="arrow" aria-hidden="true">→</span></a></div>
+</article>''')
+    chips = "".join(f'<a href="../3dmasterplan/#{aid}" data-area="{aid}" data-track="guide_area">{p.tx("span", nome)}</a>' for aid, nome in GUIA_MAIS)
+    return f'''<div class="guide rv">{"".join(cards)}</div>
+<div class="chips rv">{p.tx("span", T("E ainda:", "And also:", "Y además:"), "chips__lbl")}{chips}</div>'''
+
+
+def pg_experience():
+    p = Pagina("experience", "experience", "geral", "Bracerum Experience",
+               cta=T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))
+    corpo = f'''<section class="hero ev-hero" id="topo">
+  <div class="hero__bg" aria-hidden="true">{img("assets/lp/resort-casa-modelo.jpg", lazy=False, big=True)}</div>
+  <div class="hero__copy">
+    {p.tx("span", T("Você está convidado", "You are invited", "Usted está invitado"), "eyebrow")}
+    <h1 class="hero__title display ev-title">Bracerum <em>Experience</em></h1>
+    {p.tx("p", T("Conheça o futuro da sua expansão para o Paraguai. Com Bracerum Residence, Resort, Outlet, loteamentos e muito mais.",
+                 "Discover the future of your expansion into Paraguay. With Bracerum Residence, Resort, Outlet, industrial lots and much more.",
+                 "Conozca el futuro de su expansión a Paraguay. Con Bracerum Residence, Resort, Outlet, loteos y mucho más."), "ev-lead")}
+    <div class="ev-date">
+      <b>26.{p.tx("span", T("JAN", "JAN", "ENE"))}</b>
+      <div><strong>BMW Top Car</strong><span>R. Hermann Huscher, 729</span><span>Vila Formosa, Blumenau — SC</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn--sand" href="#local" data-track="hero_local">{p.tx("span", T("Como chegar", "Getting there", "Cómo llegar"))}<span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn--line" href="{EV_GCAL}" target="_blank" rel="noopener" data-track="add_calendar">{p.tx("span", T("Salvar na agenda", "Add to calendar", "Guardar en la agenda"))}</a>
+    </div>
+  </div>
+  {formulario_rsvp(p)}
+</section>
+<section class="sec" id="evento">
+  {stats(p, [(T("26.01"), T("terça-feira, 26 de janeiro de 2027", "Tuesday, 26 January 2027", "martes, 26 de enero de 2027")),
+             (T("Blumenau"), T("na BMW Top Car, Vila Formosa (SC)", "at BMW Top Car, Vila Formosa (SC)", "en BMW Top Car, Vila Formosa (SC)")),
+             (T("4"), T("produtos à venda: lotes industriais, Residence, Resort e Outlet", "products for sale: industrial lots, Residence, Resort and Outlet", "productos en venta: lotes industriales, Residence, Resort y Outlet")),
+             (T("1%"), T("tributo único sobre o valor agregado, no regime de Maquila", "single tax on value added, under the Maquila regime", "tributo único sobre el valor agregado, en el régimen de Maquila"))])}
+  {split(p, "assets/web/fotos/park-aereo-rio.jpg", "Vista aérea do Bracerum Park às margens do rio",
+         T("O evento", "The event", "El evento"),
+         T("O Bracerum Park <em>vem até Blumenau.</em>", "Bracerum Park <em>comes to Blumenau.</em>", "Bracerum Park <em>llega a Blumenau.</em>"),
+         [T("No Bracerum Experience, a equipe do Bracerum Park apresenta a cidade industrial que está nascendo em Villeta, no Paraguai, às margens da PY-19 e no centro do Mercosul: lotes industriais, apartamentos, casas e lojas num endereço só.",
+            "At Bracerum Experience, the Bracerum Park team presents the industrial city taking shape in Villeta, Paraguay, on the PY-19 and at the heart of Mercosur: industrial lots, apartments, houses and stores at one address.",
+            "En Bracerum Experience, el equipo de Bracerum Park presenta la ciudad industrial que está naciendo en Villeta, Paraguay, sobre la PY-19 y en el centro del Mercosur: lotes industriales, departamentos, casas y locales en una sola dirección."),
+          T("É a chance de ver o masterplan na maquete 3D, entender a tributação paraguaia com quem faz o enquadramento e conversar sobre a sua operação ou o seu investimento, frente a frente.",
+            "It is a chance to see the masterplan in the 3D model, understand Paraguayan taxation with the people who handle the set-up, and talk about your operation or investment face to face.",
+            "Es la oportunidad de ver el masterplan en la maqueta 3D, entender la tributación paraguaya con quien hace el encuadre y conversar sobre su operación o su inversión, cara a cara.")],
+         extra=feats(p, [("predios", T("Masterplan na maquete 3D", "Masterplan in the 3D model", "Masterplan en la maqueta 3D"), None),
+                         ("galpao", T("Lotes industriais a partir de 1.250 m²", "Industrial lots from 1,250 m²", "Lotes industriales desde 1.250 m²"), None),
+                         ("praia", T("Residence, Resort e Outlet", "Residence, Resort and Outlet", "Residence, Resort y Outlet"), None),
+                         ("pct", T("Tributação no Paraguai: Maquila e 1%", "Paraguayan taxation: Maquila and 1%", "Tributación en Paraguay: Maquila y 1%"), None)]),
+         cap=T("Bracerum Park, Villeta · imagem ilustrativa", "Bracerum Park, Villeta · illustrative image", "Bracerum Park, Villeta · imagen ilustrativa"))}
+</section>
+<section class="sec ink" id="local">
+  {head_sec(p, T("Local", "Venue", "Lugar"),
+            T("BMW Top Car, <em>Blumenau.</em>", "BMW Top Car, <em>Blumenau.</em>", "BMW Top Car, <em>Blumenau.</em>"),
+            T("R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC). Toque no mapa para ver também onde fica o Bracerum Park, em Villeta.",
+              "R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC). Use the map to also see where Bracerum Park is, in Villeta.",
+              "R. Hermann Huscher, 729 — Vila Formosa, Blumenau (SC). Use el mapa para ver también dónde queda Bracerum Park, en Villeta."))}
+  <div class="evmap rv">
+    <div class="evmap__map" id="evmap" role="region"{p.attr("ta", T("Mapa do local do evento", "Map of the event venue", "Mapa del lugar del evento"))}>
+      <noscript><a href="{EV_GMAPS}">Google Maps</a></noscript>
+    </div>
+    <div class="evmap__side">
+      <div class="evmap__tabs" role="group">
+        <button type="button" data-go="evento" aria-pressed="true">{p.tx("span", T("O evento · Blumenau", "The event · Blumenau", "El evento · Blumenau"))}</button>
+        <button type="button" data-go="park" aria-pressed="false">{p.tx("span", T("O parque · Villeta", "The park · Villeta", "El parque · Villeta"))}</button>
+        <button type="button" data-go="ambos" aria-pressed="false">{p.tx("span", T("Os dois", "Both", "Los dos"))}</button>
+      </div>
+      <dl class="evmap__dl">
+        <div>{p.tx("dt", T("Quando", "When", "Cuándo"))}{p.tx("dd", T("Terça-feira, 26 de janeiro de 2027", "Tuesday, 26 January 2027", "Martes, 26 de enero de 2027"))}</div>
+        <div>{p.tx("dt", T("Onde", "Where", "Dónde"))}<dd>BMW Top Car<br />R. Hermann Huscher, 729<br />Vila Formosa, Blumenau — SC</dd></div>
+        <div>{p.tx("dt", T("Horário", "Time", "Horario"))}{p.tx("dd", T("A equipe confirma pelo WhatsApp de quem confirmar presença.", "The team confirms it on WhatsApp to everyone who RSVPs.", "El equipo lo confirma por WhatsApp a quien confirme asistencia."))}</div>
+      </dl>
+      <div class="btns">
+        <a class="btn btn--sand" href="{EV_GMAPS}" target="_blank" rel="noopener" data-track="map_google">Google Maps<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--line" href="{EV_WAZE}" target="_blank" rel="noopener" data-track="map_waze">Waze</a>
+        <a class="btn btn--line" href="../experience/bracerum-experience.ics" download data-track="add_calendar_ics">{p.tx("span", T("Agenda (.ics)", "Calendar (.ics)", "Agenda (.ics)"))}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec paper2" id="guia">
+  {head_sec(p, T("Guia do parque", "Park guide", "Guía del parque"),
+            T("Uma cidade inteira, <em>ponto por ponto.</em>", "A whole city, <em>point by point.</em>", "Una ciudad entera, <em>punto por punto.</em>"),
+            T("O que você vai conhecer no Bracerum Experience. Cada ponto abre na maquete 3D logo abaixo — gire, aproxime e veja onde fica.",
+              "What you will see at Bracerum Experience. Each point opens in the 3D model just below — rotate, zoom and see where it is.",
+              "Lo que va a conocer en Bracerum Experience. Cada punto se abre en la maqueta 3D justo abajo — gire, acerque y vea dónde queda."))}
+  {guia(p)}
+</section>
+<section class="sec ink mp3d" id="masterplan">
+  {head_sec(p, T("Masterplan 3D", "3D masterplan", "Masterplan 3D"),
+            T("Explore o parque <em>antes do evento.</em>", "Explore the park <em>before the event.</em>", "Explore el parque <em>antes del evento.</em>"),
+            T("A maquete do Masterplan V14, com os 614 lotes e a disponibilidade ao vivo do mapa de vendas. Arraste para girar; Ctrl + roda (ou dois dedos) para aproximar.",
+              "The Masterplan V14 model, with all 614 lots and live availability from the sales map. Drag to rotate; Ctrl + wheel (or two fingers) to zoom.",
+              "La maqueta del Masterplan V14, con los 614 lotes y la disponibilidad en vivo del mapa de ventas. Arrastre para girar; Ctrl + rueda (o dos dedos) para acercar."))}
+  <div class="mp3d__frame rv"><iframe id="mp3d" title="Masterplan 3D do Bracerum Park" data-src="../3dmasterplan/?embed=1" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+  <div class="btns rv"><a class="btn btn--sand" href="../3dmasterplan/" data-track="open_3d">{p.tx("span", T("Abrir a maquete em tela cheia", "Open the model full screen", "Abrir la maqueta en pantalla completa"))}<span class="arrow" aria-hidden="true">→</span></a></div>
+</section>
+<section class="sec" id="produtos">
+  {head_sec(p, T("Os produtos", "The products", "Los productos"),
+            T("O que estará <em>à venda no evento.</em>", "What will be <em>for sale at the event.</em>", "Lo que estará <em>en venta en el evento.</em>"),
+            T("Cada um tem a sua página, com valores e disponibilidade — para chegar ao evento já sabendo o que quer ver.",
+              "Each has its own page, with prices and availability — so you arrive knowing what you want to see.",
+              "Cada uno tiene su página, con valores y disponibilidad — para llegar al evento sabiendo qué quiere ver."))}
+  {cards_produtos(p)}
+</section>
+{sec_paraguai(p)}
+{sec_faq(p, [
+    (T("Qual o horário do evento?", "What time is the event?", "¿A qué hora es el evento?"),
+     T("A equipe do Bracerum Park confirma o horário e os detalhes pelo WhatsApp de quem confirmar presença neste formulário.",
+       "The Bracerum Park team confirms the time and details on WhatsApp to everyone who confirms through this form.",
+       "El equipo de Bracerum Park confirma el horario y los detalles por WhatsApp a quien confirme asistencia en este formulario.")),
+    (T("Posso levar alguém?", "Can I bring someone?", "¿Puedo llevar a alguien?"),
+     T("Informe no formulário quantas pessoas vão com você — assim a equipe prepara o lugar de todos.",
+       "Tell us in the form how many people are coming with you — so the team can prepare a seat for everyone.",
+       "Indique en el formulario cuántas personas van con usted — así el equipo prepara el lugar de todos.")),
+    (T("Não vou conseguir ir. Como conheço o parque?", "I can’t make it. How can I see the park?", "No puedo ir. ¿Cómo conozco el parque?"),
+     T("Pela maquete 3D desta página, lote por lote, e pelo WhatsApp do Bracerum Park: a equipe apresenta tudo online ou agenda uma visita a Villeta.",
+       "Through the 3D model on this page, lot by lot, and on the Bracerum Park WhatsApp: the team presents everything online or books a visit to Villeta.",
+       "Con la maqueta 3D de esta página, lote por lote, y por el WhatsApp de Bracerum Park: el equipo presenta todo en línea o agenda una visita a Villeta.")),
+    FAQ_ONDE])}
+{final(p, T("Nos vemos <em>dia 26.</em>", "See you <em>on the 26th.</em>", "Nos vemos <em>el 26.</em>"),
+       T("Confirme sua presença ou fale com a equipe do Bracerum Park pelo WhatsApp.",
+         "Confirm your attendance or talk to the Bracerum Park team on WhatsApp.",
+         "Confirme su asistencia o hable con el equipo de Bracerum Park por WhatsApp."),
+       cta=T("Confirmar presença", "Confirm attendance", "Confirmar asistencia"))}'''
+    return montar(p, T("Bracerum Experience · 26 de janeiro · Blumenau", "Bracerum Experience · 26 January · Blumenau", "Bracerum Experience · 26 de enero · Blumenau"),
+                  "Você está convidado: Bracerum Experience, 26 de janeiro de 2027, na BMW Top Car em Blumenau (SC). Confirme sua presença e conheça o Bracerum Park.",
+                  "experience", corpo,
+                  T("Olá! Recebi o convite do Bracerum Experience (26/01, Blumenau) e gostaria de saber mais.",
+                    "Hello! I received the invitation to Bracerum Experience (26 Jan, Blumenau) and would like to know more.",
+                    "¡Hola! Recibí la invitación a Bracerum Experience (26/01, Blumenau) y me gustaría saber más."),
+                  cfg_extra={"envio": "/api/lead", "evento": EVENTO, "gcal": EV_GCAL},
+                  head_extra='<link rel="stylesheet" href="../experience/experience.css?v=1" />\n<script src="../experience/experience.js?v=1" defer></script>')
+
+
 PAGINAS = {
     "folderpark": (pg_park, "assets/lp/park-galpao-avenida.jpg"),
     "folderresidence": (pg_residence, "assets/lp/residence-praia.jpg"),
@@ -1201,6 +1472,7 @@ PAGINAS = {
     "foldermapadisponibilidade": (pg_mapa, "3dmasterplan/data/poster.jpg"),
     "folderlp": (pg_geral, "assets/web/fotos/park-aereo-rio.jpg"),
     "corretores": (pg_corretores, "assets/web/fotos/park-boulevard-aereo.jpg"),
+    "experience": (pg_experience, "assets/lp/resort-casa-modelo.jpg"),
 }
 
 
@@ -1226,6 +1498,9 @@ def main():
         with open(os.path.join(ROOT, slug, "index.html"), "w", encoding="utf-8") as fh:
             fh.write(pagina)
         og(slug, foto)
+        if slug == "experience":
+            with open(os.path.join(ROOT, slug, "bracerum-experience.ics"), "w", encoding="utf-8", newline="") as fh:
+                fh.write(ics_experience())
         print(f"{slug}/index.html  {len(pagina.encode()) / 1024:.0f} KB")
 
 
