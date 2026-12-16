@@ -14,9 +14,12 @@ que são o que o cliente já aprovou. Muda a forma de fotografar.
    ambiente. Na mesma conversa, a imagem seguinte tende a copiar a anterior.
 2. Anexe a referência de arquitetura indicada no prompt (os arquivos `ref-*.jpg` desta pasta). Ela
    segura a forma e os materiais do prédio. O prompt diz para **não** copiar o estilo de render dela.
-3. Se quiser, anexe também uma das fotos de estilo do cliente (as AD100). Antes, **recorte o logo
-   "AD100"**: gerador copia texto de referência para a imagem. A foto 4 (pavilhões entre folhas) e a 6
-   (torre à beira d'água) já não têm texto. Os prompts funcionam sem elas: o estilo está escrito.
+3. **Anexe sempre uma ou duas fotos de estilo** (`estilo-1` a `estilo-4`: as AD100 do cliente
+   recortadas sem o logo — enviadas à parte, **não ficam no repositório**). Na primeira tentativa (A3,
+   16/12), só com o texto, a imagem saiu amarelada e com cara de render. Antes do prompt, escreva:
+   "as imagens de estilo servem só para a fotografia — cor, luz, contraste, textura —, não para os
+   objetos". Use a foto 1 (encoberto) ou a 3 (escada) para cenas com sombra e madeira; a 2 (pergolado
+   ao sol) para cenas de sol; a 4 (jardim em camadas) para fachadas vistas através da vegetação.
 4. Cole o prompt inteiro (o bloco `text`) e envie.
 5. Confira com o **checklist** (seção 5). Para corrigir, use os **ajustes** (seção 4) na mesma
    conversa, **um problema por vez**.
@@ -113,7 +116,7 @@ variação horizontal 3:2 na seção 4.
 | **Enquadramento** | **Fragmento** em vez do prédio inteiro. Linhas que conduzem (deck, ripado, escada, pilares), simetria ou ponto de fuga único. Formato vertical. |
 | **Planos** | Três a cinco camadas, sempre com primeiro plano (folhas, móvel, água), arquitetura nítida no meio e paisagem/céu no fundo. |
 | **Moldura** | O próprio lugar emoldura a foto: forro, pergolado, copa de árvore, galho. |
-| **Materiais** | Madeira cor de mel e madeira escura, pedra em lâminas, pedra calcária clara, concreto, aço grafite/bronze muito fino, linho, corda, vidro com caixilho escuro. Ritmo de elementos repetidos (pilares, ripas, cabos). |
+| **Materiais** | Madeira escura, oleada e envelhecida, pedra em lâminas, pedra calcária clara, concreto, aço grafite/bronze muito fino, linho, corda, vidro com caixilho escuro. Ritmo de elementos repetidos (pilares, ripas, cabos). |
 | **Paisagismo** | Tropical, denso e em camadas. Folhagem grande (bananeira, ave-do-paraíso, filodendro), trepadeiras pendentes, canteiros com pedrisco escuro. A vegetação encosta na arquitetura e às vezes passa por cima dela. |
 | **Humanização** | Quase sem gente. A vida aparece nos objetos (espreguiçadeira, almofada, balanço, poltrona, mesinha) e no movimento (folhas caindo, lancha). |
 | **Cor** | Contida: verdes oliva e sálvia, madeira, creme, grafite e céu claro. A saturação fica abaixo da de um folheto e a única cor forte é a da vegetação. |
@@ -191,6 +194,7 @@ PLANOS E PAISAGISMO: na borda esquerda, um canteiro baixo com pedrisco escuro, f
 PESSOAS: no máximo uma, um operador de uniforme cinza-claro, pequeno, de costas, andando longe.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida e natural: brancos, cinzas, concreto, verdes oliva e céu claro. Sombras profundas com detalhe, altas-luzes do céu que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem céu azul intenso, sem halo, sem flare artificial, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana perto do rio Paraguai, clima subtropical. Nenhum morro, serra ou mar; horizonte baixo e reto. Solo bege-acinzentado, não terra vermelha.
 REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa, nenhum veículo, faixa ou sinalização vermelha ou laranja. Nenhum texto, logotipo, placa legível ou marca d'água.
 ```
@@ -212,11 +216,12 @@ PLANOS:
 3. Meio: o pórtico azul, a fachada de vidro e a telha branca do galpão, com o ritmo das nervuras da telha marcado pela luz rasante.
 4. Fundo: duas palmeiras karanda'y e um céu claro, com nuvens leves e esparsas.
 
-LUZ: manhã cedo, sol baixo e dourado vindo da esquerda, rasante sobre a telha. As bordas brilham e o resto fica em meia-luz quente.
+LUZ: manhã cedo, sol baixo vindo da esquerda, rasante sobre a telha. O sol aquece só as bordas que toca; o resto da imagem fica em meia-luz neutra, sem tom amarelado.
 
 PESSOAS: nenhuma.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida e natural: brancos, cinzas, o azul do pórtico, verdes oliva e sálvia, pedra bege. Sombras profundas com detalhe, altas-luzes que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem céu azul intenso, sem halo, sem flare artificial, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana perto do rio Paraguai, clima subtropical. Nenhum morro, serra ou mar; horizonte baixo e reto. Solo bege-acinzentado, não terra vermelha.
 REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum texto, logotipo, placa legível ou marca d'água.
 ```
@@ -237,6 +242,7 @@ LUZ: dentro, luz natural fria e difusa das telhas translúcidas; fora, sol quent
 PESSOAS: nenhuma. No máximo uma empilhadeira parada, pequena, no meio do caminho.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: cinzas, grafite, concreto, papelão neutro e um pouco de verde no fundo. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície plana; o que se vê pelo portão é campo plano, sem morro nem mar.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum palete, caixa, faixa ou equipamento vermelho, laranja ou amarelo-ovo. Nenhum texto, logotipo, placa legível ou marca d'água.
 ```
@@ -257,6 +263,7 @@ LUZ: fim de tarde, sol baixo e lateral, luz quente sobre o branco e sombra níti
 PESSOAS: nenhuma.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão. Cor contida: branco quente, cinza, sombra azulada, verde-palha. Grão fino de filme. Sem HDR, sem saturação, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
 ```
 
@@ -279,11 +286,12 @@ CÂMERA: grande-angular de 16 mm, câmera no chão apontada para cima (contra-pl
 
 PRIMEIRO PLANO: galhos de um lapacho amarelo (ipê-amarelo) entram pelas bordas, fora de foco, e algumas flores amarelas caem pelo ar, levemente borradas pelo movimento. É o que dá vida à imagem.
 
-LUZ: fim de tarde dourado. O sol está quase escondido atrás da quina da torre, à direita, e produz uma pequena estrela de luz real na borda, sem flare exagerado. A fachada do lado da luz fica dourada e a outra em sombra azulada. O céu vai do azul-claro ao pêssego suave.
+LUZ: fim de tarde. O sol está quase escondido atrás da quina da torre, à direita, e produz uma pequena estrela de luz real na borda, sem flare exagerado. A fachada do lado da luz esquenta de leve e a outra fica em sombra neutra. O céu vai do azul-claro ao pêssego suave.
 
 PESSOAS: nenhuma.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: branco quente, pedra bege, tijolo terroso, madeira, amarelo do lapacho, céu claro. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície plana, clima subtropical. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa, nenhum letreiro. Nenhum texto, logotipo ou marca d'água.
 ```
@@ -297,7 +305,7 @@ A IMAGEM ANEXADA mostra a praia artificial do condomínio, que fica entre as tor
 
 CENA E PLANOS:
 1. Primeiro plano, cortado na borda inferior esquerda e levemente desfocado: uma poltrona de madeira com almofada de linho cru.
-2. A varanda: piso de porcelanato claro, ripado de madeira cor de mel numa parede lateral e uma churrasqueira embutida revestida de pedra bege. Uma hamaca paraguaya de algodão cru, com franjas, está pendurada na diagonal entre dois ganchos. Numa mesinha de madeira, uma guampa de tereré com bombilla de metal e uma garrafa térmica.
+2. A varanda: piso de porcelanato claro, ripado de madeira escura oleada numa parede lateral e uma churrasqueira embutida revestida de pedra bege. Uma hamaca paraguaya de algodão cru, com franjas, está pendurada na diagonal entre dois ganchos. Numa mesinha de madeira, uma guampa de tereré com bombilla de metal e uma garrafa térmica.
 3. O guarda-corpo de vidro com perfil metálico escuro e, na quina, um vaso com jiboia caindo.
 4. Lá embaixo: a praia artificial vista de cima em diagonal, com a areia, a água e as espreguiçadeiras, entre palmeiras karanda'y e maciços tropicais.
 5. Fundo: a lateral de outra torre igual, parcialmente, e o horizonte plano com a linha da mata nativa sob o céu.
@@ -309,30 +317,55 @@ LUZ: tarde de sol forte, com nuvens cúmulo brancas no céu azul-claro. A cobert
 PESSOAS: nenhuma. A vida está nos objetos: a hamaca, o tereré, a almofada amassada.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: linho, madeira, pedra bege, verde da vegetação, água verde-turquesa suave (não neon). Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar; a água é a piscina-praia do condomínio.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa, nenhuma almofada, toalha ou ombrelone vermelho. Nenhum texto, logotipo ou marca d'água.
 ```
 
-**A3 — O terraço da cobertura** (gramática das fotos 1 e 2). Anexar `ref-A-varanda-humanizacao.jpg`.
+**A3 — O terraço da cobertura** (gramática das fotos 1 e 2). Anexar `estilo-1-varanda-encoberto.jpg`,
+`estilo-2-pergolado-sol.jpg` e `ref-A-varanda-humanizacao.jpg`.
+
+> Versão 2 (2026-12-16). A primeira saiu amarelada e com cara de render: madeira laranja de
+> laminado novo, céu azul saturado, tudo iluminado por igual, tudo novo e alinhado, a mesa inteira
+> à mostra. Esta pede um trecho menor, primeiro plano desfocado, madeira escura envelhecida, céu
+> quase branco e cor neutra, e anexa as fotos de estilo do cliente.
 
 ```text
-Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do terraço gourmet de uma cobertura duplex do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
+Crie uma única fotografia, formato vertical 4:5, no maior tamanho disponível. Tem que parecer uma foto de verdade, tirada por um fotógrafo de arquitetura para uma revista de alto padrão — não um render, não uma imagem de computador.
 
-A IMAGEM ANEXADA mostra os materiais aprovados do Residence: ripado vertical de madeira cor de mel, banco de madeira, parede de pedra clara e caixilhos escuros. Use os materiais. Não copie a pessoa nem o estilo de render.
+IMAGENS ANEXADAS:
+1 e 2) Fotos de referência de ESTILO. Copie delas a fotografia: a cor neutra e pouco saturada, o céu claro quase branco, as sombras profundas sob o forro, o contraste entre o abrigo escuro e o exterior claro, a textura real dos materiais e o primeiro plano desfocado. Não copie os objetos, a paisagem, os morros nem as flores vermelhas delas.
+3) Os materiais aprovados do Bracerum Residence: ripado vertical de madeira, banco de madeira, parede de pedra clara e caixilhos escuros. Use os materiais; não copie a pessoa nem a luz dourada.
 
-CENA: o terraço no último andar, visto de uma ponta à outra. Um pergolado de vigas de madeira cobre metade dele e as vigas desenham sombras listradas nítidas no piso de pedra clara. Das vigas caem trepadeiras pendentes (jiboia e filodendro). Embaixo do pergolado há uma mesa de jantar de madeira maciça para oito pessoas, com cadeiras de corda. Na parte aberta, duas espreguiçadeiras de madeira com almofadas de linho e floreiras de concreto com ave-do-paraíso branca e capins. O guarda-corpo é de vidro com perfil escuro.
+CENA: um trecho do terraço gourmet de uma cobertura do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai. Um pergolado de vigas grossas de madeira escura oleada, envelhecida pelo sol, com o topo das vigas acinzentado, cobre a cena e ocupa a faixa de cima da imagem, em sombra. Das vigas caem algumas trepadeiras (jiboia e filodendro), irregulares, com folhas de tamanhos diferentes. Embaixo, só a ponta de uma mesa longa de madeira maciça escura, cortada pela borda da imagem, com duas cadeiras de corda fora de alinhamento. O piso é de pedra clara com manchas de água e uma ou duas folhas secas. Uma parede de pedra em lâminas cinza-bege segura a borda esquerda. O guarda-corpo é de vidro com perfil grafite fino.
 
-CÂMERA: lente de 24 mm, perspectiva de um ponto ao longo do terraço, verticais retas, f/8. O pergolado ocupa a parte de cima da imagem e emoldura a vista.
+PRIMEIRO PLANO: muito perto da câmera, cortado na borda inferior esquerda e bem desfocado, o braço de uma poltrona de linho cru e uma mesinha lateral de madeira com uma guampa de tereré e uma garrafa térmica de aço escovado.
 
-FUNDO: a vista do alto sobre a copa das árvores do condomínio, outras torres baixas iguais e, longe, os telhados brancos dos galpões do parque industrial e o horizonte totalmente plano.
+FUNDO: através do vão do pergolado, a copa das árvores do condomínio, o telhado de outra torre baixa e o horizonte totalmente plano, longe, com uma linha fina de telhados brancos de galpões.
 
-LUZ: meio-dia de sol duro com nuvens cúmulo. Sombras listradas e nítidas do pergolado e céu azul-claro.
+CÂMERA: lente de 35 mm, altura de uma pessoa sentada (1,1 m), verticais retas, f/5.6. Mostre menos, não mais: é um fragmento do terraço, não o terraço inteiro.
 
-PESSOAS: nenhuma. Sobre a mesa, uma guampa de tereré com a térmica e um livro aberto virado para baixo.
+LUZ: fim de manhã com céu encoberto alto e claro. Luz difusa e suave; as vigas desenham no piso só uma sombra listrada fraca, de contorno macio. O céu fica quase branco, levemente acinzentado. Sob o pergolado, sombra profunda com detalhe.
 
-ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira, linho, pedra clara, verde, céu claro. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
-LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no horizonte.
+PESSOAS: nenhuma.
+
+COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado. Saturação baixa: verdes oliva e acinzentados, madeira castanho-escura, pedra cinza-bege, linho cru, grafite. Como um negativo colorido de médio formato digitalizado, com grão fino e leve vinheta. Sem HDR, sem nitidez exagerada, sem brilho de CGI, sem céu azul, sem nuvens de desenho.
+IMPERFEIÇÕES REAIS: pátina na madeira, manchas de água na pedra, folhas caídas, almofada amassada, cadeiras desalinhadas. Nada novo de loja, nada posto em cena.
+LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A3 — corrigir a imagem que já saiu** (colar na mesma conversa, antes de tentar a versão 2):
+
+```text
+Refaça esta imagem como uma fotografia de verdade de revista de arquitetura, e não um render. Mantenha o pergolado, a mesa e a vista, mas:
+- balanço de branco neutro, sem nenhum tom amarelado ou alaranjado;
+- madeira bem mais escura, castanho-escura, envelhecida e acinzentada no topo das vigas, com variação entre as peças — nada de madeira laranja de laminado;
+- céu claro, encoberto, quase branco — tire o azul forte e as nuvens de desenho;
+- luz difusa de céu encoberto: sombras do pergolado fracas e macias, e sombra profunda embaixo dele;
+- saturação baixa, verdes acinzentados, grão fino de filme;
+- imperfeições reais: manchas de água no piso, folhas secas, cadeiras um pouco desalinhadas, almofada amassada;
+- aproxime a câmera: mostre só a ponta da mesa e ponha em primeiro plano, desfocado, o braço de uma poltrona de linho com a guampa de tereré numa mesinha.
 ```
 
 **A4 — A praia entre as torres, vista da água** (gramática da foto 6). Anexar `ref-A-praia-artificial.jpg` e `ref-A-torre-residence.jpg`.
@@ -351,6 +384,7 @@ LUZ: crepúsculo, dez minutos depois do pôr do sol. O céu vai de um azul profu
 ESCALA E VIDA: uma única pessoa, pequena, sentada na beira da areia com os pés na água, de costas. Ou, em vez dela, uma garça-branca parada na água rasa.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, dourado suave, branco quente, verde escuro e a água verde-azulada calma (não turquesa neon). Grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra, mar ou praia oceânica. A água é a piscina-praia do condomínio.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
 ```
@@ -362,7 +396,7 @@ Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho
 
 A IMAGEM ANEXADA mostra a torre aprovada, apoiada em pilotis com garagem no térreo. Mantenha os materiais (reboco branco, pedra bege, madeira e metal escuro). Não copie o estilo de render.
 
-CENA: o caminho de pedestres que atravessa o térreo sob a torre, visto exatamente pelo eixo. O teto baixo é forrado de ripado de madeira cor de mel, com as ripas correndo na direção do ponto de fuga. Dos dois lados há pilares de concreto aparente claro em ritmo e floreiras baixas embutidas com filodendros e samambaias. À direita, a porta de vidro do hall, com caixilho escuro e luz interna quente. O piso é de pedra clara com junta fina. No fim do túnel, a abertura emoldura o jardim ensolarado da praia artificial: palmeiras karanda'y e um brilho de água.
+CENA: o caminho de pedestres que atravessa o térreo sob a torre, visto exatamente pelo eixo. O teto baixo é forrado de ripado de madeira escura oleada, com as ripas correndo na direção do ponto de fuga. Dos dois lados há pilares de concreto aparente claro em ritmo e floreiras baixas embutidas com filodendros e samambaias. À direita, a porta de vidro do hall, com caixilho escuro e luz interna quente. O piso é de pedra clara com junta fina. No fim do túnel, a abertura emoldura o jardim ensolarado da praia artificial: palmeiras karanda'y e um brilho de água.
 
 CÂMERA: lente de 24 mm tilt-shift, no eixo exato, a 1,5 m do chão, simetria rigorosa, verticais retas, f/8.
 
@@ -371,6 +405,7 @@ LUZ: fim de tarde. Um raio de sol baixo entra de lado e risca o piso. O túnel f
 PESSOAS: nenhuma. Uma bicicleta encostada num pilar é o único sinal de vida.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira, concreto claro, pedra, verde. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, número ou marca d'água.
 ```
 
@@ -379,7 +414,7 @@ REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, número ou marca
 ```text
 Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de interiores de um apartamento de 2 quartos do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai.
 
-A IMAGEM ANEXADA mostra os materiais aprovados (ripado de madeira cor de mel, pedra clara, caixilhos escuros) e o tom de humanização que o cliente gostou. Use os materiais. Não copie a pessoa nem o estilo de render.
+A IMAGEM ANEXADA mostra os materiais aprovados (ripado de madeira escura oleada, pedra clara, caixilhos escuros) e o tom de humanização que o cliente gostou. Use os materiais. Não copie a pessoa nem o estilo de render.
 
 CENA: o living integrado visto da cozinha, em direção à varanda. O piso é de porcelanato grande, cinza-claro e fosco. Há um sofá de linho cru baixo, mesa de centro de madeira maciça, um tapete de lã natural, uma luminária de piso de papel de arroz e um vaso de cerâmica com um galho seco. A porta de correr de vidro, com perfil escuro e piso a teto, está toda aberta para a varanda, onde se vê a churrasqueira em pedra e o guarda-corpo de vidro. Lá fora, a copa das palmeiras e um pedaço da praia artificial. O ar-condicionado split é discreto, branco, na parede lateral.
 
@@ -390,6 +425,7 @@ LUZ: só luz natural, fim de tarde. O sol baixo entra pela varanda em faixas lon
 PESSOAS: nenhuma. Sobre a mesa, uma guampa de tereré e um livro aberto; uma manta de algodão jogada no braço do sofá.
 
 ESTILO FOTOGRÁFICO: fotografia de interiores editorial, de revista de alto padrão. Cor contida: linho, madeira, cinza-claro, verde lá fora. Sombras com detalhe, grão fino de filme. Sem HDR, sem aspecto de CGI, sem decoração de catálogo.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa (nenhuma almofada, objeto ou flor vermelha). Nenhum texto, logotipo, quadro com letras ou marca d'água.
 ```
 
@@ -416,11 +452,12 @@ PLANOS:
 
 CÂMERA: lente de 35 mm, altura dos olhos, verticais retas, f/8.
 
-LUZ: nascer do sol, luz dourada, baixa e lateral vinda da esquerda. A borda da laje brilha e o resto fica em meia-luz quente. A janela do living tem uma luz interna suave.
+LUZ: nascer do sol, luz baixa e lateral vinda da esquerda. O sol aquece só a borda da laje; o resto fica em meia-luz neutra, sem tom amarelado. A janela do living tem uma luz interna suave.
 
 PESSOAS: nenhuma. Nenhum carro, ou no máximo um carro cinza parcialmente visível sob a laje.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: bege-acinzentado, madeira escura, verdes oliva e sálvia, céu claro. Sombras com detalhe, altas-luzes que estouram de leve, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem flare artificial, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana, clima subtropical. Nenhum morro, serra ou mar. Solo bege-acinzentado.
 REGRAS: zero vermelho, laranja ou rosa. Nenhuma flor vermelha ou rosa. Nenhum texto, logotipo, número de casa ou marca d'água.
 ```
@@ -432,7 +469,7 @@ Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho
 
 A IMAGEM ANEXADA mostra a casa aprovada (volumes em concreto/pedra texturizada bege-acinzentada, ripado de madeira escura, laje em balanço, caixilhos escuros). Mantenha os materiais. Não copie o estilo de render.
 
-CENA: a varanda que corre ao longo da casa, de frente para a piscina e o jardim, vista de uma ponta. O deck é de réguas estreitas de cumaru, molhadas e brilhando depois da chuva. O forro é de réguas de madeira cor de mel. Pilares de aço bronze-escuro, muito finos, se repetem em ritmo à direita. À esquerda há uma parede revestida de pedra natural em lâminas cinza. No fim da varanda, duas espreguiçadeiras de madeira e uma mesinha lateral. Além delas, a borda da piscina e o jardim.
+CENA: a varanda que corre ao longo da casa, de frente para a piscina e o jardim, vista de uma ponta. O deck é de réguas estreitas de cumaru, molhadas e brilhando depois da chuva. O forro é de réguas de madeira escura oleada. Pilares de aço bronze-escuro, muito finos, se repetem em ritmo à direita. À esquerda há uma parede revestida de pedra natural em lâminas cinza. No fim da varanda, duas espreguiçadeiras de madeira e uma mesinha lateral. Além delas, a borda da piscina e o jardim.
 
 CÂMERA: lente de 24 mm, altura dos olhos, verticais retas, f/8. Perspectiva de um ponto: deck, forro e pilares convergem para o fim da varanda.
 
@@ -442,7 +479,8 @@ LUZ: manhã encoberta logo depois da chuva, luz difusa e suave. O céu estoura q
 
 PESSOAS: nenhuma.
 
-ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira cor de mel, pedra cinza, bronze-escuro, verdes oliva, céu claro. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: madeira escura oleada, pedra cinza, bronze-escuro, verdes oliva, céu claro. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no fundo.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma helicônia vermelha. Nenhum texto, logotipo ou marca d'água.
 ```
@@ -467,6 +505,7 @@ LUZ: tarde de sol forte com nuvens cúmulo brancas. O pergolado desenha sombras 
 PESSOAS: nenhuma. Numa mesinha ao lado da poltrona, uma guampa de tereré com bombilla e uma térmica.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: linho, madeira, pedra clara, verdes, água verde-azulada calma. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar atrás do muro.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma flor vermelha ou rosa. Nenhum texto, logotipo ou marca d'água.
 ```
@@ -487,6 +526,7 @@ LUZ: nascer do sol em contraluz, com o sol baixo atrás das casas da outra marge
 VIDA: uma garça-branca parada na água rasa, em primeiro plano à direita. No deck, no máximo uma pessoa pequena, sentada, de costas, com uma caneca.
 
 ESTILO FOTOGRÁFICO: fotografia editorial de paisagem e arquitetura, de revista de alto padrão, não render publicitário. Cor contida: creme, dourado suave, verde escuro, madeira, água prateada. Grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
 ```
@@ -498,7 +538,7 @@ Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho
 
 A IMAGEM ANEXADA mostra a casa aprovada por fora (concreto/pedra texturizada bege-acinzentada, ripado escuro, caixilhos escuros). Use os mesmos materiais por dentro. Não copie o estilo de render.
 
-CENA: o living integrado com a cozinha gourmet, visto do fundo da sala em direção ao jardim. O pé-direito é alto, com forro de réguas de madeira cor de mel, e o piso é de pedra clara fosca. Há uma parede de concreto texturizado, um sofá baixo de linho cru, poltronas de couro natural, uma mesa de centro de madeira maciça, um tapete de lã e uma luminária de piso. À esquerda, a ilha da cozinha em pedra clara com banquetas de madeira. Toda a parede do fundo é de portas de correr de vidro com caixilho escuro, todas abertas, e mostra o deck, a piscina e o jardim tropical com palmeiras karanda'y.
+CENA: o living integrado com a cozinha gourmet, visto do fundo da sala em direção ao jardim. O pé-direito é alto, com forro de réguas de madeira escura oleada, e o piso é de pedra clara fosca. Há uma parede de concreto texturizado, um sofá baixo de linho cru, poltronas de couro natural, uma mesa de centro de madeira maciça, um tapete de lã e uma luminária de piso. À esquerda, a ilha da cozinha em pedra clara com banquetas de madeira. Toda a parede do fundo é de portas de correr de vidro com caixilho escuro, todas abertas, e mostra o deck, a piscina e o jardim tropical com palmeiras karanda'y.
 
 CÂMERA: lente de 24 mm, a 1,3 m do chão, verticais retas, f/8. Composição de um ponto, pelo eixo, até o jardim.
 
@@ -507,6 +547,7 @@ LUZ: só luz natural, fim de tarde. O sol baixo entra em faixas longas sobre o p
 PESSOAS: nenhuma. Sobre a mesa de centro, uma guampa de tereré e uma pilha de livros; uma manta de algodão no braço do sofá.
 
 ESTILO FOTOGRÁFICO: fotografia de interiores editorial, de revista de alto padrão. Cor contida: linho, madeira, couro natural, concreto, verde lá fora. Sombras com detalhe, grão fino de filme. Sem HDR, sem aspecto de CGI, sem decoração de catálogo.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, quadro com letras ou marca d'água.
 ```
 
@@ -531,6 +572,7 @@ LUZ: hora azul, quinze minutos depois do pôr do sol. O céu fica azul-profundo 
 PESSOAS: duas ou três, borradas pelo movimento da exposição longa, andando com sacolas de papel kraft. Ninguém posando, ninguém nítido.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, âmbar, pedra creme, madeira, verde escuro. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma vitrine, roupa, sacola, letreiro ou placa de liquidação vermelha. Nenhum texto legível, nome de loja, logotipo ou marca d'água.
 ```
@@ -548,11 +590,12 @@ CÂMERA: grande-angular de 16 mm, câmera baixa apontada para cima (contra-plong
 
 PRIMEIRO PLANO: folhas de uma palmeira entram pela borda direita, fora de foco.
 
-LUZ: fim de tarde dourado. O sol baixo bate de lado na pedra creme, revela a textura e deixa a quina dourada; a sombra fica azulada. Uma pequena estrela de luz real aparece na quina, sem flare exagerado. O céu é azul-claro com nuvens finas.
+LUZ: fim de tarde. O sol baixo bate de lado na pedra creme e revela a textura; só a quina esquenta; a sombra fica azulada. Uma pequena estrela de luz real aparece na quina, sem flare exagerado. O céu é azul-claro com nuvens finas.
 
 PESSOAS: nenhuma.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: pedra creme, bronze, madeira, céu claro, verde. Sombras com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa. O único texto da imagem é o letreiro BRACERUM OUTLET; nenhum outro texto, logotipo ou marca d'água.
 ```
 
@@ -572,6 +615,7 @@ LUZ: meio-dia de sol forte. As vigas do pergolado desenham sombras listradas ní
 PESSOAS: no máximo uma, sentada no banco, lendo, de perfil e um pouco cortada pela folhagem.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: pedra creme, madeira, bronze, verdes. Sombras profundas com detalhe, grão fino de filme, leve vinheta. Sem HDR, sem saturação, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto legível, nome de loja, logotipo ou marca d'água.
 ```
 
@@ -593,6 +637,7 @@ LUZ: crepúsculo, logo depois do pôr do sol. O céu vai do azul-profundo, em ci
 PESSOAS: duas, pequenas, saindo com sacolas de papel, levemente borradas pelo movimento.
 
 ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto padrão, não render publicitário. Cor contida: azul profundo, âmbar, concreto claro, madeira, verde escuro. Grão fino de filme, leve vinheta. Sem HDR, sem saturação de folheto, sem halo, sem aspecto de CGI.
+REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no horizonte.
 REGRAS: zero vermelho, laranja ou rosa — nenhum carro, placa, carrinho ou letreiro vermelho. Nenhum texto legível, logotipo ou marca d'água.
 ```
@@ -603,6 +648,7 @@ REGRAS: zero vermelho, laranja ou rosa — nenhum carro, placa, carrinho ou letr
 
 | Problema | Texto para colar |
 |---|---|
+| Amarelado, com cara de render | `Refaça como fotografia de verdade de revista de arquitetura: balanço de branco neutro sem nenhum tom amarelado, madeira castanho-escura envelhecida (nada de laranja), céu claro quase branco, saturação baixa, sombra profunda sob as coberturas, grão fino de filme e imperfeições reais (manchas de água, folhas caídas, móveis desalinhados).` |
 | Ficou com cara de render | `Mantenha tudo, mas faça parecer uma fotografia de verdade: menos saturação, céu mais claro e quase branco, sombras mais profundas, grão fino de filme, leve vinheta, sem brilho de CGI e sem nitidez exagerada.` |
 | Apareceu morro, serra ou mar | `Mantenha tudo, mas o horizonte tem que ser totalmente plano: tire os morros e o mar. No lugar, linha baixa de mata nativa e palmeiras karanda'y sob o céu.` |
 | Flor ou objeto vermelho, laranja ou rosa | `Mantenha tudo, mas troque toda flor ou objeto vermelho, laranja ou rosa por branco, creme ou verde. Nenhum vermelho na imagem.` |

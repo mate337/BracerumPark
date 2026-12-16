@@ -11,13 +11,16 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
 ### Prompts de fotos editoriais dos ambientes (2026-12-15, só documento)
-- **`docs/prompt-ambientes/PROMPT-ASTRA-6-AMBIENTES.md`**: 18 prompts para o ChatGPT Astra-6 — galpões (G1–G4),
+- **`docs/prompt-ambientes/PROMPT-ASTRA-6-AMBIENTES.md`**: 19 prompts para o ChatGPT Astra-6 — galpões (G1–G4),
   apartamentos do Residence (A1–A6), casas do Resort (C1–C5) e Outlet/Market (S1–S4) — no estilo das referências do
   cliente (posts AD100 + dois renders de torre): foto de arquitetura de revista, fragmento, primeiro plano desfocado,
   uma luz por cena, quase sem gente. Seção 1 = leitura das referências; adaptação a Villeta (horizonte plano, sem
   morro/mar, zero vermelho, tereré e hamaca paraguaya no lugar de pessoas).
 - Referências de arquitetura `ref-*.jpg` recortadas dos folders V3 (Park, Residence, Residence Casas, Business
-  Center V03) **sem títulos, logos e QR** — gerador copia texto. As fotos AD100 do cliente **não** estão no repositório.
+  Center V03) **sem títulos, logos e QR** — gerador copia texto. As fotos AD100 do cliente **não** estão no repositório (recortes sem logo `estilo-1..4` enviados ao usuário à parte).
+- **16/12: o A3 saiu amarelado e com cara de render** só com o texto (a "madeira cor de mel" virou laranja). Todos os
+  prompts ganharam a linha "REALISMO E COR" (branco neutro, madeira escura envelhecida, céu quase branco, imperfeições),
+  o A3 virou versão 2 (encoberto, fragmento) e anexar uma foto de estilo passou a ser regra.
 
 ### Formulário de contato antes do WhatsApp (2026-11-30)
 - **Todo link `wa.me` das 7 páginas** (botão flutuante `.wa-float`, rodapé da home, bloco Contato do `bracerum.html`)
