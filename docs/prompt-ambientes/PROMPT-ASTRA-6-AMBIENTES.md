@@ -390,7 +390,7 @@ CENA: a praia artificial vista do lado oposto, com a câmera quase na superfíci
 
 CÂMERA: teleobjetiva de 70 mm, a 40 cm da água, o que comprime as torres e a praia. Horizonte baixo e muito espaço de céu e de água.
 
-LUZ: crepúsculo, dez minutos depois do pôr do sol. O céu vai de um azul profundo, em cima, a um dourado suave junto à linha das árvores. A fachada pega a última luz quente e as varandas mostram luz âmbar interna.
+LUZ: o último sol do dia, uns quinze minutos antes do pôr do sol, vindo de lado. Ele aquece a pedra da fachada em tom de mel claro e acende a copa das palmeiras; as janelas começam a acender com luz âmbar. O céu é limpo, em gradiente suave do azul-claro, em cima, ao dourado-pêssego bem leve junto à linha das árvores, com dois ou três fiapos de nuvem pegando a luz. Na beira da areia a água rasa fica verde-água clara e transparente; mais ao fundo, espelho escuro com os reflexos.
 
 ESCALA E VIDA: uma única pessoa, pequena, sentada na beira da areia com os pés na água, de costas. Ou, em vez dela, uma garça-branca parada na água rasa.
 
@@ -398,6 +398,19 @@ ESTILO FOTOGRÁFICO: fotografia de arquitetura editorial, de revista de alto pad
 REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaranjado; saturação baixa, como um negativo colorido de médio formato digitalizado. Madeira escurecida e envelhecida pelo tempo, com variação de tom entre as réguas, nunca laranja nem com cara de laminado novo. Céu pálido, quase branco, nunca azul saturado nem com nuvens de desenho. Uma boa parte da imagem fica em sombra profunda (forro, pilares, cantos), em contraste com o exterior claro. Pequenas imperfeições reais: pátina, manchas de água na pedra, algumas folhas caídas, almofadas amassadas, móveis um pouco fora de alinhamento. Nada parece novo de loja nem posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra, mar ou praia oceânica. A água é a piscina-praia do condomínio.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A4 — mais vida e cor** (16/12: a primeira saiu certa no realismo e no reflexo, mas apagada — céu cinza,
+fachada sem sol, sem gente). Colar na mesma conversa:
+
+```text
+Mantenha exatamente este enquadramento, as torres, a praia, a garça e o reflexo na água. Dê mais vida e cor, mas com a contenção de uma foto de revista de arquitetura — nada de HDR nem cores de folheto:
+- LUZ: troque o fim de tarde cinza pelo último sol do dia, quinze minutos antes do pôr do sol, vindo da direita e baixo. Ele aquece a pedra da fachada em tom de mel claro, desenha sombras longas e acende a copa das palmeiras. A face das torres que não pega sol fica em sombra azulada suave.
+- CÉU: limpo, em gradiente do azul-claro, em cima, ao dourado-pêssego bem leve junto à linha das árvores, com dois ou três fiapos finos de nuvem iluminados por baixo. Nada de céu rosa ou laranja forte.
+- ÁGUA: na beira da areia, água rasa verde-água clara e transparente, mostrando o fundo de areia; mais longe, o espelho escuro com os reflexos das torres, levemente quebrados por uma ondulação suave.
+- VEGETAÇÃO: verdes mais vivos onde o sol bate, e um ipê-amarelo (lapacho) florido entre as duas torres, como único ponto de cor forte.
+- VIDA: mais janelas e varandas acesas em âmbar; o ombrelone aberto, creme; uma toalha verde-sálvia dobrada numa espreguiçadeira; uma mulher de vestido de linho claro sentada na beira da areia, de costas, com os pés na água; e uma criança de chapéu, pequena, ao lado dela. A garça continua.
+- Mantenha a cor natural, o grão fino de filme e a cara de foto de verdade. Zero vermelho, rosa ou laranja forte.
 ```
 
 **A5 — Chegada pelos pilotis** (gramática da foto 3). Anexar `ref-A-torre-residence.jpg`.
