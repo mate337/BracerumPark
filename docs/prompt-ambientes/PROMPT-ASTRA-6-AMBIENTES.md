@@ -337,7 +337,7 @@ IMAGENS ANEXADAS:
 1 e 2) Fotos de referência de ESTILO. Copie delas a fotografia: a cor neutra e pouco saturada, o céu claro quase branco, as sombras profundas sob o forro, o contraste entre o abrigo escuro e o exterior claro, a textura real dos materiais e o primeiro plano desfocado. Não copie os objetos, a paisagem, os morros nem as flores vermelhas delas.
 3) Os materiais aprovados do Bracerum Residence: ripado vertical de madeira, banco de madeira, parede de pedra clara e caixilhos escuros. Use os materiais; não copie a pessoa nem a luz dourada.
 
-CENA: um trecho do terraço gourmet de uma cobertura do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai. Um pergolado de vigas grossas de madeira escura oleada, envelhecida pelo sol, com o topo das vigas acinzentado, cobre a cena e ocupa a faixa de cima da imagem, em sombra. Das vigas caem algumas trepadeiras (jiboia e filodendro), irregulares, com folhas de tamanhos diferentes. Embaixo, só a ponta de uma mesa longa de madeira maciça escura, cortada pela borda da imagem, com duas cadeiras de corda fora de alinhamento. O piso é de pedra clara com manchas de água e uma ou duas folhas secas. Uma parede de pedra em lâminas cinza-bege segura a borda esquerda. O guarda-corpo é de vidro com perfil grafite fino.
+CENA: um trecho do terraço gourmet de uma cobertura do Bracerum Residence, condomínio do Bracerum Park, em Villeta, Paraguai. Um pergolado de vigas grossas de madeira escura oleada, envelhecida pelo sol, com o topo das vigas acinzentado, cobre a cena e ocupa a faixa de cima da imagem, em sombra. Das vigas caem algumas trepadeiras (jiboia e filodendro), irregulares, com folhas de tamanhos diferentes. Embaixo, só a ponta de uma mesa longa de madeira maciça escura, cortada pela borda da imagem, com duas cadeiras fora de alinhamento: encosto e assento em corda natural grossa trançada à mão, cor areia, trama visível com fios irregulares e algumas fibras soltas, estrutura de madeira maciça escura com veios e bordas gastas. O piso é de pedra clara com manchas de água e uma ou duas folhas secas. Uma parede de pedra em lâminas cinza-bege segura a borda esquerda. O guarda-corpo é de vidro com perfil grafite fino.
 
 PRIMEIRO PLANO: muito perto da câmera, cortado na borda inferior esquerda e bem desfocado, o braço de uma poltrona de linho cru e uma mesinha lateral de madeira com uma guampa de tereré e uma garrafa térmica de aço escovado.
 
@@ -345,7 +345,7 @@ FUNDO: através do vão do pergolado, a copa das árvores do condomínio, o telh
 
 CÂMERA: lente de 35 mm, altura de uma pessoa sentada (1,1 m), verticais retas, f/5.6. Mostre menos, não mais: é um fragmento do terraço, não o terraço inteiro.
 
-LUZ: fim de manhã com céu encoberto alto e claro. Luz difusa e suave; as vigas desenham no piso só uma sombra listrada fraca, de contorno macio. O céu fica quase branco, levemente acinzentado. Sob o pergolado, sombra profunda com detalhe.
+LUZ: fim de manhã claro, logo depois de uma chuva que já passou, com céu encoberto alto e luminoso, branco-perolado, e o sol aparecendo fraco por trás de nuvens finas. Luz difusa e clara; as vigas desenham no piso uma sombra listrada fraca, de contorno macio. Sob o pergolado, sombra com detalhe. Não é dia fechado de chuva nem cena escura.
 
 PESSOAS: nenhuma.
 
@@ -353,6 +353,17 @@ COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelado ou alaran
 IMPERFEIÇÕES REAIS: pátina na madeira, manchas de água na pedra, folhas caídas, almofada amassada, cadeiras desalinhadas. Nada novo de loja, nada posto em cena.
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**A3 — ajustes finos da versão 2** (16/12: a versão 2 acertou o realismo — chão molhado, madeira, cor —,
+mas saiu com clima escuro de chuva e cadeiras sem textura). Colar na mesma conversa, um de cada vez:
+
+```text
+Mantenha exatamente esta imagem — mesmo enquadramento, mesma arquitetura, mesmos móveis, a água e as folhas no chão, a madeira, as plantas e a cor neutra. Mude só o clima: em vez de dia fechado de chuva, um fim de manhã claro, com céu encoberto alto e luminoso, branco-perolado, e o sol aparecendo fraco por trás das nuvens finas. Mais luz em toda a cena (cerca de um ponto de exposição a mais), uma sombra listrada fraca e macia do pergolado no piso, o horizonte mais nítido e menos enevoado e a vegetação um pouco mais viva, ainda em verdes naturais. O chão continua molhado, como logo depois de uma chuva que já passou. Sem tom amarelado, sem céu azul forte, sem aspecto de render.
+```
+
+```text
+Mantenha exatamente esta imagem e mude só as cadeiras. Encosto e assento em corda natural grossa trançada à mão, cor areia: trama bem visível, fios com leve irregularidade, algumas fibras soltas e sombra entre os fios. Estrutura em madeira maciça escura com veios aparentes e quinas gastas pelo uso. Almofada do assento em linho cru, com amassados e costura aparente. Mesma luz, mesma cor, e todo o resto idêntico.
 ```
 
 **A3 — corrigir a imagem que já saiu** (colar na mesma conversa, antes de tentar a versão 2):
