@@ -650,6 +650,27 @@ Ajustes do C4 verão (na mesma conversa, um por vez):
 - Gente demais ou posando: "Deixe só o casal no deck e uma pessoa no paddle. Ninguém olha para a câmera."
 - Amarelou: "Corrija só o balanço de branco: sol branco do meio da tarde, sem nenhum tom amarelo ou dourado."
 
+**C4 — só o clima (edição, 17/12).** O "C4 verão" acima **foi reprovado**: a lista de VIDA e o texto longo
+fizeram o gerador inventar a cena (gente demais, paddle, objetos estranhos). O cliente quer **a mesma foto,
+só com outro clima**, no estilo de uma imagem que ele mandou: céu azul limpo em degradê, sol recém-nascido
+aquecendo de leve o horizonte atrás das casas, névoa rala sobre a água, janelas acesas, garça e uma pessoa só.
+Lição: **para trocar o clima, editar a foto aprovada com um prompt curto que só fala de luz e céu** — nada de
+cena, pessoas ou objetos novos. Anexar (1) a foto aprovada do lago e (2) a imagem de clima do cliente.
+
+```text
+Edite a PRIMEIRA imagem anexada. Mantenha absolutamente tudo igual: enquadramento, deck, árvore, casas, palmeiras, garça, a única pessoa sentada, plantas, pedras, folhas, texturas da madeira e da pedra, reflexos e sombras. Não acrescente nem tire nada. Não acrescente pessoas.
+
+Mude só o clima e a luz, como na SEGUNDA imagem anexada:
+- Céu limpo e sem nuvens, num degradê de azul: mais profundo no alto e azul-claro perto do horizonte, com um brilho quente e suave só na faixa logo atrás das árvores, onde o sol acabou de nascer.
+- A névoa fica bem rala, só um véu baixo rente à água ao fundo; o resto do lago fica limpo.
+- A água reflete o azul do céu e as palmeiras, calma, com a ondulação em volta da garça.
+- Luz de sol baixo e real vindo de trás das casas: contraluz suave, bordas iluminadas nas copas e no guarda-corpo, frente das coisas em meia-luz com detalhe. Duas ou três janelas das casas acesas em luz quente.
+- Cor natural de foto real, como câmera de médio formato: sem saturação exagerada, sem laranja, sem HDR, sem aspecto de render.
+```
+
+Se ainda vier cinza ou frio, na mesma conversa: "Mantenha tudo e deixe o céu mais azul e limpo, como na segunda imagem."
+Se vier alaranjado: "Mantenha tudo e tire o tom alaranjado: o brilho quente fica só na faixa do horizonte, o resto é luz neutra."
+
 **C5 — O living aberto para o jardim** (interior). Anexar `ref-C-casa-fachada.jpg`.
 
 ```text
