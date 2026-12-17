@@ -163,6 +163,7 @@ Recortadas dos folders V3 sem os títulos, logos e QR Codes. Ficaram só os letr
 | `ref-C-lago-deck.jpg` | C4 | O lago do condomínio com o deck circular de madeira |
 | `ref-H-hotel-fachada.jpg` | H1 | Fachada aprovada do hotel: varandas com jardineiras, ripado, pedra clara (foto do site) |
 | `ref-H-hotel-conjunto.jpg` | H1 | Bloco do hotel e cúpula de vidro (foto do site) |
+| `ref-T-centro-tecnologico.jpg` | T1 | Centro Tecnológico do folder do Business Center: volumes curvos sobrepostos, vidro, varandas com jardineiras (sem texto) |
 | `ref-C-clube-piscina.jpg` | C3 | Bar do clube: cobertura de madeira, balcão em pedra, piscina |
 | `ref-S-outlet-boulevard.jpg` | S1, S3 | O Outlet: pedra calcária creme, pilares de pedra, ripado de madeira, beirais forrados de madeira, vitrines altas |
 | `ref-S-outlet-entrada.jpg` | S2 | Pórtico de entrada do Outlet e o letreiro "BRACERUM OUTLET" |
@@ -859,6 +860,41 @@ Ajustes do H1 (na mesma conversa, um por vez):
 - Prédio errado: "Refaça só o prédio seguindo exatamente a segunda imagem: pedra clara, varandas com jardineiras e folhagem pendente, ripado de madeira. Mantenha a câmera, as árvores e a luz."
 - Mais drama: "Mantenha tudo, mas aproxime a câmera da base do prédio, para a quina subir ainda mais inclinada."
 - Sem a cúpula: "Mantenha tudo e tire a borda da cúpula de vidro do canto de baixo; ali entra só folhagem."
+
+### 3.6 Centro Tecnológico (Business Center)
+
+**T1 — O Centro Tecnológico visto de baixo, entre as copas** (17/12, a mesma gramática do H1 e do C6). O prédio do
+folder do Business Center tem 3–4 pavimentos em volumes curvos sobrepostos: a câmera fica sob a curva de uma das
+lajes, que gira sobre a imagem. Anexar, nesta ordem: (1) `estilo-5-sota-contrapicado.jpg` (câmera e composição) e
+(2) `ref-T-centro-tecnologico.jpg` (o prédio aprovado, recortado do folder sem os textos). Antes do prompt: "a primeira
+imagem é só a câmera e a composição; ignore o prédio, a cor e as placas dela. A segunda é só a arquitetura; ignore a
+luz de noite dela".
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, vista de baixo, numa tarde de verão.
+
+IMAGENS ANEXADAS: (1) só a câmera e a composição: vista de baixo para cima, o prédio subindo em perspectiva forte, copas de árvores desfocadas fechando as bordas, o sol estourando entre as folhas de um lado. Ignore o prédio, as cores e as placas dessa imagem. (2) mostra o prédio aprovado: quatro pavimentos em volumes curvos e arredondados, sobrepostos e levemente deslocados entre si; lajes com bordas grossas em tom grafite-bronze; fachadas de vidro do piso ao teto; varandas curvas com guarda-corpo de vidro e jardineiras com palmeiras e folhagem; no térreo, brises verticais de madeira. Mantenha essa arquitetura e esses materiais. Ignore a luz de noite, o céu e as pessoas dessa imagem.
+
+CENA: a câmera está no chão da praça, junto à base do prédio, olhando para cima. A borda curva de uma das lajes passa sobre a câmera e gira em direção ao céu, e as outras lajes curvas se empilham acima dela, cada uma um pouco deslocada, formando faixas que fogem em perspectiva. Através do vidro aparecem salas de trabalho claras: mesas, telas, plantas, uma ou duas pessoas trabalhando, pequenas. Nas varandas, as jardineiras transbordam de folhagem que balança de leve; numa delas, uma pessoa pequena encostada no guarda-corpo, de costas, com um copo de tereré.
+
+PLANOS:
+1. Primeiro plano: copas desfocadas entram pelo canto de cima à esquerda e pela borda direita — folhas verdes grandes, bem fora de foco. Duas ou três folhas soltas caem no ar, desfocadas.
+2. Embaixo, nítidos: palmeiras baixas, folhas de bananeira e costela-de-adão do paisagismo da praça, e a ponta dos brises de madeira do térreo, entrando pela borda de baixo.
+3. Meio: o prédio, nítido, com as curvas das lajes, o vidro refletindo o céu e as árvores, e a folhagem das varandas.
+4. Fundo: céu de verão.
+
+CÂMERA: grande-angular de 24 mm, quase no chão, apontada para cima, perspectiva forte e intencional (as verticais convergem), f/8 no prédio.
+
+LUZ: fim de tarde de verão, sol ainda alto o bastante para o céu ficar azul. O sol fica atrás da copa da direita e estoura entre as folhas, com um brilho real de lente, pequeno. As curvas das lajes pegam o sol de lado: o lado iluminado claro, quente de leve, o outro em sombra azulada com detalhe. O vidro reflete o céu azul e as nuvens. Luz interna das salas acesa e neutra, discreta. O céu é um degradê natural, azul mais profundo no alto e azul-claro junto ao sol, com um ou dois cúmulos.
+
+ESTILO FOTOGRÁFICO: foto de arquitetura de revista de alto padrão, não render publicitário. Ensolarada e viva, mas crível. Grão fino, leve vinheta. Sem HDR, sem halo, sem aspecto de CGI.
+CLIMA E COR: verão real: céu azul, verdes vivos e variados, vidro com reflexos azuis, lajes grafite-bronze, madeira natural em tom médio, castanha, nunca laranja nem dourada. Balanço de branco neutro: o calor da luz aparece só nas faces iluminadas, de leve; nada amarelado, nada alaranjado no conjunto. Imperfeições reais: reflexos tortos no vidro, folhas secas nas jardineiras, persianas em alturas diferentes.
+LUGAR: Villeta, Paraguai, planície totalmente plana, verão subtropical. Nenhum morro, serra ou mar. Palmeiras karanda'y podem aparecer ao fundo.
+REGRAS: zero vermelho, laranja ou rosa — nas flores, nas roupas e no céu. Nenhuma placa, letreiro, logotipo, texto ou marca d'água. Pouca gente, pequena, ninguém olhando para a câmera.
+```
+
+Ajustes do T1: os mesmos do H1 (amarelado, prédio errado — "seguindo exatamente a segunda imagem: volumes curvos sobrepostos, lajes grafite-bronze, vidro do piso ao teto" —, mais drama).
+Com a piscina da praça: "Mantenha tudo e mostre, na borda de baixo, a ponta do espelho d'água da praça com as pedras, refletindo o céu."
 
 ---
 
