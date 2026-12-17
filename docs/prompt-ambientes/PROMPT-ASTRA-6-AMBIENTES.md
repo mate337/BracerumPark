@@ -693,6 +693,38 @@ REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelad
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo, quadro com letras ou marca d'água.
 ```
 
+**C6 — A casa vista de baixo, entre as copas** (17/12, a mesma gramática do H1 e do render SÔTA, a pedido do
+cliente). A casa tem só dois pavimentos: a câmera fica colada no jardim, sob a quina da laje em balanço, e é a
+laje que voa sobre a imagem. Anexar, nesta ordem: (1) `estilo-5-sota-contrapicado.jpg` (câmera e composição) e
+(2) `ref-C-casa-fachada.jpg` (a casa aprovada). Antes do prompt: "a primeira imagem é só a câmera e a composição;
+ignore o prédio, a cor e as placas dela".
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura de uma casa contemporânea do Bracerum Resort, condomínio fechado do Bracerum Park, em Villeta, Paraguai, vista de baixo, numa tarde de verão.
+
+IMAGENS ANEXADAS: (1) só a câmera e a composição: vista de baixo para cima, a quina da construção no centro em perspectiva forte, copas de árvores desfocadas fechando as bordas, o sol estourando entre as folhas de um lado. Ignore o prédio, as cores e as placas dessa imagem. (2) mostra a casa aprovada: dois pavimentos com volumes em concreto/pedra texturizada bege-acinzentada, uma laje em balanço profunda, um painel alto de ripado vertical de madeira escura, guarda-corpo de vidro na varanda de cima, caixilhos escuros e um muro baixo de pedra. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render nem os carros.
+
+CENA: a câmera está no chão do jardim da frente, junto à quina da casa, olhando para cima. A laje em balanço avança sobre a câmera e corta o céu na diagonal, com a borda fina e o forro de madeira visíveis por baixo. O ripado escuro sobe ao lado, até a varanda de cima, onde o guarda-corpo de vidro reflete o céu. Na varanda de cima, uma cortina de linho branca sai um pouco para fora com o vento e uma hamaca paraguaia branca de franjas aparece de lado. Nenhuma pessoa.
+
+PLANOS:
+1. Primeiro plano: copas desfocadas entram pelo canto de cima à esquerda e pela borda direita — folhas verdes grandes, bem fora de foco. Duas ou três folhas soltas caem no ar, desfocadas.
+2. Embaixo, nítidos: folhas de bananeira, costela-de-adão e capins do jardim, e o topo do muro de pedra, entrando pela borda de baixo.
+3. Meio: a casa, nítida, com a textura da pedra, as juntas, o ripado e o forro da laje.
+4. Fundo: céu de verão.
+
+CÂMERA: grande-angular de 24 mm, quase no chão, apontada para cima, perspectiva forte e intencional (as verticais convergem), f/8 na casa.
+
+LUZ: fim de tarde de verão, sol ainda alto o bastante para o céu ficar azul. O sol fica atrás da copa da direita e estoura entre as folhas, com um brilho real de lente, pequeno. A quina da casa pega o sol de lado: uma face clara, quente de leve, e a outra em sombra azulada com detalhe. O forro sob a laje fica em sombra, com o reflexo suave da luz do jardim. O céu é um degradê natural, azul mais profundo no alto e azul-claro junto ao sol.
+
+ESTILO FOTOGRÁFICO: foto de arquitetura de revista de alto padrão, não render publicitário. Ensolarada e viva, mas crível. Grão fino, leve vinheta. Sem HDR, sem halo, sem aspecto de CGI.
+CLIMA E COR: verão real: céu azul, verdes vivos e variados, pedra bege-acinzentada, madeira escura envelhecida, nunca laranja nem dourada. Balanço de branco neutro: o calor da luz aparece só na face iluminada da casa, de leve; nada amarelado, nada alaranjado no conjunto. Imperfeições reais: manchas de chuva na pedra e sob a laje, folhas secas no topo do muro, variação de tom entre as réguas do ripado.
+LUGAR: Villeta, Paraguai, planície totalmente plana, verão subtropical. Nenhum morro, serra ou mar. Palmeiras karanda'y podem aparecer ao fundo.
+REGRAS: zero vermelho, laranja ou rosa — nas flores e no céu. Nenhuma placa, número de casa, letreiro, logotipo, texto ou marca d'água. Nenhuma pessoa.
+```
+
+Ajustes do C6: os mesmos do H1 (amarelado, casa errada — "seguindo exatamente a segunda imagem" —, mais drama).
+Com uma pessoa: "Mantenha tudo e coloque uma pessoa pequena na varanda de cima, encostada no guarda-corpo, de costas."
+
 ### 3.4 Shopping (Bracerum Outlet Premium e Bracerum Market)
 
 Dados do folder Business Center V03: Outlet a céu aberto, 1ª fase com 57 lojas, em L ao longo da
