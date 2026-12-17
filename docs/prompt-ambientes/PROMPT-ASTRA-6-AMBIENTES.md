@@ -164,6 +164,8 @@ Recortadas dos folders V3 sem os títulos, logos e QR Codes. Ficaram só os letr
 | `ref-H-hotel-fachada.jpg` | H1 | Fachada aprovada do hotel: varandas com jardineiras, ripado, pedra clara (foto do site) |
 | `ref-H-hotel-conjunto.jpg` | H1 | Bloco do hotel e cúpula de vidro (foto do site) |
 | `ref-T-centro-tecnologico.jpg` | T1 | Centro Tecnológico do folder do Business Center: volumes curvos sobrepostos, vidro, varandas com jardineiras (sem texto) |
+| `ref-T1-aprovada.jpg` | T2–T6 | O T1 aprovado (17/12): referência do prédio para as outras vistas |
+| `ref-T-escritorio.jpg` | T3 | Interior de escritório do folder do Business Center (sem texto) |
 | `ref-C-clube-piscina.jpg` | C3 | Bar do clube: cobertura de madeira, balcão em pedra, piscina |
 | `ref-S-outlet-boulevard.jpg` | S1, S3 | O Outlet: pedra calcária creme, pilares de pedra, ripado de madeira, beirais forrados de madeira, vitrines altas |
 | `ref-S-outlet-entrada.jpg` | S2 | Pórtico de entrada do Outlet e o letreiro "BRACERUM OUTLET" |
@@ -895,6 +897,98 @@ REGRAS: zero vermelho, laranja ou rosa — nas flores, nas roupas e no céu. Nen
 
 Ajustes do T1: os mesmos do H1 (amarelado, prédio errado — "seguindo exatamente a segunda imagem: volumes curvos sobrepostos, lajes grafite-bronze, vidro do piso ao teto" —, mais drama).
 Com a piscina da praça: "Mantenha tudo e mostre, na borda de baixo, a ponta do espelho d'água da praça com as pedras, refletindo o céu."
+
+**T2 a T6 — mais cinco vistas do Centro Tecnológico** (17/12). O T1 saiu aprovado (`ref-T1-aprovada.jpg`): vale
+como a referência do prédio para todos os seguintes — volumes curvos, lajes grafite-bronze, vidro, varandas com
+jardineiras, ripado de madeira no térreo, céu azul de verão. Referências de clima e cena tiradas do segundo lote
+do cliente, recortadas sem texto e enviadas à parte (fora do repositório): `estilo-6-varanda-corrida` (AD100),
+`estilo-7-lajes-curvas-jardim` (ENÁ), `estilo-8-interior-concreto-ripado`, `estilo-9-rua-campus`. O interior
+do folder virou `ref-T-escritorio.jpg`. Regra de sempre: uma conversa nova por imagem; antes do prompt, "a
+primeira imagem é o prédio aprovado; as outras são só referência de cena, luz e clima — não copie os prédios,
+os carros, as cores nem os móveis delas". Pouca gente, ninguém posando.
+
+**T2 — A praça e o espelho d'água.** Anexar `ref-T1-aprovada.jpg`, `ref-T-centro-tecnologico.jpg` (forma da praça
+e do espelho d'água) e `estilo-7-lajes-curvas-jardim`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, vista da praça, numa tarde de verão.
+
+O PRÉDIO é o da primeira imagem: volumes curvos sobrepostos, lajes de borda grossa grafite-bronze, vidro do piso ao teto, varandas curvas com guarda-corpo de vidro e jardineiras transbordando de folhagem, ripado vertical de madeira no térreo. Mantenha exatamente essa arquitetura.
+
+CENA: a câmera na altura dos olhos, na borda do espelho d'água da praça. A água ocupa o terço de baixo, rasa, de fundo claro, com pedras naturais e touceiras de capim na borda, e reflete as curvas das lajes e o céu. O prédio ocupa o meio e o alto, com as lajes curvas girando para a direita. Na borda da água, à esquerda, um banco de madeira com uma garrafa térmica e uma guampa de tereré. Ao fundo, duas pessoas pequenas caminham conversando, uma com um notebook debaixo do braço.
+
+CÂMERA: 35 mm, altura dos olhos, verticais retas, f/8.
+LUZ: meio da tarde de verão, sol alto vindo da esquerda, sombras curtas e nítidas das lajes na fachada, brilho do sol na água, céu azul profundo com alguns cúmulos.
+ESTILO: foto de arquitetura de revista de alto padrão, ensolarada e viva, mas crível. Grão fino. Sem HDR, sem aspecto de render.
+COR: balanço de branco neutro, céu e água azuis, verdes vivos, madeira castanha, nada amarelado ou alaranjado. Imperfeições reais: folhas na água, marcas de água na pedra.
+LUGAR: Villeta, Paraguai, planície plana, sem morro nem mar. REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, letreiro, logotipo ou marca d'água.
+```
+
+**T3 — O escritório com o parque lá fora.** Anexar `ref-T1-aprovada.jpg`, `ref-T-escritorio.jpg` (o interior do
+folder) e `estilo-8-interior-concreto-ripado`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de interior de um andar de escritórios do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, numa manhã de verão.
+
+O PRÉDIO é o da primeira imagem: a fachada de vidro do piso ao teto segue a curva da laje, e lá fora aparece a varanda curva com a jardineira e a folhagem. O ESCRITÓRIO segue a segunda imagem: mesas longas de madeira, cadeiras ergonômicas pretas, monitores, piso de concreto polido, teto de concreto, uma parede de ripado de madeira, pilar de concreto, plantas em vasos.
+
+CENA: a câmera dentro do andar, olhando para a fachada curva de vidro, que atravessa a imagem do lado direito. O sol entra pelo vidro e desenha manchas de luz recortadas no piso e nas mesas. Lá fora, a varanda com folhagem e, além dela, copas de árvores, palmeiras karanda'y e céu azul. Uma pessoa trabalha sozinha numa mesa junto ao vidro, de perfil, com um café; o resto do andar vazio e arrumado, com sinais de uso (um casaco na cadeira, papéis, uma caneca).
+
+CÂMERA: 28 mm, altura dos olhos, verticais retas, f/5,6.
+LUZ: sol da manhã entrando de lado, luz natural forte no vidro e no piso, fundo do andar em meia-luz com detalhe. Luzes artificiais apagadas ou discretas. O exterior mais claro que o interior, mas não estourado: o céu continua azul.
+ESTILO: foto de interior de revista de arquitetura, calma e real, não render de escritório. Grão fino. Sem HDR.
+COR: balanço de branco neutro, concreto cinza-quente, madeira castanha, verdes das plantas, céu azul. Nada amarelado ou alaranjado.
+LUGAR: Villeta, Paraguai, planície plana, sem morro nem mar. REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou tela com conteúdo legível.
+```
+
+**T4 — A varanda curva.** Anexar `ref-T1-aprovada.jpg` e `estilo-6-varanda-corrida`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura numa das varandas do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, numa tarde de verão.
+
+O PRÉDIO é o da primeira imagem: a varanda acompanha a curva da laje, com piso de réguas de madeira, guarda-corpo de vidro, jardineira de folhagem pendente na borda, vidro do piso ao teto do lado de dentro e a borda grossa grafite-bronze da laje de cima fazendo o teto.
+
+CENA: a câmera em pé na varanda, olhando ao longo da curva, como na segunda imagem: o piso de madeira foge em curva para o fundo, o vidro do escritório à esquerda e o guarda-corpo com a folhagem à direita. No meio da curva, uma mesa alta de madeira com dois bancos; numa delas, um notebook aberto, uma garrafa térmica e uma guampa de tereré, sem ninguém — a pessoa acabou de sair. Mais ao fundo, uma pessoa pequena encostada no guarda-corpo, de costas, olhando o parque. Lá fora, copas de árvores e o céu.
+
+CÂMERA: 35 mm, altura dos olhos, verticais retas, f/8.
+LUZ: fim de tarde de verão, sol ainda alto, entrando de lado por baixo da laje e riscando sombras da folhagem e do guarda-corpo no piso de madeira. Forro da laje em sombra com detalhe. Céu azul.
+ESTILO: foto de arquitetura de revista de alto padrão, real, não render. Grão fino, leve vinheta. Sem HDR.
+COR: balanço de branco neutro, madeira castanha com variação de tom entre as réguas, verdes vivos, céu azul, nada amarelado ou alaranjado. Imperfeições reais: folhas no piso, marcas de uso na madeira.
+LUGAR: Villeta, Paraguai, planície plana, sem morro nem mar. REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
+```
+
+**T5 — Retrato de quem trabalha lá** (humanização em primeiro plano, para campanha e redes). Anexar `ref-T1-aprovada.jpg`.
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É um retrato editorial de uma profissional de tecnologia na varanda do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, numa tarde de verão.
+
+PESSOA: mulher latino-americana de uns 35 anos, cabelo castanho solto, blazer de linho verde-oliva sobre camiseta branca, calça clara, relógio simples. Sorriso natural, no meio de uma conversa, olhando para fora do quadro à esquerda, não para a câmera. Segura um copo de tereré. Pele com textura real, sem retoque de pele de plástico.
+
+CENA: ela está na varanda curva do prédio da imagem anexada, encostada no guarda-corpo de vidro, ocupando a metade direita da imagem, enquadrada da cintura para cima. Atrás dela, desfocadas, as lajes curvas grafite-bronze, o vidro e a folhagem pendente das jardineiras. Do lado esquerdo, o céu azul e as copas de árvores, também desfocados.
+
+CÂMERA: 85 mm, f/2, altura dos olhos dela, fundo bem desfocado.
+LUZ: sol de fim de tarde de verão vindo de trás e do lado, contornando o cabelo, e o rosto iluminado pela luz rebatida da laje clara, suave e uniforme.
+ESTILO: retrato de revista de negócios, real e luminoso, não foto de banco de imagens. Grão fino. Sem HDR.
+COR: balanço de branco neutro, pele natural, verde-oliva, branco, céu azul, nada amarelado ou alaranjado.
+REGRAS: zero vermelho, laranja ou rosa (roupa, batom, unhas). Nenhum texto, logotipo, crachá legível ou marca d'água. Uma pessoa só.
+```
+
+**T6 — A chegada pela avenida** (horizontal, para site e banners). Anexar `ref-T1-aprovada.jpg`,
+`ref-T-centro-tecnologico.jpg` e `estilo-9-rua-campus` (só o enquadramento da rua; ignorar os carros e as folhas vermelhas no asfalto).
+
+```text
+Crie uma única fotografia fotorrealista, formato horizontal 16:9, no maior tamanho disponível. É uma foto editorial de arquitetura do Centro Tecnológico do Bracerum Business Center, no Bracerum Park, em Villeta, Paraguai, vista da avenida do parque, numa tarde de verão.
+
+O PRÉDIO é o da primeira e da segunda imagem: quatro pavimentos em volumes curvos sobrepostos, lajes grafite-bronze, vidro do piso ao teto, varandas com jardineiras transbordando de folhagem, ripado de madeira no térreo, praça com espelho d'água e palmeiras na frente. Mantenha exatamente essa arquitetura.
+
+CENA: a câmera do outro lado da avenida, na calçada, como na terceira imagem: a avenida larga atravessa o terço de baixo, com um canteiro central de capins e arbustos; o prédio se estende pelo meio da imagem, com as curvas das lajes girando para a direita. Copas de árvores entram pelos cantos de cima, desfocadas. Na avenida, um único carro sedã cinza-grafite passa, levemente borrado pelo movimento. Na calçada do prédio, três ou quatro pessoas pequenas: duas conversando, uma de bicicleta, uma entrando pela porta de vidro. Palmeiras karanda'y ladeiam a praça.
+
+CÂMERA: 35 mm, altura dos olhos, verticais retas, f/8, prédio nítido.
+LUZ: meio da tarde de verão, sol alto vindo da esquerda, sombras curtas das árvores no asfalto, vidro refletindo céu azul e nuvens, céu azul profundo com alguns cúmulos.
+ESTILO: foto de arquitetura de revista, ensolarada e viva, mas crível, não render de folheto. Grão fino. Sem HDR.
+COR: balanço de branco neutro, céu azul, verdes vivos, asfalto cinza, madeira castanha, nada amarelado ou alaranjado. Imperfeições reais: folhas secas no meio-fio, marcas no asfalto.
+LUGAR: Villeta, Paraguai, planície plana, sem morro nem mar. REGRAS: zero vermelho, laranja ou rosa — nos carros, nas roupas, nas flores e no chão. Nenhum texto, placa, letreiro, logotipo, placa de carro legível ou marca d'água.
+```
 
 ---
 
