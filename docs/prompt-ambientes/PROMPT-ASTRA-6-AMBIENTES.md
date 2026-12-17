@@ -161,6 +161,8 @@ Recortadas dos folders V3 sem os títulos, logos e QR Codes. Ficaram só os letr
 | `ref-A-varanda-humanizacao.jpg` | A3, A6 | Materiais da varanda (ripado de madeira, banco, pedra) e o tom da humanização que o cliente aprovou |
 | `ref-C-casa-fachada.jpg` | C1–C5 | A casa do Resort: volumes em concreto/pedra texturizada, laje em balanço da garagem, ripado vertical escuro, guarda-corpo de vidro |
 | `ref-C-lago-deck.jpg` | C4 | O lago do condomínio com o deck circular de madeira |
+| `ref-H-hotel-fachada.jpg` | H1 | Fachada aprovada do hotel: varandas com jardineiras, ripado, pedra clara (foto do site) |
+| `ref-H-hotel-conjunto.jpg` | H1 | Bloco do hotel e cúpula de vidro (foto do site) |
 | `ref-C-clube-piscina.jpg` | C3 | Bar do clube: cobertura de madeira, balcão em pedra, piscina |
 | `ref-S-outlet-boulevard.jpg` | S1, S3 | O Outlet: pedra calcária creme, pilares de pedra, ripado de madeira, beirais forrados de madeira, vitrines altas |
 | `ref-S-outlet-entrada.jpg` | S2 | Pórtico de entrada do Outlet e o letreiro "BRACERUM OUTLET" |
@@ -781,6 +783,50 @@ REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelad
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar no horizonte.
 REGRAS: zero vermelho, laranja ou rosa — nenhum carro, placa, carrinho ou letreiro vermelho. Nenhum texto legível, logotipo ou marca d'água.
 ```
+
+---
+
+### 3.5 Hotel (Bracerum Hotel)
+
+**H1 — O hotel visto de baixo, entre as copas** (17/12, gramática do render SÔTA que o cliente mandou: câmera
+no chão olhando para cima, quina do prédio em perspectiva forte, copas desfocadas nas bordas, folhas no ar,
+sol estourando entre as folhas de um lado, céu limpo). Ambientação, paisagismo e humanização tirados das outras
+referências do cliente: o pergolado com hamaca e tereré, o lago de céu azul, as varandas AD100 com folhagem
+pendente. Anexar, nesta ordem:
+1. `estilo-5-sota-contrapicado.jpg` — câmera e composição (recorte sem as placas vermelhas, enviado à parte, fora do repositório);
+2. `ref-H-hotel-fachada.jpg` — a fachada aprovada (varandas, jardineiras, ripado);
+3. `ref-H-hotel-conjunto.jpg` — o volume do hotel e a cúpula de vidro.
+
+Antes do prompt: "a primeira imagem é só a câmera e a composição; ignore o prédio, a cor e as placas dela".
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura do Bracerum Hotel, no Bracerum Park, em Villeta, Paraguai, vista de baixo, numa tarde de verão.
+
+IMAGENS ANEXADAS: (1) só a câmera e a composição: vista de baixo para cima, a quina do prédio no centro subindo em perspectiva forte, copas de árvores desfocadas fechando as bordas, o sol estourando entre as folhas de um lado. Ignore o prédio, as cores e as placas dessa imagem. (2) e (3) mostram o hotel aprovado: bloco horizontal de 8 pavimentos em pedra travertino clara, varandas corridas com jardineiras de pedra e folhagem pendente, painéis altos de ripado vertical de madeira, vidro do piso ao teto com cortinas de linho; ao lado, a cúpula ondulada de estrutura metálica branca e vidro. Mantenha essa arquitetura e esses materiais. Não copie o estilo de render.
+
+CENA: a câmera está no chão do jardim, junto à base do hotel, olhando para cima. A quina do bloco sobe do terço de baixo até perto do topo da imagem, com as varandas formando linhas que fogem para o céu. As jardineiras transbordam de folhagem pendente (jiboia, filodendro, samambaia) que balança de leve. Em uma varanda, uma cortina de linho branca sai um pouco para fora com o vento; em outra, uma hamaca paraguaia branca de franjas aparece de lado; numa terceira, uma pessoa pequena encostada no guarda-corpo, olhando a vista. No canto de baixo, só a borda da cúpula de vidro, refletindo o céu.
+
+PLANOS:
+1. Primeiro plano: copas desfocadas entram pelos cantos de cima à esquerda e pela borda direita — folhas verdes grandes, bem fora de foco. Duas ou três folhas soltas caem no ar, desfocadas.
+2. Embaixo, nítidas: folhas de bananeira e costela-de-adão do jardim da base, entrando pela borda de baixo.
+3. Meio: o hotel, nítido, com a textura da pedra, as juntas, o ripado e a folhagem das varandas.
+4. Fundo: céu de verão.
+
+CÂMERA: grande-angular de 24 mm, quase no chão, apontada para cima, perspectiva forte e intencional (as verticais convergem), f/8 no prédio.
+
+LUZ: fim de tarde de verão, sol ainda alto o bastante para o céu ficar azul. O sol fica atrás da copa da direita e estoura entre as folhas, com um brilho real de lente, pequeno. A quina do prédio pega o sol de lado: uma face clara, quente de leve, e a outra em sombra azulada com detalhe. O céu é um degradê natural, azul mais profundo no alto e azul-claro junto ao sol.
+
+ESTILO FOTOGRÁFICO: foto de arquitetura de revista de alto padrão, não render publicitário. Ensolarada e viva, mas crível. Grão fino, leve vinheta. Sem HDR, sem halo, sem aspecto de CGI.
+CLIMA E COR: verão real: céu azul, verdes vivos e variados, pedra bege-clara, madeira natural em tom médio, castanha, nunca laranja nem dourada. Balanço de branco neutro: o calor da luz aparece só na face iluminada do prédio, de leve; nada amarelado, nada alaranjado no conjunto. Imperfeições reais: manchas de chuva na pedra, folhas secas na jardineira, cortinas em alturas diferentes.
+LUGAR: Villeta, Paraguai, planície totalmente plana, verão subtropical. Nenhum morro, serra ou mar. Palmeiras karanda'y podem aparecer ao fundo.
+REGRAS: zero vermelho, laranja ou rosa — nas flores, nas roupas e no céu. Nenhuma placa, letreiro, logotipo, texto ou marca d'água. No máximo uma pessoa, pequena.
+```
+
+Ajustes do H1 (na mesma conversa, um por vez):
+- Ficou amarelado: "Mantenha tudo e corrija só a cor: balanço de branco neutro, céu azul, madeira castanha. O calor da luz fica só na face iluminada do prédio."
+- Prédio errado: "Refaça só o prédio seguindo exatamente a segunda imagem: pedra clara, varandas com jardineiras e folhagem pendente, ripado de madeira. Mantenha a câmera, as árvores e a luz."
+- Mais drama: "Mantenha tudo, mas aproxime a câmera da base do prédio, para a quina subir ainda mais inclinada."
+- Sem a cúpula: "Mantenha tudo e tire a borda da cúpula de vidro do canto de baixo; ali entra só folhagem."
 
 ---
 
