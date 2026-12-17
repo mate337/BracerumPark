@@ -609,6 +609,47 @@ LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar
 REGRAS: zero vermelho, laranja ou rosa. Nenhum texto, logotipo ou marca d'água.
 ```
 
+**C4 verão — O lago do Resort numa tarde de verão** (17/12). O C4 ao amanhecer saiu certo na composição,
+mas o cliente achou o clima "péssimo" — frio, névoa, cinza. Para o Resort ele quer **verão, resort, calor, vida**,
+no clima de duas referências que mandou (um living com sol entrando e céu azul; uma torre ao sol com céu azul
+profundo). Recortes sem texto: `clima-1-interior-luz.jpg` e `clima-2-torre-ceu-azul.jpg` (enviados à parte,
+fora do repositório, como os `estilo-*`). **Este prompt troca a linha REALISMO E COR pela CLIMA VERÃO**: céu azul,
+sol alto e branco, cor viva mas natural. O laranja de antes vinha de luz baixa e dourada; com sol alto ele não aparece.
+Anexar: a imagem do C4 que já saiu (composição), `ref-C-lago-deck.jpg`, `clima-1` e `clima-2`. Antes do prompt:
+"a primeira imagem é só a composição; as duas últimas são só o clima, a luz e a cor — ignore os prédios, a montanha e os móveis delas".
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto do lago do Bracerum Resort, condomínio fechado de casas do Bracerum Park, em Villeta, Paraguai, numa tarde quente de verão. A foto tem que dar vontade de estar lá: calor, água, sol, gente aproveitando.
+
+IMAGENS ANEXADAS: (1) a foto que já fizemos deste lago — mantenha a composição: o deck circular de madeira com guarda-corpo de cabos entrando pela esquerda, a árvore no centro do deck, o passeio de pedra no canto de baixo à esquerda, as casas contemporâneas baixas na outra margem entre palmeiras, a garça na água à direita. Mude só o clima, a luz, a cor e a vida. (2) o lago aprovado do folder, para a forma do deck e da margem. (3) e (4) servem só para o clima, a luz e a cor: céu azul limpo, sol forte, ambiente claro e quente. Ignore os prédios, a montanha e os móveis dessas duas.
+
+CENA: o mesmo enquadramento, sem névoa nenhuma. A água do lago é limpa, verde-azulada clara junto à margem e azul mais profundo no meio, com leve brilho do sol e pequenas ondulações; os reflexos das palmeiras e das casas continuam, mais quebrados. Na outra margem, uma faixa de areia clara com dois ou três guarda-sóis de lona creme e espreguiçadeiras de madeira em frente às casas. As casas ao sol, com as paredes claras, o ripado de madeira e as portas de vidro abertas para o lago.
+
+VIDA (pouca gente, pequena na imagem, natural, ninguém posando para a câmera):
+- No deck, um casal de roupa leve de verão, sentado no banco curvo, rindo, com uma guampa de tereré e uma garrafa térmica.
+- Na água, ao fundo, alguém remando um stand-up paddle e duas crianças brincando na água rasa perto da areia.
+- Na margem oposta, uma ou duas pessoas deitadas nas espreguiçadeiras, sob os guarda-sóis.
+- A garça-branca continua parada na água rasa em primeiro plano, à direita.
+
+CÂMERA: 50 mm, a 1,5 m da margem, horizonte no terço do meio, verticais retas, tudo nítido do deck às casas (f/8).
+
+LUZ: meio da tarde de verão, por volta das 15h, sol alto e forte vindo da direita e de trás da câmera, luz branca e limpa. Sombras curtas e nítidas sob a árvore, nas tábuas do deck e embaixo dos guarda-sóis. Brilho do sol na água. Céu azul profundo e limpo, mais claro junto ao horizonte, com alguns cúmulos brancos de verão bem acima das casas.
+
+ESTILO FOTOGRÁFICO: fotografia de lifestyle e arquitetura de resort, de revista de viagem de alto padrão. Ensolarada, viva e convidativa, mas crível: parece uma foto real tirada num dia bonito, não um render de folheto. Grão fino, nitidez natural. Sem HDR, sem halo, sem flare artificial, sem aspecto de CGI.
+CLIMA VERÃO: cor viva mas natural: azul do céu e da água, verdes vivos e variados das palmeiras e da vegetação (do verde-claro ao verde-escuro), areia clara quase branca, madeira natural em tom médio, paredes brancas e bege. Balanço de branco neutro de sol do meio da tarde: nada amarelado, nada alaranjado, nada dourado de fim de tarde. Contraste de dia de sol, sombras definidas mas com detalhe. Pequenas imperfeições reais: folhas no deck, uma toalha jogada no banco, marcas de pés molhados nas tábuas.
+LUGAR: Villeta, Paraguai, planície totalmente plana, verão subtropical. Nenhum morro, serra ou mar: é um lago dentro do condomínio. Palmeiras karanda'y e ipês com folhas verdes.
+REGRAS: zero vermelho, laranja ou rosa — nas roupas, nos guarda-sóis, nas boias, nas flores e no céu. Roupas e objetos em branco, creme, bege, azul-marinho, verde-oliva. Nenhum texto, logotipo ou marca d'água.
+```
+
+**Bloco CLIMA VERÃO para os outros ambientes do Resort e do Residence** (se o cliente quiser o mesmo clima): troque
+a linha LUZ por "meio da tarde de verão, sol alto e forte, luz branca e limpa, céu azul profundo com alguns cúmulos"
+e a linha REALISMO E COR pela linha CLIMA VERÃO acima. Anexe `clima-1` (interiores) ou `clima-2` (exteriores).
+
+Ajustes do C4 verão (na mesma conversa, um por vez):
+- Saturado demais / cara de folheto: "Mantenha tudo, mas deixe a cor 15% mais contida, como uma foto real de revista. O céu continua azul."
+- Gente demais ou posando: "Deixe só o casal no deck e uma pessoa no paddle. Ninguém olha para a câmera."
+- Amarelou: "Corrija só o balanço de branco: sol branco do meio da tarde, sem nenhum tom amarelo ou dourado."
+
 **C5 — O living aberto para o jardim** (interior). Anexar `ref-C-casa-fachada.jpg`.
 
 ```text
