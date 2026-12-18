@@ -72,6 +72,12 @@ figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:20
 figcaption{font-size:15px;color:var(--mute)}
 figcaption b{color:var(--preto)}
 
+.frase{margin-top:2px;background:var(--off);padding:clamp(24px,4vw,48px);display:grid;gap:20px}
+.frase>div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.frase img{width:min(100%,300px)}
+.frase span{width:1px;align-self:stretch;background:var(--line)}
+.frase>div p{font:italic 500 clamp(20px,2.4vw,28px)/1.2 var(--serif);color:var(--marrom)}
+.frase .cap b{color:var(--preto);font-weight:600}
 /* versões */
 .vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
 .vers figure{margin:0;padding:28px 22px 18px;display:grid;gap:22px;align-content:space-between;min-height:260px}
@@ -88,8 +94,8 @@ figcaption b{color:var(--preto)}
 .prot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
 .zone{position:relative;background:repeating-linear-gradient(45deg,rgba(180,147,79,.16) 0 6px,transparent 6px 12px);outline:1px dashed var(--ouro)}
 .zone img{background:var(--off);position:relative}
-.zone.v{padding:10%}
-.zone.h{padding:6.1%}
+.zone.v{padding:16.7%}
+.zone.h{padding:10.9%}
 .zone i{position:absolute;font:italic 600 15px var(--serif);color:var(--marrom)}
 .zone i.t{top:1%;left:50%;transform:translateX(-50%)}
 .zone i.l{left:2%;top:50%;transform:translateY(-50%)}
@@ -153,6 +159,7 @@ figcaption b{color:var(--preto)}
 .arq .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);padding:0}
 .arq .sub>div{background:var(--off);padding:28px;display:grid;gap:18px;justify-items:start}
 .arq .sub img{height:78px;width:auto}
+.arq .neg{background:var(--preto);padding:18px 20px;align-self:stretch;justify-self:stretch}
 .arq .lvl{font-size:13px;color:var(--mute)}
 
 /* textos */
@@ -215,7 +222,7 @@ footer img{width:220px}
     <h1>Manual de <em>marca</em></h1>
     <p class="lead">Como usar a assinatura do Bracerum Park: símbolo, versões, cores, tipografia e o que não fazer. Vale para site, folders, LPs, cartões, sinalização, eventos e apresentações.</p>
     <div class="meta">
-      <span><b>Versão 1.0</b>dezembro de 2026</span>
+      <span><b>Versão 1.1</b>dezembro de 2026, validada pelo cliente</span>
       <span><b>Base</b>Variações Assinaturas Bracerum Park, out/2026</span>
       <span><b>Marca</b>Bracerum Park · Villeta, Paraguai</span>
     </div>
@@ -249,9 +256,9 @@ footer img{width:220px}
     </div></div>
     <div class="facts">
       <div><b>Módulo m</b>um quadrado da grade. O símbolo tem 5 m de largura e 2 m de altura.</div>
-      <div><b>Altura x</b>a altura das letras de BRACERUM. É a medida da área de proteção.</div>
+      <div><b>Altura x</b>a altura das letras de BRACERUM. A área de proteção mede 2x.</div>
       <div><b>Alinhamento</b>símbolo, BRACERUM e PARK têm a mesma largura e o mesmo eixo à esquerda e à direita.</div>
-      <div><b>Desenho, não fonte</b>BRACERUM e PARK são curvas. Nunca redigitar a assinatura com uma fonte parecida: usar sempre os arquivos oficiais.</div>
+      <div><b>Desenho, não fonte</b>BRACERUM e PARK são curvas. Nunca redigitar a assinatura com uma fonte parecida: usar sempre os arquivos oficiais. A letra do logo não é usada em nenhuma outra peça.</div>
     </div>
   </div>
 </div></section>
@@ -270,6 +277,10 @@ footer img{width:220px}
       <div><img src="logos/horizontal-dourado-preto.svg" style="--w:520px" alt="Assinatura horizontal"></div>
       <figcaption><b>Horizontal · faixas baixas</b>Barra de navegação do site, rodapés, assinatura de e-mail, testeiras, banners horizontais, fachada de portaria. Aqui PARK fica junto, sem espaçamento.</figcaption>
     </figure>
+  </div>
+  <div class="frase">
+    <div><img src="logos/horizontal-dourado-preto.svg" alt=""><span></span><p>Construimos el futuro industrial</p></div>
+    <p class="cap"><b>Frase de assinatura · uso pontual.</b> Em campanhas, capas e no fecho de vídeos, não em toda peça. Noto Serif itálico, fora da área de proteção, à direita da horizontal ou abaixo da vertical, nunca maior que BRACERUM.</p>
   </div>
 </div></section>
 
@@ -294,13 +305,13 @@ footer img{width:220px}
 
 <section class="band papel" id="protecao"><div class="in">
   <div class="head">
-    <div><span class="sec-n">4 · Proteção e tamanho mínimo</span><h2>Um x livre em volta, sempre</h2></div>
-    <p class="lead">Nenhum texto, borda, foto recortada ou outro logo entra na área hachurada. x é a altura das letras de BRACERUM, então a área cresce e diminui junto com a assinatura.</p>
+    <div><span class="sec-n">4 · Proteção e tamanho mínimo</span><h2>Dois x livres em volta, sempre</h2></div>
+    <p class="lead">Nenhum texto, borda, foto recortada ou outro logo entra na área hachurada. x é a altura das letras de BRACERUM, e a área livre é o dobro disso nos quatro lados, então ela cresce e diminui junto com a assinatura.</p>
   </div>
   <div class="prot">
-    <div class="zone v"><i class="t">x</i><i class="l">x</i><img src="logos/vertical-dourado-preto.svg" alt="Área de proteção da assinatura vertical"></div>
+    <div class="zone v"><i class="t">2x</i><i class="l">2x</i><img src="logos/vertical-dourado-preto.svg" alt="Área de proteção da assinatura vertical"></div>
     <div>
-      <div class="zone h"><i class="t">x</i><i class="l">x</i><img src="logos/horizontal-dourado-preto.svg" alt="Área de proteção da assinatura horizontal"></div>
+      <div class="zone h"><i class="t">2x</i><i class="l">2x</i><img src="logos/horizontal-dourado-preto.svg" alt="Área de proteção da assinatura horizontal"></div>
       <div class="mins">
         <div><small>Vertical, largura mínima</small><span class="num">25 mm</span>110 px na tela. Abaixo disso PARK, espaçado, deixa de ser lido.</div>
         <div><small>Horizontal, largura mínima</small><span class="num">40 mm</span>160 px na tela. Em favicons e ícones de app usar só o símbolo.</div>
@@ -318,7 +329,7 @@ footer img{width:220px}
   <div class="sw" id="sw1"></div>
   <p class="vlabel">Apoio · do site e das peças</p>
   <div class="sw four" id="sw2"></div>
-  <p class="cap" style="margin-top:12px">CMYK convertido do RGB, sem perfil de cor. Para impressão em gráfica, pedir prova de cor e, se for usar Pantone ou dourado metálico, aprovar a referência com o cliente antes.</p>
+  <p class="cap" style="margin-top:12px">O CMYK oficial é a conversão direta do RGB. Não há Pantone nem dourado metálico: o dourado se imprime em quatro cores. Na gráfica, conferir a prova de cor antes da tiragem.</p>
 
   <p class="vlabel" style="margin-top:48px">Proporção nas peças</p>
   <div class="prop" aria-label="Proporção sugerida: preto 50%, off-white 30%, dourado 12%, apoio 8%">
@@ -426,12 +437,13 @@ footer img{width:220px}
     <div><span class="lvl">Grupo</span><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><img src="logos/bracerum-blue.svg" alt="Logo do grupo Bracerum" style="height:64px;width:auto"><p class="cap" style="max-width:52ch">Logo próprio do grupo, em azul institucional #1C4D9D. Usado só na faixa de assinatura do grupo, nunca combinado com o dourado do Park no mesmo bloco.</p></div></div>
     <div><span class="lvl">Parque</span><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><img src="logos/horizontal-dourado-preto.svg" alt="Bracerum Park" style="height:52px;width:auto"><p class="cap" style="max-width:40ch">A marca-mãe de toda a comunicação do empreendimento.</p></div></div>
     <div class="sub">
-      <div><span class="lvl">Produto</span><img src="logos/hotel-ink.svg" alt="Bracerum Hotel"><p class="cap">Hotel, Centro de Convenções e auditório.</p></div>
-      <div><span class="lvl">Produto</span><img src="logos/resort-ink.svg" alt="Bracerum Resort"><p class="cap">Condomínio residencial do parque.</p></div>
-      <div><span class="lvl">Produto</span><img src="logos/select-ink.svg" alt="Bracerum Select"><p class="cap">Comércio e serviços de apoio.</p></div>
+      <div><span class="lvl">Produto</span><img src="logos/hotel-dourado.svg" alt="Bracerum Hotel em dourado"><p class="cap">Hotel, Centro de Convenções e auditório.</p><div class="neg"><img src="logos/hotel-areia.svg" alt="Bracerum Hotel em bege"></div></div>
+      <div><span class="lvl">Produto</span><img src="logos/resort-dourado.svg" alt="Bracerum Resort em dourado"><p class="cap">Condomínio residencial do parque.</p><div class="neg"><img src="logos/resort-areia.svg" alt="Bracerum Resort em bege"></div></div>
+      <div><span class="lvl">Produto</span><img src="logos/select-dourado.svg" alt="Bracerum Select em dourado"><p class="cap">Comércio e serviços de apoio.</p><div class="neg"><img src="logos/select-areia.svg" alt="Bracerum Select em bege"></div></div>
     </div>
   </div>
-  <p class="note" style="margin-top:28px"><b>Atenção:</b> o site, os cartões digitais e parte das peças ainda usam a assinatura anterior, em marrom <b>#473315</b> com "Paraguay 2026". As assinaturas deste manual (dourado, out/2026) a substituem; a troca no site fica para quando for liberada.</p>
+  <p class="cap" style="margin-top:12px">Os selos dos produtos não ganham versão nova: seguem em dourado (#B4934F) sobre fundo claro e em bege (#CBB88F) sobre fundo escuro.</p>
+  <p class="note" style="margin-top:28px"><b>Assinatura anterior:</b> a versão em marrom <b>#473315</b> com "Paraguay 2026" saiu de uso. As assinaturas deste manual (dourado, out/2026) a substituem em todas as peças, inclusive no site e nos cartões digitais.</p>
   <img src="logos/logo-horizontal-brown.svg" alt="Assinatura anterior em marrom" style="width:220px;margin-top:16px;opacity:.7">
 </div></section>
 
@@ -447,6 +459,7 @@ footer img{width:220px}
     <div><span class="sim">Bracerum Outlet Premium</span><span class="nao">Bracerum Market (para o outlet)</span></div>
     <div><span class="sim">Lotes à venda, a partir de 1.250 m²</span><span class="nao">locação de lotes</span></div>
     <div><span class="sim">Pista de 1.460 m</span><span class="nao">1.280 m, 1.480 m</span></div>
+    <div><span class="sim"><em>Construimos el futuro industrial</em></span><span class="nao free">frase de assinatura, só pontualmente</span></div>
     <div><span class="sim">Villeta, Paraguai · Mercosul</span><span class="nao free">localização em toda peça institucional</span></div>
     <div><span class="sim">WhatsApp +55 47 99136-8987 · bracerumpark@bracerum.com</span><span class="nao free">contato único do Park nas peças</span></div>
   </div>
@@ -477,7 +490,7 @@ footer img{width:220px}
 
 <footer class="band dark">
   <img src="logos/horizontal-dourado-branco.svg" alt="Bracerum Park">
-  <p class="cap">Manual de marca · versão 1.0 · dezembro de 2026<br>Dúvidas de aplicação: bracerumpark@bracerum.com</p>
+  <p class="cap">Manual de marca · versão 1.1 · dezembro de 2026<br>Dúvidas de aplicação: bracerumpark@bracerum.com</p>
 </footer>
 
 <script>

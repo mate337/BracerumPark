@@ -15,10 +15,12 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
   `1uZVCI5v-bB6UpoB2zBruoe5RV5qxBQZJ` (SVG/PNG/JPG/PDF): assinatura **dourada** `#B4934F` + preto `#1B1B1B` + off-white
   `#FFFEF8`, vertical (principal) e horizontal, seis versões de cor. `index.html` (página) + `Manual-de-Marca-Bracerum-Park.pdf`
   (uma página por seção, gerado do HTML pelo Playwright) + `logos/` (cópias dos SVGs do Drive com nomes limpos).
-- **Proposto por nós, a confirmar com o cliente:** área de proteção (x = altura de BRACERUM), tamanhos mínimos (25 mm / 40 mm),
-  proporção de cor e o CMYK (convertido do RGB, sem prova de gráfica). Paleta de apoio = a do site.
-- **O site ainda usa a assinatura anterior, marrom `#473315`** (`assets/logo/logo-*`). O manual diz que a dourada a substitui;
-  trocar no site só com liberação.
+- **Validado pelo cliente em 2026-12-18 (v1.1, respostas em `perguntas-cliente.md`):** área de proteção **2x** a altura de
+  BRACERUM; mínimos 25 mm / 40 mm; **CMYK = conversão direta, sem Pantone nem metálico**; a letra do logo não vai a outras
+  peças; Noto Serif + Helvetica; frase **"Construimos el futuro industrial" só pontualmente**; selos Hotel/Resort/Select
+  sem versão nova, em **bege e dourado** (`logos/*-areia.svg` / `*-dourado.svg`); símbolo sozinho liberado.
+- **A dourada substitui a marrom `#473315` também no site (cliente: "sim", 2026-12-18) — troca ainda NÃO feita**
+  (`assets/logo/logo-*`, favicon, linktree, cartões, LPs, portal).
 
 ### LP de fornecedores — `/fornecedores` (2026-12-18)
 - Cadastro de fornecedores (empresa, responsável, cargo, telefone com DDI, **área de atuação** — 18 áreas + "Outra"),

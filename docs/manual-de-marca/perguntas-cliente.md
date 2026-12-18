@@ -25,3 +25,18 @@ Olá! Montamos o manual de marca do Bracerum Park a partir das assinaturas em do
 9. **Só o símbolo.** Podemos usar o símbolo (os triângulos) sozinho, sem o nome, em ícone de app, avatar de redes, favicon e brindes?
 
 Obrigado!
+
+---
+
+## Respostas do cliente (2026-12-18) — aplicadas no manual v1.1
+
+1. **Sim** — a assinatura dourada substitui a marrom, **inclusive no site** (troca no site ainda não feita).
+2. **Área de proteção = 2x** a altura das letras de BRACERUM.
+3. Tamanhos mínimos **ok** (25 mm / 40 mm; 110 / 160 px).
+4. **Sem Pantone nem metálico**: CMYK = conversão direta do RGB.
+5. A fonte do logo **não será usada em outras peças**.
+6. Noto Serif + Helvetica **ok**.
+7. **"Construimos el futuro industrial"** pode ser usada, **pontualmente**.
+8. Selos Hotel/Resort/Select **não ganham versão nova**: ficam em **bege e dourado** (no manual: dourado #B4934F no claro,
+   bege #CBB88F no escuro — `logos/*-dourado.svg`, `logos/*-areia.svg`).
+9. **Sim** — o símbolo pode ser usado sozinho (ícone de app, avatar, favicon, brindes).
