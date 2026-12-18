@@ -6,9 +6,10 @@ envio da LP de corretores: **não vai para o CV CRM** — grava numa planilha do
 
 - Endereço: **bracerumpark.com/fornecedores** (também `/Fornecedores`; `/fornecedor` e `/Fornecedor` redirecionam).
 - Planilha: **"Fornecedores"** no Drive do Matheus (`1x7sqvdTtpzi-rjoC5ltc2ajpAsQfvekTuvWxuGCshAk`).
-- **Pendente:** instalar o Apps Script na planilha e pôr a URL em `FORNECEDORES_PLANILHA_URL` na Vercel
-  (passo a passo abaixo). Até lá a página funciona, mas cada envio cai em "Não conseguimos registrar
-  agora" e oferece mandar o cadastro pelo WhatsApp do Park (e a função grava o cadastro no log).
+- **Ligada em 18/12/2026:** Apps Script instalado pelo Matheus, `FORNECEDORES_PLANILHA_URL` sensível em Production
+  (redeploy `dpl_HoHZAAW2nWEJExVGezUajz6MJ3Db`). Teste real pela página no ar = **linha 2, "TESTE Claude - apagar"**
+  (apagar na planilha). As abas "Por categoria" e "Resumo" saíram com **#ERROR!** na primeira versão do script —
+  ver "Fórmulas com #ERROR!" abaixo.
 
 ## Fluxo
 
@@ -81,6 +82,12 @@ do link (ou do site de onde veio, ou "direto"). Tudo entra como texto — nada q
 
 **Mudou o código do script?** Implantar → Gerenciar implantações → lápis → Versão: **Nova versão** →
 Implantar. Assim a URL continua a mesma.
+
+**Fórmulas com #ERROR! (18/12/2026):** a planilha está na localidade "Brasil", onde os argumentos das
+fórmulas se separam com `;`, e a primeira versão do script escrevia `,`. O script agora testa o separador
+(`separador()`) e reescreve as fórmulas ao rodar `preparar` à mão ou quando uma delas está com erro. Para
+consertar: colar o código novo no editor do Apps Script → salvar → **preparar → Executar** (conserta na hora)
+→ **Gerenciar implantações → Nova versão** (para os próximos cadastros usarem o código novo).
 
 **Compartilhamento:** o script roda como dono, então a planilha **não precisa** ficar aberta a "qualquer
 pessoa com o link" — pode (e deve, pela LGPD: são nomes e telefones) ficar restrita à equipe.

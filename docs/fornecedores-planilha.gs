@@ -27,7 +27,7 @@ function doPost(e) {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (!d.empresa || !d.telefone || !d.area) return saida({ ok: false, erro: 'dados incompletos' });
 
-    var aba = preparar();
+    var aba = preparar({ cadastro: true });
     var quando = d.data ? new Date(d.data) : new Date();
     aba.appendRow([quando, texto(d.empresa), texto(d.responsavel), texto(d.cargo), texto(d.telefone),
                    texto(d.area), texto(d.detalhe), texto(d.pais), texto(d.conversa), texto(d.idioma),
@@ -50,10 +50,11 @@ function doGet() {
 /**
  * Monta o que faltar (cabeçalho, filtro, abas de consulta) e devolve a aba dos cadastros.
  * Pode ser rodada à mão no editor (menu de funções → preparar → Executar) para ver as abas
- * antes do primeiro cadastro. Não apaga nada que já exista.
+ * antes do primeiro cadastro, ou para consertar fórmulas com #ERROR!. Não apaga nada que já exista.
  */
-function preparar() {
+function preparar(opc) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var criou = false;
   var aba = ss.getSheets()[0];
   if (aba.getLastRow() === 0) {
     if (aba.getName() !== 'Fornecedores' && !ss.getSheetByName('Fornecedores')) aba.setName('Fornecedores');
@@ -68,18 +69,16 @@ function preparar() {
   var resumo = ss.getSheetByName(ABA_RESUMO);
   if (!resumo) {
     resumo = ss.insertSheet(ABA_RESUMO, ss.getSheets().length);
+    criou = true;
     resumo.getRange('A1:B1').setValues([['Área de atuação', 'Cadastros']]).setFontWeight('bold');
     resumo.setFrozenRows(1);
     resumo.getRange('A2').setValue('Todas');
-    resumo.getRange('B2').setFormula('=COUNTA(' + ref + 'B2:B)');
-    // Uma linha por área que já tem cadastro, da mais cheia à mais vazia (sem linha de título).
-    resumo.getRange('A3').setFormula('=IFERROR(QUERY(' + ref + 'B2:F, "select F, count(B) where B is not null ' +
-      'group by F order by count(B) desc label count(B) \'\'", 0), "")');
     resumo.setColumnWidth(1, 300);
   }
 
   if (!ss.getSheetByName(ABA_CONSULTA)) {
     var c = ss.insertSheet(ABA_CONSULTA, 1);
+    criou = true;
     c.getRange('A1').setValue('Área de atuação:').setFontWeight('bold');
     c.getRange('B1').setValue('Todas').setFontWeight('bold').setBackground('#f7f3ea')
       .setDataValidation(SpreadsheetApp.newDataValidation()
@@ -87,13 +86,38 @@ function preparar() {
     c.getRange('C1').setValue('← escolha a área na lista (aparecem as áreas que já têm cadastro)').setFontColor('#777777');
     c.getRange(3, 1, 1, CABECALHO.length).setValues([CABECALHO]).setFontWeight('bold');
     c.setFrozenRows(3);
-    c.getRange('A4').setFormula('=IFERROR(SORT(FILTER(' + ref + 'A2:L, ' + ref + 'B2:B<>"", ' +
-      '($B$1="Todas")+(' + ref + 'F2:F=$B$1)), 1, FALSE), "Nenhum fornecedor nesta área ainda.")');
     c.getRange('A4:A').setNumberFormat('dd/mm/yyyy hh:mm');
     c.setColumnWidth(1, 130);
     c.setColumnWidth(2, 220);
   }
+
+  // Fórmulas: escritas ao criar as abas, ao rodar "preparar" à mão e sempre que uma delas estiver
+  // com erro — assim uma planilha com #ERROR! se conserta sozinha no próximo cadastro.
+  var consulta = ss.getSheetByName(ABA_CONSULTA);
+  var comErro = /^#/.test(resumo.getRange('A3').getDisplayValue()) ||
+                /^#/.test(consulta.getRange('A4').getDisplayValue());
+  if (opc && opc.cadastro && !criou && !comErro) return aba;
+  var s = separador(resumo);
+  resumo.getRange('B2').setFormula('=COUNTA(' + ref + 'B2:B)');
+  // Uma linha por área que já tem cadastro, da mais cheia à mais vazia (sem linha de título).
+  resumo.getRange('A3').setFormula('=IFERROR(QUERY(' + ref + 'B2:F' + s + ' "select F, count(B) where B is not null ' +
+    'group by F order by count(B) desc label count(B) \'\'"' + s + ' 0)' + s + ' "")');
+  consulta.getRange('A4').setFormula('=IFERROR(SORT(FILTER(' + ref + 'A2:L' + s + ' ' +
+    ref + 'B2:B<>""' + s + ' ($B$1="Todas")+(' + ref + 'F2:F=$B$1))' + s + ' 1' + s + ' FALSE)' + s +
+    ' "Nenhum fornecedor nesta área ainda.")');
   return aba;
+}
+
+// Separador de argumentos das fórmulas. Depende da localidade da planilha: em "Brasil" (e onde a
+// vírgula é decimal) é ";", nos Estados Unidos é ",". setFormula usa o da planilha — com o errado a
+// célula mostra #ERROR!. Testa numa célula livre em vez de adivinhar pela localidade.
+function separador(aba) {
+  var cel = aba.getRange('Z1');
+  cel.setFormula('=SUM(1,2)');
+  SpreadsheetApp.flush();
+  var virgula = cel.getDisplayValue() === '3';
+  cel.clearContent();
+  return virgula ? ',' : ';';
 }
 
 // Sempre texto: o que começa com = + - @ viraria fórmula (e o telefone começa com "+").
