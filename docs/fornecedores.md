@@ -8,8 +8,8 @@ envio da LP de corretores: **não vai para o CV CRM** — grava numa planilha do
 - Planilha: **"Fornecedores"** no Drive do Matheus (`1x7sqvdTtpzi-rjoC5ltc2ajpAsQfvekTuvWxuGCshAk`).
 - **Ligada em 18/12/2026:** Apps Script instalado pelo Matheus, `FORNECEDORES_PLANILHA_URL` sensível em Production
   (redeploy `dpl_HoHZAAW2nWEJExVGezUajz6MJ3Db`). Teste real pela página no ar = **linha 2, "TESTE Claude - apagar"**
-  (apagar na planilha). As abas "Por categoria" e "Resumo" saíram com **#ERROR!** na primeira versão do script —
-  ver "Fórmulas com #ERROR!" abaixo.
+  (apagar na planilha), mais a linha 3 (home) e a 4 (LP, depois do conserto). As abas "Por categoria" e "Resumo" saíram
+  com **#ERROR!** na primeira versão do script — consertado no mesmo dia (ver "Fórmulas com #ERROR!"), conferido no ar.
 
 ## Fluxo
 

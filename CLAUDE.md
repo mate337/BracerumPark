@@ -16,9 +16,10 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
   Apps Script (`docs/fornecedores-planilha.gs`, variável `FORNECEDORES_PLANILHA_URL`). **Não vai para o CV.**
 - A planilha ganha as abas **"Por categoria"** (área na B1 → lista filtrada) e **"Resumo"** (contagem por área).
   A área vai sempre em PT; a lista tem que bater entre `AREAS_FORNECEDOR` (build) e `CATEGORIAS` (api) — teste confere.
-- **Planilha ligada em 18/12** (`FORNECEDORES_PLANILHA_URL` sensível em Production); teste = linha 2 "TESTE Claude - apagar" (e a 3, da home).
-  As fórmulas das abas de consulta deram #ERROR! (separador `;` da localidade Brasil) — script corrigido, falta o Matheus
-  colar o código novo e rodar `preparar`. `lp/` em `?v=4`. Tudo em `docs/fornecedores.md`.
+- **Planilha ligada e funcionando em 18/12** (`FORNECEDORES_PLANILHA_URL` sensível em Production; script novo com
+  `separador()` publicado como nova versão; "Por categoria" e "Resumo" conferidas). Testes a apagar: linhas 2, 3 e 4
+  ("TESTE Claude … - apagar"). **Mudou o script?** Colar, salvar e Implantar → Gerenciar implantações → Nova versão —
+  sem isso o `/exec` continua na versão antiga (foi o que aconteceu em 18/12). `lp/` em `?v=4`. Tudo em `docs/fornecedores.md`.
 - **Home — "Como podemos ajudar?" (2026-12-18):** o rodapé da home (`#contato`) tem duas abas antes do cartão do WhatsApp
   (que ficou): **interessado no Park** = o formulário do `contato.js` embutido (`[data-ctf-inline]`, `window.bpContato.inline(el)`,
   CV + WhatsApp, origem `formulario_contato_pagina`) e **fornecedor** = o formulário da LP sem as seções extras (`contatoHome()`
