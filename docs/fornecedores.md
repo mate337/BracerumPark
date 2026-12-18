@@ -44,7 +44,8 @@ WhatsApp (que continua lá, sob "Prefere falar direto?"):
   `fornecedor_cadastro` / `fornecedor_erro` com `lp: "site"`.
 
 `bracerumpark.com/#fornecedor` abre a home já na aba de fornecedor. No celular, tocar numa aba leva a tela até o
-formulário. A lista de áreas da home (`AREAS_FORN` no `home.js`) é a terceira cópia que tem que bater com
+formulário. **No ar desde 18/12/2026**; teste real pela home = linha 3 da planilha ("TESTE Claude
+home - apagar"). A lista de áreas da home (`AREAS_FORN` no `home.js`) é a terceira cópia que tem que bater com
 `CATEGORIAS` — o teste confere também essa.
 
 ## Planilha
