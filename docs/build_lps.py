@@ -4,8 +4,9 @@
     python3 docs/build_lps.py
 
 Grava <slug>/index.html para cada página de PAGINAS (folderpark, folderresidence,
-folderresort, folderbusinesscenter, foldermapadisponibilidade, folderlp e corretores —
-esta última não vai para o CV: grava na planilha do Drive, ver docs/corretores.md) e as imagens
+folderresort, folderbusinesscenter, foldermapadisponibilidade, folderlp, corretores,
+experience e fornecedores — corretores e fornecedores não vão para o CV: gravam numa planilha do
+Drive, ver docs/corretores.md e docs/fornecedores.md) e as imagens
 de compartilhamento assets/lp/og-<slug>.jpg. **Não editar o HTML gerado** — editar
 aqui e rodar de novo. CSS e JS compartilhados em lp/ (lp.css, lp.js).
 
@@ -22,7 +23,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bracerumpark.com"
-VERSAO = "3"
+VERSAO = "4"
 
 # Contato público do Bracerum Park em todas as LPs, inclusive a de corretores
 # (pedido do cliente em 2026-11-24: saem os contatos do Cleber e do Sydney).
@@ -36,6 +37,7 @@ class Pagina:
         self.slug, self.lp, self.produto, self.nome = slug, lp, produto, nome
         # Texto do botão do topo e da barra fixa do celular (todos levam ao #form).
         self.cta = cta or T("Receber tabela", "Get price list", "Recibir tabla")
+        self.legal = None   # aviso do rodapé no lugar do padrão (comercial), quando a página não é de venda
         self.i18n = {"en": {}, "es": {}}
         self.n = 0
 
@@ -285,6 +287,7 @@ def rodape(p, nota=None):
     base = T("Imagens ilustrativas. Áreas, valores e condições sujeitos a alteração sem aviso prévio e à disponibilidade no momento da reserva; este material não é oferta vinculante — valem as condições do contrato. Os dados enviados pelo formulário são usados só para o atendimento comercial do Bracerum Park.",
              "Illustrative images. Areas, prices and terms subject to change without notice and to availability at the time of reservation; this material is not a binding offer — the contract terms prevail. Details sent through the form are used only for Bracerum Park sales contact.",
              "Imágenes ilustrativas. Áreas, valores y condiciones sujetos a cambios sin aviso y a la disponibilidad al momento de la reserva; este material no es oferta vinculante — rigen las condiciones del contrato. Los datos enviados por el formulario se usan solo para la atención comercial de Bracerum Park.")
+    base = p.legal or base
     n = p.tx("p", nota) if nota else ""
     return f'''<footer class="foot">
   <div class="foot__row"><a href="../"><img src="../assets/logo/logo-horizontal-cream.svg" alt="Bracerum Park" width="150" height="22" loading="lazy" /></a>
@@ -1469,6 +1472,157 @@ def pg_experience():
                   cfg_extra={"envio": "/api/lead", "evento": EVENTO, "gcal": EV_GCAL},
                   head_extra='<link rel="stylesheet" href="../experience/experience.css?v=4" />\n<script src="../experience/experience.js?v=2" defer></script>')
 
+# ===================================================================== 9. Cadastro de fornecedores
+# Não cadastra no CV: o formulário manda para /api/fornecedor, que grava uma linha na planilha
+# "Fornecedores" do Drive (Apps Script, docs/fornecedores-planilha.gs). A planilha tem a aba
+# "Por categoria" para consultar pela área de atuação. Fluxo e instalação: docs/fornecedores.md.
+# O valor de cada área é o rótulo em PT — tem que ser igual à lista CATEGORIAS de api/fornecedor.js
+# (tests/fornecedor.test.js confere).
+AREAS_FORNECEDOR = [
+    T("Construção civil e obras", "Civil construction and works", "Construcción civil y obras"),
+    T("Estruturas metálicas e Steel Frame", "Steel structures and steel frame", "Estructuras metálicas y steel frame"),
+    T("Materiais de construção", "Building materials", "Materiales de construcción"),
+    T("Terraplenagem e pavimentação", "Earthworks and paving", "Movimiento de suelos y pavimentación"),
+    T("Elétrica, iluminação e energia", "Electrical, lighting and power", "Eléctrica, iluminación y energía"),
+    T("Hidráulica e saneamento", "Plumbing and sanitation", "Hidráulica y saneamiento"),
+    T("Climatização e refrigeração", "HVAC and refrigeration", "Climatización y refrigeración"),
+    T("Máquinas, equipamentos e locação", "Machinery, equipment and rental", "Máquinas, equipos y alquiler"),
+    T("Projetos de arquitetura e engenharia", "Architecture and engineering design", "Proyectos de arquitectura e ingeniería"),
+    T("Paisagismo e jardinagem", "Landscaping and gardening", "Paisajismo y jardinería"),
+    T("Segurança e vigilância", "Security and surveillance", "Seguridad y vigilancia"),
+    T("Limpeza e facilities", "Cleaning and facilities", "Limpieza y facilities"),
+    T("Tecnologia e telecomunicações", "Technology and telecom", "Tecnología y telecomunicaciones"),
+    T("Transporte e logística", "Transport and logistics", "Transporte y logística"),
+    T("Alimentação", "Food service", "Alimentación"),
+    T("Mobiliário e decoração", "Furniture and interiors", "Mobiliario y decoración"),
+    T("Marketing, eventos e comunicação", "Marketing, events and communications", "Marketing, eventos y comunicación"),
+    T("Consultoria, jurídico e contábil", "Consulting, legal and accounting", "Consultoría, jurídico y contable"),
+]
+AREA_OUTRA = T("Outra", "Other", "Otra")
+
+
+def formulario_fornecedor(p):
+    ddi = "".join(f'<option value="{v}">{t}</option>' for v, t in DDI)
+    ops = p.tx("option", T("Escolha a área", "Choose the area", "Elija el área"), extra=' value=""')
+    ops += "".join(p.tx("option", a, extra=f' value="{html.escape(a[0], quote=True)}"') for a in AREAS_FORNECEDOR + [AREA_OUTRA])
+    return f'''<div class="form rv" id="form" data-kind="fornecedor">
+  <div class="form__head">{p.tx("p", T("Cadastro de <em>fornecedor</em>", "Supplier <em>registration</em>", "Registro de <em>proveedor</em>"), "form__title")}</div>
+  {p.tx("p", T("Um minuto. A sua empresa entra na base que a equipe do Bracerum Park consulta por área de atuação.",
+               "One minute. Your company joins the database the Bracerum Park team searches by line of business.",
+               "Un minuto. Su empresa entra en la base que el equipo de Bracerum Park consulta por área de actuación."), "form__sub")}
+  <div class="form__bar"></div>
+  <form novalidate>
+    <label class="field">{p.tx("span", T("Nome da empresa", "Company name", "Nombre de la empresa"))}<input name="empresa" autocomplete="organization" required maxlength="100" /></label>
+    <label class="field">{p.tx("span", T("Nome do responsável", "Contact person", "Nombre del responsable"))}<input name="responsavel" autocomplete="name" required maxlength="100" /></label>
+    <label class="field">{p.tx("span", T("Cargo", "Job title", "Cargo"))}<input name="cargo" autocomplete="organization-title" required maxlength="80" /></label>
+    <label class="field">{p.tx("span", T("Telefone / WhatsApp", "Phone / WhatsApp", "Teléfono / WhatsApp"))}
+      <span class="tel"><select name="ddi"{p.attr("ta", T("Código do país", "Country code", "Código de país"))}>{ddi}</select><input name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20" /></span></label>
+    <label class="field">{p.tx("span", T("Área de atuação", "Line of business", "Área de actuación"))}<select name="area" required>{ops}</select></label>
+    <label class="field" data-outra hidden>{p.tx("span", T("Qual área?", "Which area?", "¿Qué área?"))}<input name="area_outra" maxlength="100"{p.attr("tp", T("Ex.: vidraçaria, topografia, uniformes", "E.g. glazing, land surveying, uniforms", "Ej.: vidriería, topografía, uniformes"))} /></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <p class="form__err" role="alert"></p>
+    <button type="submit" class="btn btn--ink" data-track="fornecedor_submit">{p.tx("span", T("Cadastrar minha empresa", "Register my company", "Registrar mi empresa"))}<span class="arrow" aria-hidden="true">→</span></button>
+    {p.tx("p", T("Ao enviar, você autoriza o Bracerum Park a guardar estes dados no cadastro de fornecedores e a falar com você sobre fornecimento.",
+                 "By sending, you authorise Bracerum Park to keep these details in its supplier database and to contact you about supply.",
+                 "Al enviar, autoriza a Bracerum Park a guardar estos datos en el registro de proveedores y a contactarle sobre suministros."), "form__legal")}
+  </form>
+  <div class="done" hidden aria-live="polite"></div>
+  <p class="form__trust">{LOCK_SVG}{p.tx("span", T(
+      "Seus dados ficam só com a equipe do Bracerum Park.",
+      "Your details stay with the Bracerum Park team only.",
+      "Sus datos quedan solo con el equipo de Bracerum Park."))}</p>
+</div>'''
+
+
+def pg_fornecedores():
+    p = Pagina("fornecedores", "fornecedores", "fornecedores", "Fornecedores",
+               cta=T("Cadastrar empresa", "Register company", "Registrar empresa"))
+    p.legal = T("Imagens ilustrativas. O cadastro não garante contratação: cada fornecimento segue a cotação e as condições próprias de cada demanda. Os dados enviados pelo formulário são usados só para o cadastro de fornecedores do Bracerum Park e o contato sobre fornecimento.",
+                "Illustrative images. Registration does not guarantee a contract: each supply follows its own quotation and terms. Details sent through the form are used only for the Bracerum Park supplier database and contact about supply.",
+                "Imágenes ilustrativas. El registro no garantiza contratación: cada suministro sigue la cotización y las condiciones propias de cada demanda. Los datos enviados por el formulario se usan solo para el registro de proveedores de Bracerum Park y el contacto sobre suministros.")
+    corpo = hero(
+        p, "assets/web/fotos/galpao-docas.jpg",
+        T("Bracerum Park · Fornecedores", "Bracerum Park · Suppliers", "Bracerum Park · Proveedores"),
+        T("Seja <em>fornecedor</em>", "Become a <em>supplier</em>", "Sea <em>proveedor</em>"),
+        T("O Bracerum Park está formando a sua rede de fornecedores e prestadores de serviço para a implantação e a operação da cidade industrial em Villeta, no Paraguai. Cadastre a sua empresa e diga em que área atua.",
+          "Bracerum Park is building its network of suppliers and service providers for the development and operation of the industrial city in Villeta, Paraguay. Register your company and tell us your line of business.",
+          "Bracerum Park está formando su red de proveedores y prestadores de servicios para la implantación y la operación de la ciudad industrial en Villeta, Paraguay. Registre su empresa e indique su área de actuación."),
+        [T("Cadastro em um minuto", "Sign-up in one minute", "Registro en un minuto"),
+         T("Empresas do Paraguai, do Brasil e de outros países", "Companies from Paraguay, Brazil and elsewhere", "Empresas de Paraguay, Brasil y otros países"),
+         T("Consulta da equipe por área de atuação", "Team searches by line of business", "Consulta del equipo por área de actuación")],
+        [("go", T("Cadastrar minha empresa", "Register my company", "Registrar mi empresa"), "#form", ' data-track="hero_cta"'),
+         ("wa", T("WhatsApp"), "", "")],
+        formulario_fornecedor(p))
+    areas = "".join(f'<li><a href="#form" data-area="{html.escape(a[0], quote=True)}" data-track="fornecedor_area">{p.tx("span", a)}<span class="arrow" aria-hidden="true">→</span></a></li>'
+                    for a in AREAS_FORNECEDOR)
+    corpo += f'''
+<section class="sec" id="park">
+  {head_sec(p, T("O Bracerum Park", "Bracerum Park", "Bracerum Park"),
+            T("Uma cidade industrial inteira, <em>da obra à operação.</em>", "A whole industrial city, <em>from works to operation.</em>", "Una ciudad industrial entera, <em>de la obra a la operación.</em>"),
+            T("Lotes industriais, condomínios, hotel, centro de convenções, outlet, escola e clube num endereço só, às margens da PY-19 em Villeta: demanda de obra, de manutenção e de serviços em todas as frentes.",
+              "Industrial lots, housing, a hotel, a convention centre, an outlet, a school and a club at one address on the PY-19 in Villeta: demand for works, maintenance and services on every front.",
+              "Lotes industriales, condominios, hotel, centro de convenciones, outlet, escuela y club en una sola dirección, sobre la PY-19 en Villeta: demanda de obra, de mantenimiento y de servicios en todos los frentes."))}
+  {stats(p, [(T("614"), T("lotes industriais, de 1.250 m² a quadras inteiras", "industrial lots, from 1,250 m² to whole blocks", "lotes industriales, de 1.250 m² a manzanas enteras")),
+             (T("1.452", "1,452", "1.452"), T("apartamentos no Bracerum Residence", "flats at Bracerum Residence", "departamentos en Bracerum Residence")),
+             (T("31"), T("lotes para casas no Bracerum Resort", "house lots at Bracerum Resort", "lotes para casas en Bracerum Resort")),
+             (T("57"), T("lojas na 1ª fase do Outlet Premium", "stores in phase 1 of the Premium Outlet", "locales en la 1ª fase del Outlet Premium"))])}
+</section>
+<section class="sec paper2" id="areas">
+  {head_sec(p, T("Áreas de atuação", "Lines of business", "Áreas de actuación"),
+            T("Em que a sua empresa <em>pode atender?</em>", "How can your company <em>serve us?</em>", "¿En qué puede <em>atender su empresa?</em>"),
+            T("Escolha a área no formulário — é por ela que a equipe procura fornecedores quando surge uma demanda. Não achou a sua? Marque “Outra” e escreva qual é.",
+              "Choose the area in the form — it is how the team looks for suppliers when a need comes up. Not listed? Pick “Other” and write it in.",
+              "Elija el área en el formulario — es por ella que el equipo busca proveedores cuando surge una demanda. ¿No está la suya? Marque “Otra” y escriba cuál es."))}
+  <ul class="areas rv">{areas}</ul>
+</section>
+<section class="sec" id="como-funciona">
+  {head_sec(p, T("Como funciona", "How it works", "Cómo funciona"), T("Três passos, <em>sem burocracia.</em>", "Three steps, <em>no red tape.</em>", "Tres pasos, <em>sin burocracia.</em>"))}
+  {steps(p, [
+      (T("Cadastre a empresa", "Register your company", "Registre su empresa"),
+       T("Nome da empresa, responsável, cargo, telefone e área de atuação. Leva um minuto.",
+         "Company name, contact person, job title, phone and line of business. It takes a minute.",
+         "Nombre de la empresa, responsable, cargo, teléfono y área de actuación. Lleva un minuto.")),
+      (T("Entre na base por área", "Join the database by area", "Entre en la base por área"),
+       T("O cadastro vai para a base de fornecedores do Bracerum Park, organizada pela área de atuação.",
+         "Your registration goes into the Bracerum Park supplier database, organised by line of business.",
+         "El registro va a la base de proveedores de Bracerum Park, organizada por área de actuación.")),
+      (T("Receba o contato", "Get the call", "Reciba el contacto"),
+       T("Quando surge uma demanda na sua área, a equipe fala com o responsável pelo telefone informado para pedir proposta.",
+         "When a need comes up in your area, the team contacts the person named, on the phone given, to request a quote.",
+         "Cuando surge una demanda en su área, el equipo contacta al responsable por el teléfono informado para pedir propuesta.")),
+  ])}
+</section>
+{sec_faq(p, [
+    (T("Quem pode se cadastrar?", "Who can register?", "¿Quién puede registrarse?"),
+     T("Empresas e profissionais que fornecem produtos ou serviços para obras, infraestrutura e operação — do Paraguai, do Brasil ou de outros países.",
+       "Companies and professionals supplying products or services for construction, infrastructure and operations — from Paraguay, Brazil or elsewhere.",
+       "Empresas y profesionales que suministran productos o servicios para obras, infraestructura y operación — de Paraguay, Brasil u otros países.")),
+    (T("O cadastro garante contratação?", "Does registering guarantee a contract?", "¿El registro garantiza la contratación?"),
+     T("Não. O cadastro coloca a empresa na base que a equipe consulta; cada contratação segue a cotação e as condições próprias de cada demanda.",
+       "No. Registering puts your company in the database the team searches; each contract follows its own quotation and terms.",
+       "No. El registro pone a la empresa en la base que el equipo consulta; cada contratación sigue la cotización y las condiciones propias de cada demanda.")),
+    (T("A minha área não está na lista.", "My area is not on the list.", "Mi área no está en la lista."),
+     T("Escolha “Outra” no campo de área de atuação e escreva qual é.",
+       "Choose “Other” in the line-of-business field and write it in.",
+       "Elija “Otra” en el campo de área de actuación y escriba cuál es.")),
+    (T("Atuo em mais de uma área.", "I work in more than one area.", "Actúo en más de un área."),
+     T("Faça um cadastro para cada área — assim a empresa aparece em todas as consultas que interessam.",
+       "Register once for each area — that way your company shows up in every relevant search.",
+       "Haga un registro por cada área — así la empresa aparece en todas las consultas que interesan.")),
+    FAQ_ONDE])}
+{final(p, T("Faça parte <em>da obra.</em>", "Be part <em>of the build.</em>", "Sea parte <em>de la obra.</em>"),
+       T("Cadastre a sua empresa ou fale com a equipe do Bracerum Park.",
+         "Register your company or talk to the Bracerum Park team.",
+         "Registre su empresa o hable con el equipo de Bracerum Park."),
+       cta=T("Cadastrar minha empresa", "Register my company", "Registrar mi empresa"))}'''
+    return montar(p, T("Fornecedores · Bracerum Park", "Suppliers · Bracerum Park", "Proveedores · Bracerum Park"),
+                  "Cadastro de fornecedores e prestadores de serviço do Bracerum Park, cidade industrial em Villeta, Paraguai.",
+                  "fornecedores", corpo,
+                  T("Olá! Quero cadastrar a minha empresa como fornecedora do Bracerum Park.",
+                    "Hello! I would like to register my company as a Bracerum Park supplier.",
+                    "¡Hola! Quiero registrar mi empresa como proveedora de Bracerum Park."),
+                  maquete=False, cfg_extra={"envio": "/api/fornecedor"})
+
 
 PAGINAS = {
     "folderpark": (pg_park, "assets/lp/park-galpao-avenida.jpg"),
@@ -1479,6 +1633,7 @@ PAGINAS = {
     "folderlp": (pg_geral, "assets/web/fotos/park-aereo-rio.jpg"),
     "corretores": (pg_corretores, "assets/web/fotos/park-boulevard-aereo.jpg"),
     "experience": (pg_experience, "assets/lp/experience-hero.jpg"),
+    "fornecedores": (pg_fornecedores, "assets/web/fotos/galpao-docas.jpg"),
 }
 
 

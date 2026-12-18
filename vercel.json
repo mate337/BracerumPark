@@ -56,6 +56,16 @@
       "permanent": false
     },
     {
+      "source": "/fornecedor",
+      "destination": "/fornecedores",
+      "permanent": false
+    },
+    {
+      "source": "/Fornecedor",
+      "destination": "/fornecedores",
+      "permanent": false
+    },
+    {
       "source": "/admin",
       "destination": "/admin/",
       "permanent": false
@@ -259,6 +269,18 @@
       "destination": "/portalcorretores/index.html"
     },
     {
+      "source": "/fornecedores",
+      "destination": "/fornecedores/index.html"
+    },
+    {
+      "source": "/Fornecedores",
+      "destination": "/fornecedores/index.html"
+    },
+    {
+      "source": "/Fornecedores/",
+      "destination": "/fornecedores/index.html"
+    },
+    {
       "source": "/experience",
       "destination": "/experience/index.html"
     }
@@ -268,6 +290,9 @@
       "maxDuration": 60
     },
     "api/corretor.js": {
+      "maxDuration": 20
+    },
+    "api/fornecedor.js": {
       "maxDuration": 20
     },
     "api/portal.js": {

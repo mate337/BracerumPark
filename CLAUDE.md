@@ -10,6 +10,14 @@ O site tem **7 páginas**: `index.html`, `tributacao.html`, `bracerum.html`, `ho
 maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à toa. Ele roda depois do
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
+### LP de fornecedores — `/fornecedores` (2026-12-18)
+- Cadastro de fornecedores (empresa, responsável, cargo, telefone com DDI, **área de atuação** — 18 áreas + "Outra"),
+  gerado por `docs/build_lps.py` (`pg_fornecedores`) → **`/api/fornecedor`** → planilha **"Fornecedores"** do Drive por
+  Apps Script (`docs/fornecedores-planilha.gs`, variável `FORNECEDORES_PLANILHA_URL`). **Não vai para o CV.**
+- A planilha ganha as abas **"Por categoria"** (área na B1 → lista filtrada) e **"Resumo"** (contagem por área).
+  A área vai sempre em PT; a lista tem que bater entre `AREAS_FORNECEDOR` (build) e `CATEGORIAS` (api) — teste confere.
+- **Falta:** instalar o Apps Script e pôr a variável na Vercel. `lp/` em `?v=4`. Tudo em `docs/fornecedores.md`.
+
 ### LP do evento Bracerum Experience — `/experience` (2026-12-16)
 - Confirmação de presença no **Bracerum Experience (26/01/2027, BMW Top Car, Blumenau)**, gerada por
   `docs/build_lps.py` (`pg_experience`) + `experience/experience.{css,js}` à mão. Hero com formulário (nome,

@@ -1,7 +1,7 @@
 /* =====================================================================
    Bracerum Park — landing pages dos folders (lp.js)
-   Um arquivo para as LPs geradas por docs/build_lps.py (seis dos folders
-   e a de corretores):
+   Um arquivo para as LPs geradas por docs/build_lps.py (seis dos folders,
+   a de corretores e a de fornecedores):
      1. idioma (PT no HTML; EN/ES no <script id="lp-i18n">; chave "bp-lang",
         a mesma do site, do linktree e da maquete)
      2. barra do topo, barra fixa do celular, revelar ao rolar
@@ -15,6 +15,9 @@
      4b. cadastro de corretor (form data-kind="corretor"): um passo só →
         POST /api/corretor → planilha do Drive, e o WhatsApp do Park abre
         com a mensagem pronta. Não passa pelo CV.
+     4c. cadastro de fornecedor (form data-kind="fornecedor"): um passo só →
+        POST /api/fornecedor → planilha "Fornecedores" do Drive. Não passa
+        pelo CV nem abre o WhatsApp (só se a planilha falhar).
    Sem JS a página continua inteira em PT; o formulário cai no WhatsApp.
    ===================================================================== */
 (function () {
@@ -56,7 +59,14 @@
       cDa: 'da Imobiliária {x}', cDe: 'da {x}', cAuto: 'corretor(a) autônomo(a)',
       cOkT: 'Pronto, {nome}. <em>Cadastro recebido.</em>',
       cOkP: 'A conversa com a equipe comercial do Bracerum Park abriu no WhatsApp, com a sua mensagem já escrita — é só enviar. Se não abriu, toque abaixo:',
-      cOkWa: 'Abrir o WhatsApp', cOk2: 'Conhecer os produtos'
+      cOkWa: 'Abrir o WhatsApp', cOk2: 'Conhecer os produtos',
+      fEmp: 'Escreva o nome da empresa.', fResp: 'Escreva o nome do responsável.', fCargo: 'Escreva o cargo.',
+      fArea: 'Escolha a área de atuação.', fOutra: 'Escreva qual é a área de atuação.',
+      fOkT: 'Pronto, {nome}. <em>Cadastro recebido.</em>',
+      fOkP: '{empresa} entrou no cadastro de fornecedores do Bracerum Park, na área “{area}”. Quando houver demanda nessa área, a equipe fala com você pelo telefone informado.',
+      fMais: 'Cadastrar outra área', fOk2: 'Conhecer o Bracerum Park',
+      fFailP: 'Seu cadastro não se perde: toque abaixo e ele segue pelo WhatsApp do Bracerum Park, já escrito.',
+      fMsg: 'Olá! Sou {nome}, {cargo} da {empresa}, e quero cadastrar a empresa como fornecedora do Bracerum Park na área “{area}”. Telefone: {tel}.'
     },
     en: {
       step: 'Step {n} of 2', next: 'Continue', send: 'Get it now', back: '← back',
@@ -85,7 +95,14 @@
       cDa: 'from {x}', cDe: 'from {x}', cAuto: 'an independent broker',
       cOkT: 'Done, {nome}. <em>You are signed up.</em>',
       cOkP: 'A chat with the Bracerum Park sales team opened on WhatsApp with your message already written — just hit send. If it did not open, tap below:',
-      cOkWa: 'Open WhatsApp', cOk2: 'See the products'
+      cOkWa: 'Open WhatsApp', cOk2: 'See the products',
+      fEmp: 'Please enter the company name.', fResp: 'Please enter the contact person.', fCargo: 'Please enter the job title.',
+      fArea: 'Please choose the line of business.', fOutra: 'Please write the line of business.',
+      fOkT: 'Done, {nome}. <em>Registration received.</em>',
+      fOkP: '{empresa} is now in the Bracerum Park supplier database, under “{area}”. When a need comes up in that area, the team will contact you on the phone given.',
+      fMais: 'Register another area', fOk2: 'Discover Bracerum Park',
+      fFailP: 'Your registration is not lost: tap below and it goes to Bracerum Park on WhatsApp, already written.',
+      fMsg: 'Hello! I am {nome}, {cargo} at {empresa}, and I would like to register the company as a Bracerum Park supplier under “{area}”. Phone: {tel}.'
     },
     es: {
       step: 'Paso {n} de 2', next: 'Continuar', send: 'Recibir ahora', back: '← volver',
@@ -114,7 +131,14 @@
       cDa: 'de la Inmobiliaria {x}', cDe: 'de {x}', cAuto: 'corredor(a) independiente',
       cOkT: 'Listo, {nome}. <em>Registro recibido.</em>',
       cOkP: 'La conversación con el equipo comercial de Bracerum Park se abrió en WhatsApp, con su mensaje ya escrito — solo tiene que enviarlo. Si no se abrió, toque abajo:',
-      cOkWa: 'Abrir WhatsApp', cOk2: 'Conocer los productos'
+      cOkWa: 'Abrir WhatsApp', cOk2: 'Conocer los productos',
+      fEmp: 'Escriba el nombre de la empresa.', fResp: 'Escriba el nombre del responsable.', fCargo: 'Escriba el cargo.',
+      fArea: 'Elija el área de actuación.', fOutra: 'Escriba cuál es el área de actuación.',
+      fOkT: 'Listo, {nome}. <em>Registro recibido.</em>',
+      fOkP: '{empresa} ya está en el registro de proveedores de Bracerum Park, en el área “{area}”. Cuando haya una demanda en esa área, el equipo le contactará por el teléfono informado.',
+      fMais: 'Registrar otra área', fOk2: 'Conocer Bracerum Park',
+      fFailP: 'Su registro no se pierde: toque abajo y sigue por el WhatsApp de Bracerum Park, ya escrito.',
+      fMsg: '¡Hola! Soy {nome}, {cargo} de {empresa}, y quiero registrar la empresa como proveedora de Bracerum Park en el área “{area}”. Teléfono: {tel}.'
     }
   };
   var LOCALE = { pt: 'pt-BR', en: 'en-US', es: 'es-PY' };
@@ -326,6 +350,84 @@
       ['.form__head', '.form__bar', '.form__sub'].forEach(function (s) { var n = formEl.querySelector(s); if (n) n.hidden = true; });
       if (!win) location.href = url;
       else formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  /* ---------- 4c. cadastro de fornecedor -------------------------------- */
+  // Um passo só, sem WhatsApp no caminho: espera a planilha responder e mostra "Cadastro
+  // recebido" (com "Cadastrar outra área", que mantém empresa/responsável/telefone). Se a
+  // planilha falhar, o cadastro segue pelo WhatsApp do Park, já escrito, e a função grava no log.
+  // A área vai em PT (o value da opção) para a planilha filtrar igual em qualquer idioma.
+  if (form && KIND === 'fornecedor') {
+    var areaSel = form.querySelector('select[name="area"]');
+    var outraBox = form.querySelector('[data-outra]');
+    var syncOutra = function () { if (outraBox) outraBox.hidden = areaSel.value !== 'Outra'; };
+    areaSel.addEventListener('change', function () { syncOutra(); areaSel.removeAttribute('aria-invalid'); err(''); });
+    syncOutra();
+    // Lista de áreas da página: o clique já escolhe a área no formulário.
+    D.querySelectorAll('[data-area]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        areaSel.value = a.dataset.area; syncOutra();
+        if (!form.hidden) setTimeout(function () { var f = form.querySelector('input[name="empresa"]'); if (f && !f.value) f.focus({ preventScroll: true }); }, 500);
+      });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (formEl.classList.contains('is-busy')) return;
+      var o = dataFromForm();
+      var bad = function (name, msg) { var f = form.querySelector('[name="' + name + '"]'); if (f) { f.setAttribute('aria-invalid', 'true'); f.focus(); } err(msg); };
+      form.querySelectorAll('[aria-invalid]').forEach(function (f) { f.removeAttribute('aria-invalid'); });
+      var sp = function (v) { return String(v || '').replace(/\s+/g, ' '); };
+      var empresa = sp(o.empresa), resp = sp(o.responsavel), cargo = sp(o.cargo), outra = sp(o.area_outra);
+      var tel = String(o.telefone || '').replace(/\D/g, '');
+      if (empresa.length < 2) return bad('empresa', u('fEmp'));
+      if (resp.length < 2) return bad('responsavel', u('fResp'));
+      if (cargo.length < 2) return bad('cargo', u('fCargo'));
+      if (tel.length < (o.ddi === '55' ? 10 : 7)) return bad('telefone', u('phone'));
+      if (!o.area) return bad('area', u('fArea'));
+      if (o.area === 'Outra' && outra.length < 2) return bad('area_outra', u('fOutra'));
+      var opt = areaSel.options[areaSel.selectedIndex];
+      var areaTxt = o.area === 'Outra' ? outra : (opt ? opt.textContent.trim() : o.area);
+      var body = {
+        lp: CFG.lp, idioma: lang, pagina: location.pathname + location.search,
+        empresa: empresa, responsavel: resp, cargo: cargo, telefone: tel, ddi: o.ddi,
+        area: o.area, area_outra: o.area === 'Outra' ? outra : '',
+        hp: o.website || '', t: Date.now() - T0, attrib: (W.bpAttribution && W.bpAttribution()) || {}
+      };
+      formEl.classList.add('is-busy');
+      var btn = form.querySelector('button[type="submit"]'); var btnTxt = btn.innerHTML; btn.textContent = u('busy');
+      var heads = ['.form__head', '.form__bar', '.form__sub'];
+      var finish = function (ok) {
+        formEl.classList.remove('is-busy'); btn.innerHTML = btnTxt;
+        var box = formEl.querySelector('.done');
+        if (ok) {
+          box.innerHTML = '<span class="eyebrow">' + esc(CFG.nome || '') + '</span><p class="h3">' + fill(u('fOkT'), { nome: esc(resp.split(' ')[0]) }) + '</p>' +
+            '<p>' + esc(fill(u('fOkP'), { empresa: empresa, area: areaTxt })) + '</p>' +
+            '<button type="button" class="btn btn--ink" data-mais data-track="fornecedor_outra_area">' + esc(u('fMais')) + '</button>' +
+            '<a class="btn btn--line" href="../">' + esc(u('fOk2')) + '</a>';
+        } else {
+          var msg = fill(u('fMsg'), { nome: resp, cargo: cargo, empresa: empresa, area: areaTxt, tel: '+' + o.ddi + ' ' + tel });
+          box.innerHTML = '<p class="h3">' + esc(u('failT')) + '</p><p>' + esc(u('fFailP')) + '</p>' +
+            '<a class="btn btn--ink" target="_blank" rel="noopener" data-track="fornecedor_whatsapp_fallback" href="' + esc(waLink(msg, waNumber())) + '">' + esc(u('failWa')) + '</a>';
+        }
+        var mais = box.querySelector('[data-mais]');
+        if (mais) mais.addEventListener('click', function () {
+          box.hidden = true; form.hidden = false;
+          heads.forEach(function (s) { var n = formEl.querySelector(s); if (n) n.hidden = false; });
+          areaSel.value = ''; form.querySelector('input[name="area_outra"]').value = ''; syncOutra();
+          areaSel.focus();
+        });
+        form.hidden = true; box.hidden = false;
+        heads.forEach(function (s) { var n = formEl.querySelector(s); if (n) n.hidden = true; });
+        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      fetch(CFG.envio || '/api/fornecedor', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (d) {
+          if (d && d.ok) { track('fornecedor_cadastro', { lp: CFG.lp, area: o.area }); finish(true); }
+          else { track('fornecedor_erro', { lp: CFG.lp, erro: d && d.erro }); finish(false); }
+        })
+        .catch(function () { track('fornecedor_erro', { lp: CFG.lp, erro: 'rede' }); finish(false); });
     });
   }
 

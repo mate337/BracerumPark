@@ -2,7 +2,7 @@
    Bracerum Park — landing pages dos folders (lp.css)
    Compartilhado pelas páginas geradas por docs/build_lps.py
    (folderpark, folderresidence, folderresort, folderbusinesscenter,
-   foldermapadisponibilidade, folderlp e corretores). Independente do style.css do site:
+   foldermapadisponibilidade, folderlp, corretores, experience e fornecedores). Independente do style.css do site:
    quem chega pelo QR Code do folder está no celular e precisa da página
    leve. Mesmos tokens do site: ink / paper / sand / brown, Helvetica +
    Noto Serif (aqui com o eixo de largura, para o itálico condensado dos
@@ -137,7 +137,8 @@ em{font-style:italic}
 .field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--line-k);background:#fff;border-radius:0;font-size:1rem;outline:none;transition:border-color .3s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
 .field textarea{min-height:84px;resize:vertical}
-.field input[aria-invalid="true"]{border-color:#8a5a1c;background:#fff8ec}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#8a5a1c;background:#fff8ec}
+.field[hidden]{display:none}
 /* .field>.tel: sem o ">" a regra dos rótulos (.field>span) ganhava e o DDI ficava em cima do número */
 .field>.tel{display:grid;grid-template-columns:116px 1fr;gap:6px;margin-bottom:0;font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
 .tel select{padding:0 8px;font-size:.92rem}
@@ -290,6 +291,13 @@ table.prices td.hl{font-weight:700}
 @media (max-width:760px){.steps{grid-template-columns:1fr}.step+.step{padding-left:0;border-left:0;border-top:1px solid var(--line-k)}}
 
 /* FAQ ------------------------------------------------------------------------ */
+/* lista de áreas de atuação (fornecedores): cada item leva ao formulário com a área escolhida */
+.areas{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));border-top:1px solid var(--line-k);border-left:1px solid var(--line-k)}
+.areas li{border-right:1px solid var(--line-k);border-bottom:1px solid var(--line-k)}
+.areas a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px;padding:16px 18px;text-decoration:none;font:400 1.05rem/1.3 var(--serif);transition:background .3s,color .3s}
+.areas a .arrow{color:var(--brown);transition:transform .3s var(--ease)}
+.areas a:hover,.areas a:focus-visible{background:var(--ink);color:var(--t)}
+.areas a:hover .arrow,.areas a:focus-visible .arrow{color:var(--sand);transform:translateX(4px)}
 .faq{border-top:1px solid var(--line-k);max-width:920px}
 .faq details{border-bottom:1px solid var(--line-k)}
 .faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font:400 clamp(1.1rem,1.8vw,1.35rem)/1.3 var(--serif)}
