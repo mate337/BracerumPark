@@ -23,7 +23,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bracerumpark.com"
-VERSAO = "4"
+VERSAO = "5"
 
 # Contato público do Bracerum Park em todas as LPs, inclusive a de corretores
 # (pedido do cliente em 2026-11-24: saem os contatos do Cleber e do Sydney).

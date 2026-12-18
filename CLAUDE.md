@@ -22,7 +22,8 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
 - **Home — "Como podemos ajudar?" (2026-12-18):** o rodapé da home (`#contato`) tem duas abas antes do cartão do WhatsApp
   (que ficou): **interessado no Park** = o formulário do `contato.js` embutido (`[data-ctf-inline]`, `window.bpContato.inline(el)`,
   CV + WhatsApp, origem `formulario_contato_pagina`) e **fornecedor** = o formulário da LP sem as seções extras (`contatoHome()`
-  no `home.js`, `/api/fornecedor` com `lp: "site"`). `/#fornecedor` abre na aba do fornecedor. `AREAS_FORN` do `home.js` também
+  no `home.js`, `/api/fornecedor` com `lp: "site"`). `/#fornecedor` abre na aba do fornecedor. Depois do cadastro (LP e home) aparece **"Falar com o Park no WhatsApp"**
+  com a mensagem escrita (`fornecedor_whatsapp`); `lp/` em `?v=5`, `style.css?v=25`, `home.js?v=22`. `AREAS_FORN` do `home.js` também
   tem que bater com `CATEGORIAS`. `style.css?v=24`, `i18n.js?v=23` (chaves `ct.*`), `contato.js?v=2`, `home.js?v=21`. **No ar desde 18/12** (commit `6e07cde`);
   teste real da home = linha 3 da planilha, "TESTE Claude home - apagar".
 

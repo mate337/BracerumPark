@@ -797,6 +797,9 @@ html.no-motion .ctf[open]{animation:none}
 .ctf__go{justify-content:center;width:100%}
 .ctf__legal{margin:0;font-size:.74rem;line-height:1.5;color:var(--t-light-mute)}
 .ctf__done .btn{margin-top:6px}
+.ctf__done .btn.ctf__alt{background:transparent;color:var(--ink)}
+.ctf__done .btn.ctf__alt::before{background:var(--ink)}
+.ctf__done .btn.ctf__alt:hover{color:var(--paper)}
 @media (max-width: 560px){
   .ctf{width:100vw;max-width:100vw;max-height:94svh;margin:auto 0 0;border-width:1px 0 0}
   .ctf[open]{animation-name:ctfUp}

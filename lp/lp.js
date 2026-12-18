@@ -65,6 +65,8 @@
       fOkT: 'Pronto, {nome}. <em>Cadastro recebido.</em>',
       fOkP: '{empresa} entrou no cadastro de fornecedores do Bracerum Park, na área “{area}”. Quando houver demanda nessa área, a equipe fala com você pelo telefone informado.',
       fMais: 'Cadastrar outra área', fOk2: 'Conhecer o Bracerum Park',
+      fWaOk: 'Falar com o Park no WhatsApp',
+      fMsgOk: 'Olá! Sou {nome}, {cargo} da {empresa}. Acabei de cadastrar a empresa como fornecedora do Bracerum Park, na área “{area}”.',
       fFailP: 'Seu cadastro não se perde: toque abaixo e ele segue pelo WhatsApp do Bracerum Park, já escrito.',
       fMsg: 'Olá! Sou {nome}, {cargo} da {empresa}, e quero cadastrar a empresa como fornecedora do Bracerum Park na área “{area}”. Telefone: {tel}.'
     },
@@ -101,6 +103,8 @@
       fOkT: 'Done, {nome}. <em>Registration received.</em>',
       fOkP: '{empresa} is now in the Bracerum Park supplier database, under “{area}”. When a need comes up in that area, the team will contact you on the phone given.',
       fMais: 'Register another area', fOk2: 'Discover Bracerum Park',
+      fWaOk: 'Message Bracerum Park on WhatsApp',
+      fMsgOk: 'Hello! I am {nome}, {cargo} at {empresa}. I have just registered the company as a Bracerum Park supplier, under “{area}”.',
       fFailP: 'Your registration is not lost: tap below and it goes to Bracerum Park on WhatsApp, already written.',
       fMsg: 'Hello! I am {nome}, {cargo} at {empresa}, and I would like to register the company as a Bracerum Park supplier under “{area}”. Phone: {tel}.'
     },
@@ -137,6 +141,8 @@
       fOkT: 'Listo, {nome}. <em>Registro recibido.</em>',
       fOkP: '{empresa} ya está en el registro de proveedores de Bracerum Park, en el área “{area}”. Cuando haya una demanda en esa área, el equipo le contactará por el teléfono informado.',
       fMais: 'Registrar otra área', fOk2: 'Conocer Bracerum Park',
+      fWaOk: 'Hablar con el Park por WhatsApp',
+      fMsgOk: '¡Hola! Soy {nome}, {cargo} de {empresa}. Acabo de registrar la empresa como proveedora de Bracerum Park, en el área “{area}”.',
       fFailP: 'Su registro no se pierde: toque abajo y sigue por el WhatsApp de Bracerum Park, ya escrito.',
       fMsg: '¡Hola! Soy {nome}, {cargo} de {empresa}, y quiero registrar la empresa como proveedora de Bracerum Park en el área “{area}”. Teléfono: {tel}.'
     }
@@ -403,7 +409,9 @@
         if (ok) {
           box.innerHTML = '<span class="eyebrow">' + esc(CFG.nome || '') + '</span><p class="h3">' + fill(u('fOkT'), { nome: esc(resp.split(' ')[0]) }) + '</p>' +
             '<p>' + esc(fill(u('fOkP'), { empresa: empresa, area: areaTxt })) + '</p>' +
-            '<button type="button" class="btn btn--ink" data-mais data-track="fornecedor_outra_area">' + esc(u('fMais')) + '</button>' +
+            '<a class="btn btn--ink" target="_blank" rel="noopener" data-track="fornecedor_whatsapp" href="' +
+              esc(waLink(fill(u('fMsgOk'), { nome: resp, cargo: cargo, empresa: empresa, area: areaTxt }), waNumber())) + '">' + esc(u('fWaOk')) + '</a>' +
+            '<button type="button" class="btn btn--line" data-mais data-track="fornecedor_outra_area">' + esc(u('fMais')) + '</button>' +
             '<a class="btn btn--line" href="../">' + esc(u('fOk2')) + '</a>';
         } else {
           var msg = fill(u('fMsg'), { nome: resp, cargo: cargo, empresa: empresa, area: areaTxt, tel: '+' + o.ddi + ' ' + tel });

@@ -154,6 +154,10 @@
            en: "{empresa} is now in the Bracerum Park supplier database, under “{area}”. When a need comes up in that area, the team will contact you on the phone given.",
            es: "{empresa} ya está en el registro de proveedores de Bracerum Park, en el área “{area}”. Cuando haya una demanda en esa área, el equipo le contactará por el teléfono informado." },
     mais: { pt: "Cadastrar outra área", en: "Register another area", es: "Registrar otra área" },
+    waOk: { pt: "Falar com o Park no WhatsApp", en: "Message Bracerum Park on WhatsApp", es: "Hablar con el Park por WhatsApp" },
+    msgOk: { pt: "Olá! Sou {nome}, {cargo} da {empresa}. Acabei de cadastrar a empresa como fornecedora do Bracerum Park, na área “{area}”.",
+             en: "Hello! I am {nome}, {cargo} at {empresa}. I have just registered the company as a Bracerum Park supplier, under “{area}”.",
+             es: "¡Hola! Soy {nome}, {cargo} de {empresa}. Acabo de registrar la empresa como proveedora de Bracerum Park, en el área “{area}”." },
     failT: { pt: "Não conseguimos registrar agora.", en: "We could not register it right now.", es: "No pudimos registrarlo ahora." },
     failP: { pt: "Seu cadastro não se perde: toque abaixo e ele segue pelo WhatsApp do Bracerum Park, já escrito.",
              en: "Your registration is not lost: tap below and it goes to Bracerum Park on WhatsApp, already written.",
@@ -250,7 +254,9 @@
       box.innerHTML = `<p class="eyebrow">${esc(tr(TX.eyebrow))}</p>
         <h3 class="ctf__title">${fill(tr(TX.okT), { nome: esc(s.responsavel.split(" ")[0]) })}</h3>
         <p class="ctf__lead">${esc(fill(tr(TX.okP), { empresa: s.empresa, area: areaTxt() }))}</p>
-        <button type="button" class="btn btn--light" data-mais data-track="fornecedor_outra_area"><span>${esc(tr(TX.mais))}</span> <span class="btn__arrow">→</span></button>`;
+        <a class="btn btn--light" target="_blank" rel="noopener" data-ctf-pass data-track="fornecedor_whatsapp"
+           href="https://wa.me/${WA}?text=${encodeURIComponent(fill(tr(TX.msgOk), { nome: s.responsavel, cargo: s.cargo, empresa: s.empresa, area: areaTxt() }))}"><span>${esc(tr(TX.waOk))}</span> <span class="btn__arrow">→</span></a>
+        <button type="button" class="btn btn--light ctf__alt" data-mais data-track="fornecedor_outra_area"><span>${esc(tr(TX.mais))}</span> <span class="btn__arrow">→</span></button>`;
       box.querySelector("[data-mais]").addEventListener("click", () => {
         estado = null;
         form.elements.area.value = ""; form.elements.area_outra.value = ""; syncOutra();

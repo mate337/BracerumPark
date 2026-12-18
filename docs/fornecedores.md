@@ -18,7 +18,8 @@ envio da LP de corretores: **não vai para o CV CRM** — grava numa planilha do
    o campo "Qual área?", obrigatório. Na seção "Áreas de atuação" da página, tocar numa área já a
    escolhe no formulário.
 2. No envio, a página manda para **`/api/fornecedor`**, que valida, formata o telefone e grava a linha.
-3. Deu certo: "Pronto, {nome}. Cadastro recebido." com **"Cadastrar outra área"** — mantém empresa,
+3. Deu certo: "Pronto, {nome}. Cadastro recebido." com **"Falar com o Park no WhatsApp"** (mensagem já escrita:
+   "Acabei de cadastrar a empresa como fornecedora… na área X", evento `fornecedor_whatsapp`, desde 18/12) e **"Cadastrar outra área"** — mantém empresa,
    responsável, cargo e telefone e limpa só a área (quem atua em várias áreas faz um cadastro por área,
    como a FAQ explica; assim aparece em todas as consultas).
 4. Deu errado (planilha fora, sem variável, sem internet): a página oferece **"Enviar pelo WhatsApp"**
