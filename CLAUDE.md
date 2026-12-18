@@ -10,6 +10,16 @@ O site tem **7 páginas**: `index.html`, `tributacao.html`, `bracerum.html`, `ho
 maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à toa. Ele roda depois do
 `script.js` porque usa `hasGsap`, `reduceMotion` e `tr()`.
 
+### Manual de marca — `docs/manual-de-marca/` (2026-12-18)
+- Manual de marca do Park a partir das **"Variações Assinaturas Bracerum Park" (out/2026)** da pasta do Drive
+  `1uZVCI5v-bB6UpoB2zBruoe5RV5qxBQZJ` (SVG/PNG/JPG/PDF): assinatura **dourada** `#B4934F` + preto `#1B1B1B` + off-white
+  `#FFFEF8`, vertical (principal) e horizontal, seis versões de cor. `index.html` (página) + `Manual-de-Marca-Bracerum-Park.pdf`
+  (uma página por seção, gerado do HTML pelo Playwright) + `logos/` (cópias dos SVGs do Drive com nomes limpos).
+- **Proposto por nós, a confirmar com o cliente:** área de proteção (x = altura de BRACERUM), tamanhos mínimos (25 mm / 40 mm),
+  proporção de cor e o CMYK (convertido do RGB, sem prova de gráfica). Paleta de apoio = a do site.
+- **O site ainda usa a assinatura anterior, marrom `#473315`** (`assets/logo/logo-*`). O manual diz que a dourada a substitui;
+  trocar no site só com liberação.
+
 ### LP de fornecedores — `/fornecedores` (2026-12-18)
 - Cadastro de fornecedores (empresa, responsável, cargo, telefone com DDI, **área de atuação** — 18 áreas + "Outra"),
   gerado por `docs/build_lps.py` (`pg_fornecedores`) → **`/api/fornecedor`** → planilha **"Fornecedores"** do Drive por

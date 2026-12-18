@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de marca Bracerum Park</title>
+<meta name="claude:search" content="Manual de marca do Bracerum Park, cidade industrial em Villeta, Paraguai. Mostra o símbolo e sua grade, as assinaturas vertical e horizontal, as versões de cor, área de proteção, tamanho mínimo, paleta com HEX, RGB e CMYK, tipografia, uso sobre fotos, usos incorretos, arquitetura de marca e os arquivos. Brand book, guia de identidade visual, preto, off-white e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --preto:#1b1b1b; --off:#fffef8; --ouro:#b4934f;
+  --tinta:#0e0d0b; --papel:#f7f3ea; --areia:#cbb88f; --marrom:#473315; --azul:#1c4d9d;
+  --mute:rgba(27,27,27,.62); --line:rgba(27,27,27,.14);
+  --serif:"Noto Serif",Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--off);color:var(--preto);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.01em;max-width:18ch}
+h3{font-size:22px;line-height:1.2}
+h2 em,h1 em{font-style:italic}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:var(--preto);color:var(--off);--mute:rgba(255,254,248,.64);--line:rgba(255,254,248,.16)}
+.papel{background:var(--papel)}
+.lead{font-size:18px;max-width:62ch;color:var(--mute);margin-top:18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.head .lead{margin:0}
+.sec-n{font:14px/1 var(--sans);color:var(--ouro);display:block;margin-bottom:14px}
+.note{border-left:2px solid var(--ouro);padding:4px 0 4px 16px;font-size:15px;color:var(--mute);max-width:70ch}
+.note b{color:inherit}
+small,.cap{font-size:13px;color:var(--mute)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--preto);color:var(--off);border-bottom:1px solid rgba(255,254,248,.12)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:14px 10px;color:rgba(255,254,248,.72)}
+nav a:hover,nav a:focus-visible{color:var(--ouro)}
+
+/* capa */
+.capa{min-height:min(92vh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;position:relative}
+.capa .meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:14px;color:var(--mute)}
+.capa .meta b{display:block;color:var(--off);font-weight:400;font-size:15px}
+.capa-logo{position:relative;justify-self:center;width:min(100%,520px)}
+.capa-logo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* grade de construção */
+.const{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.gridbox{position:relative;background:var(--off);padding:8%;border:1px solid var(--line)}
+.gridbox .wrap{position:relative}
+.gridbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.facts{display:grid;gap:22px}
+.facts div{border-top:1px solid var(--line);padding-top:14px}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;margin-bottom:4px}
+
+/* assinaturas */
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2px;background:var(--line)}
+.duas figure{margin:0;background:var(--off);padding:clamp(28px,5vw,64px);display:grid;grid-template-rows:1fr auto;gap:28px;min-height:360px}
+.duas figure>div{display:grid;place-items:center}
+.duas img{width:min(100%,var(--w))}
+figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:20px}
+figcaption{font-size:15px;color:var(--mute)}
+figcaption b{color:var(--preto)}
+
+/* versões */
+.vers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.vers figure{margin:0;padding:28px 22px 18px;display:grid;gap:22px;align-content:space-between;min-height:260px}
+.vers .c{background:var(--off);border:1px solid var(--line)}
+.vers .e{background:var(--preto);color:var(--off)}
+.vers .e figcaption,.vers .e figcaption b{color:var(--off)}
+.vers .pair{display:grid;gap:22px;justify-items:center}
+.vers .pair img:first-child{width:min(62%,180px)}
+.vers .pair img:last-child{width:min(92%,300px)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+.vlabel{font-size:15px;margin:36px 0 12px}
+
+/* proteção */
+.prot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.zone{position:relative;background:repeating-linear-gradient(45deg,rgba(180,147,79,.16) 0 6px,transparent 6px 12px);outline:1px dashed var(--ouro)}
+.zone img{background:var(--off);position:relative}
+.zone.v{padding:10%}
+.zone.h{padding:6.1%}
+.zone i{position:absolute;font:italic 600 15px var(--serif);color:var(--marrom)}
+.zone i.t{top:1%;left:50%;transform:translateX(-50%)}
+.zone i.l{left:2%;top:50%;transform:translateY(-50%)}
+.mins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.mins div{border-top:1px solid var(--line);padding-top:14px}
+.mins .num{font-family:var(--serif);font-size:40px;line-height:1;display:block;margin:8px 0 6px}
+
+/* cores */
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.sw.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sw button{all:unset;cursor:pointer;display:grid;align-content:space-between;min-height:250px;padding:22px;background:var(--c);color:var(--t);font-size:14px;line-height:1.5;outline-offset:-4px}
+.sw.four button{min-height:200px}
+.sw button:focus-visible{outline:2px solid var(--ouro)}
+.sw b{font:500 24px/1.1 var(--serif);display:block;margin-bottom:6px}
+.sw .codes{font-variant-numeric:tabular-nums;opacity:.86}
+.sw .ok{font-size:13px;opacity:0;transition:opacity .2s}
+.sw button.copied .ok{opacity:1}
+.prop{display:flex;height:64px;margin-top:28px;border:1px solid var(--line)}
+.prop span{display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;white-space:nowrap;overflow:hidden}
+.ctr{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ctr th,.ctr td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctr th{font-weight:400;color:var(--mute);font-size:13px}
+.chip{display:inline-flex;align-items:center;justify-content:center;width:56px;height:32px;font:600 15px var(--sans)}
+
+/* tipografia */
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--line)}
+.type>div{background:var(--off);padding:clamp(24px,4vw,48px)}
+.big{font-size:clamp(88px,12vw,150px);line-height:.9;margin:8px 0 18px}
+.fserif{font-family:var(--serif)}
+.glyph{font-size:19px;letter-spacing:.02em;color:var(--mute);word-break:break-all}
+.hier{margin-top:40px;display:grid;gap:0}
+.hier div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.hier small{font-size:13px}
+
+/* fotos */
+.fotos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.ph{position:relative;overflow:hidden;aspect-ratio:16/10;background:#333}
+.ph>img:first-child{width:100%;height:100%;object-fit:cover}
+.ph .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,.82),rgba(14,13,11,.45) 38%,rgba(14,13,11,0) 62%,rgba(14,13,11,.6))}
+.fotos>.ph{aspect-ratio:auto;min-height:320px}
+.ph .lg{position:absolute;left:6%;top:8%;width:22%}
+.ph .lg.h{width:46%}
+.ph figcaption{position:absolute;left:6%;bottom:6%;right:6%;color:var(--off);font-size:15px}
+.ph figcaption b{color:var(--off)}
+.fotos .col{display:grid;gap:20px}
+.fotos figure{margin:0}
+
+/* erros */
+.erros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line)}
+.erros figure{margin:0;background:var(--off);padding:18px 18px 16px;display:grid;grid-template-rows:170px auto;gap:14px}
+.erros .stage{display:grid;place-items:center;overflow:hidden;position:relative}
+.erros .stage img{width:110px}
+.erros figcaption{font-size:14px;color:var(--preto)}
+.erros figcaption b{font-size:17px;position:relative;padding-left:22px}
+.erros figcaption b::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:2px;background:var(--preto);transform:rotate(45deg);box-shadow:0 0 0 0}
+.erros figcaption b::after{content:"";position:absolute;left:0;top:.45em;width:12px;height:2px;background:var(--preto);transform:rotate(-45deg)}
+
+/* arquitetura */
+.arq{display:grid;gap:2px;background:var(--line)}
+.arq>div{background:var(--off);padding:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center}
+.arq .sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);padding:0}
+.arq .sub>div{background:var(--off);padding:28px;display:grid;gap:18px;justify-items:start}
+.arq .sub img{height:78px;width:auto}
+.arq .lvl{font-size:13px;color:var(--mute)}
+
+/* textos */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.terms div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.terms .sim{font-family:var(--serif);font-size:19px}
+.terms .nao{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(27,27,27,.35)}
+.terms .nao.free{text-decoration:none}
+.voz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.voz div{border-top:2px solid var(--ouro);padding-top:14px}
+.voz b{font:500 20px/1.2 var(--serif);display:block;margin-bottom:6px}
+
+/* arquivos */
+.files{width:100%;border-collapse:collapse;font-size:15px}
+.files th,.files td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+.files th{font-weight:400;color:var(--mute);font-size:13px}
+.files a{color:var(--ouro);text-underline-offset:3px}
+footer{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+footer img{width:220px}
+
+@media(max-width:900px){
+  .capa,.const,.prot,.fotos,.type,.head{grid-template-columns:minmax(0,1fr)}
+  .capa{min-height:auto;padding-top:56px}
+  .capa-logo{width:min(80%,380px);order:-1;justify-self:start}
+  .duas{grid-template-columns:minmax(0,1fr)}
+  .vers,.sw{grid-template-columns:minmax(0,1fr)}
+  .sw.four,.erros{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arq>div{grid-template-columns:minmax(0,1fr)}
+  .arq .sub{grid-template-columns:minmax(0,1fr)}
+  .terms,.voz{grid-template-columns:minmax(0,1fr)}
+  .sw button{min-height:170px}
+}
+@media(max-width:600px){
+  table{font-size:13px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}
+  .stack td:empty{display:none}
+  .erros{grid-template-columns:minmax(0,1fr)}
+  .hier div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .mins{grid-template-columns:minmax(0,1fr)}
+  .terms div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .prop span{font-size:12px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  nav{display:none}
+  .band{break-before:page;padding-block:44px}
+  .band.capa{break-before:auto;min-height:100vh}
+  figure,.sw,.prop,.hier div,.terms div,.arq>div{break-inside:avoid}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark capa">
+  <div>
+    <h1>Manual de <em>marca</em></h1>
+    <p class="lead">Como usar a assinatura do Bracerum Park: símbolo, versões, cores, tipografia e o que não fazer. Vale para site, folders, LPs, cartões, sinalização, eventos e apresentações.</p>
+    <div class="meta">
+      <span><b>Versão 1.0</b>dezembro de 2026</span>
+      <span><b>Base</b>Variações Assinaturas Bracerum Park, out/2026</span>
+      <span><b>Marca</b>Bracerum Park · Villeta, Paraguai</span>
+    </div>
+  </div>
+  <div class="capa-logo">
+    <img src="logos/vertical-dourado-branco.svg" alt="Assinatura vertical do Bracerum Park, símbolo dourado e BRACERUM em off-white">
+    <svg viewBox="0 0 295.45 236.13" aria-hidden="true" fill="none" stroke="rgba(180,147,79,.28)" stroke-width=".5">
+      <path d="M2.1 0V117M60.6 0V117M119.1 0V117M177.6 0V117M236.1 0V117M294.6 0V117M2.1 0H294.6M2.1 58.5H294.6M2.1 117H294.6"/>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Seções do manual"><div class="scroll">
+  <a href="#simbolo">Símbolo</a><a href="#assinaturas">Assinaturas</a><a href="#versoes">Versões de cor</a><a href="#protecao">Proteção e tamanho</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#fotos">Sobre fotos</a><a href="#erros">Usos incorretos</a><a href="#arquitetura">Arquitetura</a><a href="#textos">Nomes e tom</a><a href="#arquivos">Arquivos</a>
+</div></nav>
+
+<section class="band" id="simbolo"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">1 · Símbolo</span><h2>Dez triângulos sobre uma grade de quadrados</h2></div>
+    <p class="lead">O símbolo é desenhado numa grade de 5 × 2 módulos quadrados. Cada módulo tem um triângulo retângulo, e os vazios fazem parte do desenho: são eles que dão o ritmo de quadras e lotes. Sob o símbolo, BRACERUM em caixa alta pesada e PARK espaçado na largura exata da palavra de cima.</p>
+  </div>
+  <div class="const">
+    <div class="gridbox"><div class="wrap">
+      <img src="logos/vertical-dourado-preto.svg" alt="Assinatura vertical sobre a grade de construção">
+      <svg viewBox="0 0 295.45 236.13" aria-hidden="true" fill="none" stroke="#b4934f" stroke-width=".6">
+        <path d="M2.1 0V117M60.6 0V117M119.1 0V117M177.6 0V117M236.1 0V117M294.6 0V117M2.1 0H294.6M2.1 58.5H294.6M2.1 117H294.6" />
+        <path d="M0 153.2H295.45M0 190.3H295.45M0 210.9H295.45M0 236.1H295.45" stroke-dasharray="3 3"/>
+        <text x="-6" y="31" font-size="9" fill="#473315" stroke="none" text-anchor="end" font-family="Helvetica,Arial">1m</text>
+        <text x="-6" y="174" font-size="9" fill="#473315" stroke="none" text-anchor="end" font-family="Helvetica,Arial">x</text>
+      </svg>
+    </div></div>
+    <div class="facts">
+      <div><b>Módulo m</b>um quadrado da grade. O símbolo tem 5 m de largura e 2 m de altura.</div>
+      <div><b>Altura x</b>a altura das letras de BRACERUM. É a medida da área de proteção.</div>
+      <div><b>Alinhamento</b>símbolo, BRACERUM e PARK têm a mesma largura e o mesmo eixo à esquerda e à direita.</div>
+      <div><b>Desenho, não fonte</b>BRACERUM e PARK são curvas. Nunca redigitar a assinatura com uma fonte parecida: usar sempre os arquivos oficiais.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band papel" id="assinaturas"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">2 · Assinaturas</span><h2>Vertical em primeiro lugar, horizontal quando falta altura</h2></div>
+    <p class="lead">As duas assinaturas têm os mesmos elementos e não se misturam. A vertical é a principal; a horizontal resolve faixas baixas e compridas.</p>
+  </div>
+  <div class="duas">
+    <figure>
+      <div><img src="logos/vertical-dourado-preto.svg" style="--w:260px" alt="Assinatura vertical"></div>
+      <figcaption><b>Vertical · principal</b>Capas, folders, cartões, posts quadrados, sinalização, crachás, peças de evento.</figcaption>
+    </figure>
+    <figure>
+      <div><img src="logos/horizontal-dourado-preto.svg" style="--w:520px" alt="Assinatura horizontal"></div>
+      <figcaption><b>Horizontal · faixas baixas</b>Barra de navegação do site, rodapés, assinatura de e-mail, testeiras, banners horizontais, fachada de portaria. Aqui PARK fica junto, sem espaçamento.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="band" id="versoes"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">3 · Versões de cor</span><h2>Seis versões, três para cada fundo</h2></div>
+    <p class="lead">A versão de duas cores é a preferida. A monocromática dourada serve a peças sóbrias ou quando o dourado já é o fundo de outra cor; a preta e a branca resolvem impressão em uma cor, gravação, carimbo e fax.</p>
+  </div>
+  <p class="vlabel">Fundo claro <small>(off-white, papel, branco)</small></p>
+  <div class="vers">
+    <figure class="c"><div class="pair"><img src="logos/vertical-dourado-preto.svg" alt=""><img src="logos/horizontal-dourado-preto.svg" alt=""></div><figcaption><b>Dourado e preto <span class="tag">preferida</span></b>vertical-dourado-preto · horizontal-dourado-preto</figcaption></figure>
+    <figure class="c"><div class="pair"><img src="logos/vertical-dourada.svg" alt=""><img src="logos/horizontal-dourada.svg" alt=""></div><figcaption><b>Dourada</b>vertical-dourada · horizontal-dourada</figcaption></figure>
+    <figure class="c"><div class="pair"><img src="logos/vertical-preta.svg" alt=""><img src="logos/horizontal-preta.svg" alt=""></div><figcaption><b>Preta</b>vertical-preta · horizontal-preta</figcaption></figure>
+  </div>
+  <p class="vlabel">Fundo escuro <small>(preto, fotos escurecidas)</small></p>
+  <div class="vers">
+    <figure class="e"><div class="pair"><img src="logos/vertical-dourado-branco.svg" alt=""><img src="logos/horizontal-dourado-branco.svg" alt=""></div><figcaption><b>Dourado e off-white <span class="tag">preferida</span></b>vertical-dourado-branco · horizontal-dourado-branco</figcaption></figure>
+    <figure class="e"><div class="pair"><img src="logos/vertical-dourada.svg" alt=""><img src="logos/horizontal-dourada.svg" alt=""></div><figcaption><b>Dourada</b>a mesma do fundo claro</figcaption></figure>
+    <figure class="e"><div class="pair"><img src="logos/vertical-branca.svg" alt=""><img src="logos/horizontal-branca.svg" alt=""></div><figcaption><b>Off-white</b>vertical-branca · horizontal-branca</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band papel" id="protecao"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">4 · Proteção e tamanho mínimo</span><h2>Um x livre em volta, sempre</h2></div>
+    <p class="lead">Nenhum texto, borda, foto recortada ou outro logo entra na área hachurada. x é a altura das letras de BRACERUM, então a área cresce e diminui junto com a assinatura.</p>
+  </div>
+  <div class="prot">
+    <div class="zone v"><i class="t">x</i><i class="l">x</i><img src="logos/vertical-dourado-preto.svg" alt="Área de proteção da assinatura vertical"></div>
+    <div>
+      <div class="zone h"><i class="t">x</i><i class="l">x</i><img src="logos/horizontal-dourado-preto.svg" alt="Área de proteção da assinatura horizontal"></div>
+      <div class="mins">
+        <div><small>Vertical, largura mínima</small><span class="num">25 mm</span>110 px na tela. Abaixo disso PARK, espaçado, deixa de ser lido.</div>
+        <div><small>Horizontal, largura mínima</small><span class="num">40 mm</span>160 px na tela. Em favicons e ícones de app usar só o símbolo.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cores"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">5 · Cores</span><h2>Preto, off-white e um dourado só</h2></div>
+    <p class="lead">As três cores da assinatura mandam. As de apoio são as do site e entram em texto, fundos e detalhes. Zero vermelho. Toque num quadro para copiar o HEX.</p>
+  </div>
+  <p class="vlabel">Principais · da assinatura</p>
+  <div class="sw" id="sw1"></div>
+  <p class="vlabel">Apoio · do site e das peças</p>
+  <div class="sw four" id="sw2"></div>
+  <p class="cap" style="margin-top:12px">CMYK convertido do RGB, sem perfil de cor. Para impressão em gráfica, pedir prova de cor e, se for usar Pantone ou dourado metálico, aprovar a referência com o cliente antes.</p>
+
+  <p class="vlabel" style="margin-top:48px">Proporção nas peças</p>
+  <div class="prop" aria-label="Proporção sugerida: preto 50%, off-white 30%, dourado 12%, apoio 8%">
+    <span style="flex:50;background:var(--preto);color:var(--off)">Preto 50%</span>
+    <span style="flex:30;background:var(--off);color:var(--preto)">Off-white 30%</span>
+    <span style="flex:12;background:var(--ouro);color:var(--preto)">Dourado 12%</span>
+    <span style="flex:8;background:var(--marrom);color:var(--off)">Apoio</span>
+  </div>
+  <p class="cap" style="margin-top:10px">Referência para uma peça típica. O dourado é acento: na assinatura, em números grandes e em linhas finas, nunca em blocos grandes de fundo.</p>
+
+  <p class="vlabel" style="margin-top:48px">Contraste para texto</p>
+  <div class="scroll"><table class="ctr stack">
+    <thead><tr><th>Exemplo</th><th>Combinação</th><th>Contraste</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip" style="background:#1b1b1b;color:#b4934f">Aa</span></td><td>Dourado sobre preto</td><td>5,9 : 1</td><td>Livre, inclusive texto corrido</td></tr>
+      <tr><td><span class="chip" style="background:#1b1b1b;color:#cbb88f">Aa</span></td><td>Areia sobre preto</td><td>8,9 : 1</td><td>Livre</td></tr>
+      <tr><td><span class="chip" style="background:#fffef8;color:#473315;border:1px solid var(--line)">Aa</span></td><td>Marrom sobre off-white</td><td>11,9 : 1</td><td>Livre. É o acento de texto no fundo claro</td></tr>
+      <tr><td><span class="chip" style="background:#fffef8;color:#b4934f;border:1px solid var(--line)">Aa</span></td><td>Dourado sobre off-white</td><td>2,9 : 1</td><td>Só na assinatura e em grafismos, nunca em texto</td></tr>
+      <tr><td><span class="chip" style="background:#cbb88f;color:#b4934f">Aa</span></td><td>Dourado sobre areia</td><td>1,5 : 1</td><td>Proibido</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band papel" id="tipografia"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">6 · Tipografia</span><h2>Uma serifada para títulos, Helvetica para o resto</h2></div>
+    <p class="lead">A assinatura tem letras próprias; as peças falam com duas famílias. O itálico da serifada faz o papel de ênfase, no lugar de cor ou de negrito.</p>
+  </div>
+  <div class="type">
+    <div>
+      <small>Títulos, números de destaque, citações</small>
+      <p class="big fserif">Aa</p>
+      <h3>Noto Serif</h3>
+      <p class="cap" style="margin:4px 0 16px">Google Fonts, licença livre (OFL). Pesos 400 e 500, regular e <em class="fserif">itálico</em>.</p>
+      <p class="glyph fserif">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ãçéõ</p>
+    </div>
+    <div>
+      <small>Texto corrido, interface, legendas, tabelas</small>
+      <p class="big">Aa</p>
+      <h3 style="font-family:var(--sans);font-weight:700">Helvetica</h3>
+      <p class="cap" style="margin:4px 0 16px">Helvetica Neue onde houver; Arial como substituta no Office e no Google.</p>
+      <p class="glyph">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ãçéõ</p>
+    </div>
+  </div>
+  <div class="hier">
+    <div><small>Título · serif 500, 48–64</small><p class="fserif" style="font-size:clamp(30px,4.4vw,52px);line-height:1.05">A cidade industrial do <em>Mercosul</em></p></div>
+    <div><small>Subtítulo · serif 500, 24–28</small><p class="fserif" style="font-size:26px;line-height:1.2">Lotes à venda a partir de 1.250 m²</p></div>
+    <div><small>Número · serif 400, 56+</small><p class="fserif" style="font-size:56px;line-height:1;color:var(--marrom)">1.460 m <span style="font-size:18px;font-family:var(--sans);color:var(--mute)">de pista</span></p></div>
+    <div><small>Texto · Helvetica 16–18</small><p style="max-width:62ch">Villeta fica às margens do rio Paraguai, a poucos quilômetros dos terminais portuários e de Assunção. O parque reúne lotes industriais, hotel, centro de convenções e pista de pouso.</p></div>
+    <div><small>Legenda · Helvetica 13</small><p class="cap">Render ilustrativo. Alturas e acabamentos podem mudar no projeto executivo.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="fotos"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">7 · Sobre fotos</span><h2>Véu escuro primeiro, assinatura clara depois</h2></div>
+    <p class="lead">Sobre foto, usar a versão dourado e off-white ou a off-white, num canto calmo da imagem, com um degradê escuro por baixo. A assinatura nunca disputa com telhados, vias ou céu estourado.</p>
+  </div>
+  <div class="fotos">
+    <figure class="ph">
+      <img src="img/park-aereo.jpg" alt="Vista aérea ilustrativa do Bracerum Park junto ao rio">
+      <div class="veu"></div>
+      <img class="lg" src="logos/vertical-dourado-branco.svg" alt="">
+      <figcaption><b>Certo</b>degradê de preto de 80% a 0% no topo, mais um na base, assinatura no canto superior.</figcaption>
+    </figure>
+    <div class="col">
+      <figure class="ph">
+        <img src="img/galpao-via.jpg" alt="">
+        <div class="veu"></div>
+        <img class="lg h" src="logos/horizontal-branca.svg" alt="">
+        <figcaption><b>Certo</b>horizontal off-white numa faixa de topo.</figcaption>
+      </figure>
+      <figure class="ph">
+        <img src="img/galpao-via.jpg" alt="">
+        <img class="lg" style="left:auto;right:30%;top:38%" src="logos/vertical-dourada.svg" alt="">
+        <figcaption style="text-shadow:0 1px 6px #000"><b>Errado</b>dourada sem véu, no meio da cena.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="erros"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">8 · Usos incorretos</span><h2>A assinatura só se usa como está nos arquivos</h2></div>
+    <p class="lead">Qualquer ajuste que pareça necessário (cor, formato, encaixe) é sinal de que a versão ou o fundo estão errados. Trocar a versão, não o desenho.</p>
+  </div>
+  <div class="erros">
+    <figure><div class="stage"><img src="logos/vertical-dourado-preto.svg" style="transform:scaleX(1.45)" alt=""></div><figcaption><b>Distorcer</b>esticar, achatar ou condensar.</figcaption></figure>
+    <figure><div class="stage"><img src="logos/vertical-dourado-preto.svg" style="transform:rotate(-14deg)" alt=""></div><figcaption><b>Girar</b>a assinatura fica sempre na horizontal.</figcaption></figure>
+    <figure><div class="stage"><img src="logos/vertical-dourado-preto.svg" style="filter:hue-rotate(-42deg) saturate(3.4)" alt=""></div><figcaption><b>Trocar as cores</b>vermelho, azul, degradê ou qualquer cor fora das seis versões.</figcaption></figure>
+    <figure><div class="stage"><img src="logos/vertical-dourado-preto.svg" style="filter:drop-shadow(4px 5px 2px rgba(0,0,0,.55))" alt=""></div><figcaption><b>Efeitos</b>sombra, brilho, contorno, chanfro ou dourado metálico simulado na tela.</figcaption></figure>
+    <figure><div class="stage"><img src="logos/vertical-dourado-preto.svg" style="transform:scaleX(-1)" alt=""></div><figcaption><b>Espelhar ou recompor</b>inverter o símbolo, mudar a ordem ou o tamanho relativo das partes.</figcaption></figure>
+    <figure><div class="stage" style="background:#cbb88f"><img src="logos/vertical-dourada.svg" alt=""></div><figcaption><b>Fundo sem contraste</b>dourado sobre areia, bege ou madeira.</figcaption></figure>
+    <figure><div class="stage" style="background:#fffef8"><img src="logos/vertical-dourado-preto.svg" style="width:110px" alt=""><span style="position:absolute;left:12px;right:12px;bottom:28px;font:600 13px var(--sans);text-align:center">Lotes à venda · Villeta</span></div><figcaption><b>Invadir a proteção</b>texto, ícone ou borda dentro do x.</figcaption></figure>
+    <figure><div class="stage"><p style="font:900 24px/1 Arial Black,Arial,sans-serif;margin:0;text-align:center;color:#1b1b1b">BRACERUM<br><span style="font-size:14px;color:#b4934f;letter-spacing:.2em">PARK</span></p></div><figcaption><b>Redigitar</b>escrever o nome com fonte parecida no lugar do arquivo.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band papel" id="arquitetura"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">9 · Arquitetura de marca</span><h2>O grupo assina por cima, os produtos por baixo</h2></div>
+    <p class="lead">Bracerum é o grupo; Bracerum Park é o parque; Hotel, Resort e Select são produtos dentro dele, com selos próprios. Numa mesma peça, a assinatura do Park é a maior; o selo do grupo vai no rodapé, menor.</p>
+  </div>
+  <div class="arq">
+    <div><span class="lvl">Grupo</span><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><img src="logos/bracerum-blue.svg" alt="Logo do grupo Bracerum" style="height:64px;width:auto"><p class="cap" style="max-width:52ch">Logo próprio do grupo, em azul institucional #1C4D9D. Usado só na faixa de assinatura do grupo, nunca combinado com o dourado do Park no mesmo bloco.</p></div></div>
+    <div><span class="lvl">Parque</span><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center"><img src="logos/horizontal-dourado-preto.svg" alt="Bracerum Park" style="height:52px;width:auto"><p class="cap" style="max-width:40ch">A marca-mãe de toda a comunicação do empreendimento.</p></div></div>
+    <div class="sub">
+      <div><span class="lvl">Produto</span><img src="logos/hotel-ink.svg" alt="Bracerum Hotel"><p class="cap">Hotel, Centro de Convenções e auditório.</p></div>
+      <div><span class="lvl">Produto</span><img src="logos/resort-ink.svg" alt="Bracerum Resort"><p class="cap">Condomínio residencial do parque.</p></div>
+      <div><span class="lvl">Produto</span><img src="logos/select-ink.svg" alt="Bracerum Select"><p class="cap">Comércio e serviços de apoio.</p></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:28px"><b>Atenção:</b> o site, os cartões digitais e parte das peças ainda usam a assinatura anterior, em marrom <b>#473315</b> com "Paraguay 2026". As assinaturas deste manual (dourado, out/2026) a substituem; a troca no site fica para quando for liberada.</p>
+  <img src="logos/logo-horizontal-brown.svg" alt="Assinatura anterior em marrom" style="width:220px;margin-top:16px;opacity:.7">
+</div></section>
+
+<section class="band" id="textos"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">10 · Nomes e tom</span><h2>Os nomes certos, do jeito que o cliente aprovou</h2></div>
+    <p class="lead">A marca escreve para investidores e indústrias que avaliam instalar operação. Números de escala no lugar de adjetivos.</p>
+  </div>
+  <div class="terms">
+    <div><span class="sim">Bracerum Park</span><span class="nao free">sempre as duas palavras, com B e P maiúsculos no texto</span></div>
+    <div><span class="sim">Ambulatório</span><span class="nao">hospital, enfermaria</span></div>
+    <div><span class="sim">Residence</span><span class="nao">Condo, condomínio vertical</span></div>
+    <div><span class="sim">Bracerum Outlet Premium</span><span class="nao">Bracerum Market (para o outlet)</span></div>
+    <div><span class="sim">Lotes à venda, a partir de 1.250 m²</span><span class="nao">locação de lotes</span></div>
+    <div><span class="sim">Pista de 1.460 m</span><span class="nao">1.280 m, 1.480 m</span></div>
+    <div><span class="sim">Villeta, Paraguai · Mercosul</span><span class="nao free">localização em toda peça institucional</span></div>
+    <div><span class="sim">WhatsApp +55 47 99136-8987 · bracerumpark@bracerum.com</span><span class="nao free">contato único do Park nas peças</span></div>
+  </div>
+  <div class="voz">
+    <div><b>Direto</b>Frases curtas. O dado vem antes da opinião: "1.250 m², 25 × 50 m" diz mais que "lotes amplos".</div>
+    <div><b>Concreto</b>Cais, pátio, galpão, pista. A foto e o texto mostram infraestrutura e escala, não pôr do sol.</div>
+    <div><b>Trilíngue</b>Português, inglês e espanhol com o mesmo conteúdo. Nomes de produto não se traduzem.</div>
+  </div>
+</div></section>
+
+<section class="band papel" id="arquivos"><div class="in">
+  <div class="head">
+    <div><span class="sec-n">11 · Arquivos</span><h2>Dez arquivos cobrem todos os usos</h2></div>
+    <p class="lead">SVG para site e telas, PDF vetorial para gráfica, PNG com fundo transparente para Office e redes, JPG só para prévia. Todos na pasta "Assinaturas" do Drive.</p>
+  </div>
+  <div class="scroll"><table class="files stack">
+    <thead><tr><th>Versão</th><th>Vertical</th><th>Horizontal</th><th>Fundo</th></tr></thead>
+    <tbody>
+      <tr><td>Dourado e preto</td><td><a href="logos/vertical-dourado-preto.svg">vertical-dourado-preto.svg</a></td><td><a href="logos/horizontal-dourado-preto.svg">horizontal-dourado-preto.svg</a></td><td>Claro</td></tr>
+      <tr><td>Dourado e off-white</td><td><a href="logos/vertical-dourado-branco.svg">vertical-dourado-branco.svg</a></td><td><a href="logos/horizontal-dourado-branco.svg">horizontal-dourado-branco.svg</a></td><td>Escuro</td></tr>
+      <tr><td>Dourada</td><td><a href="logos/vertical-dourada.svg">vertical-dourada.svg</a></td><td><a href="logos/horizontal-dourada.svg">horizontal-dourada.svg</a></td><td>Claro ou escuro</td></tr>
+      <tr><td>Preta</td><td><a href="logos/vertical-preta.svg">vertical-preta.svg</a></td><td><a href="logos/horizontal-preta.svg">horizontal-preta.svg</a></td><td>Claro</td></tr>
+      <tr><td>Off-white</td><td><a href="logos/vertical-branca.svg">vertical-branca.svg</a></td><td><a href="logos/horizontal-branca.svg">horizontal-branca.svg</a></td><td>Escuro</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="margin-top:14px">No Drive os nomes são os do cliente ("Logo Vertical - Dourado-Preto", "Logo Vertical - Logo Horizontal - Dourafdo - Preto" etc.), nas pastas SVG, PDF, PNG e JPG. <a href="https://drive.google.com/drive/folders/1uZVCI5v-bB6UpoB2zBruoe5RV5qxBQZJ">Abrir a pasta</a></p>
+</div></section>
+
+<footer class="band dark">
+  <img src="logos/horizontal-dourado-branco.svg" alt="Bracerum Park">
+  <p class="cap">Manual de marca · versão 1.0 · dezembro de 2026<br>Dúvidas de aplicação: bracerumpark@bracerum.com</p>
+</footer>
+
+<script>
+{
+  const main=[
+    ['Dourado Park','#B4934F','180 147 79','0 18 56 29','Símbolo, PARK, acentos sobre preto','#1b1b1b'],
+    ['Preto Park','#1B1B1B','27 27 27','0 0 0 89','Fundos, BRACERUM no claro, texto','#fffef8'],
+    ['Off-white','#FFFEF8','255 254 248','0 0 3 0','Fundos claros, BRACERUM no escuro','#1b1b1b']
+  ];
+  const apoio=[
+    ['Marrom','#473315','71 51 21','0 28 70 72','Texto de destaque no claro','#fffef8'],
+    ['Areia','#CBB88F','203 184 143','0 9 30 20','Destaque sobre preto, linhas','#1b1b1b'],
+    ['Papel','#F7F3EA','247 243 234','0 2 5 3','Fundo alternado de seções','#1b1b1b'],
+    ['Azul Bracerum','#1C4D9D','28 77 157','82 51 0 38','Só na faixa do grupo Bracerum','#fffef8']
+  ];
+  const card=([n,h,rgb,cmyk,uso,t])=>`<button type="button" data-hex="${h}" style="--c:${h};--t:${t}${h==='#FFFEF8'?';box-shadow:inset 0 0 0 1px rgba(27,27,27,.14)':''}"><span><b>${n}</b>${uso}</span><span class="codes">HEX ${h}<br>RGB ${rgb}<br>CMYK ${cmyk} <span class="ok">· copiado</span></span></button>`;
+  document.getElementById('sw1').innerHTML=main.map(card).join('');
+  document.getElementById('sw2').innerHTML=apoio.map(card).join('');
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('.sw button');if(!b)return;
+    try{await navigator.clipboard.writeText(b.dataset.hex);b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1400)}catch(err){}
+  });
+}
+</script>
+</body>
+</html>
