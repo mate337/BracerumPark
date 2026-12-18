@@ -17,6 +17,11 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
 - A planilha ganha as abas **"Por categoria"** (área na B1 → lista filtrada) e **"Resumo"** (contagem por área).
   A área vai sempre em PT; a lista tem que bater entre `AREAS_FORNECEDOR` (build) e `CATEGORIAS` (api) — teste confere.
 - **Falta:** instalar o Apps Script e pôr a variável na Vercel. `lp/` em `?v=4`. Tudo em `docs/fornecedores.md`.
+- **Home — "Como podemos ajudar?" (2026-12-18):** o rodapé da home (`#contato`) tem duas abas antes do cartão do WhatsApp
+  (que ficou): **interessado no Park** = o formulário do `contato.js` embutido (`[data-ctf-inline]`, `window.bpContato.inline(el)`,
+  CV + WhatsApp, origem `formulario_contato_pagina`) e **fornecedor** = o formulário da LP sem as seções extras (`contatoHome()`
+  no `home.js`, `/api/fornecedor` com `lp: "site"`). `/#fornecedor` abre na aba do fornecedor. `AREAS_FORN` do `home.js` também
+  tem que bater com `CATEGORIAS`. `style.css?v=24`, `i18n.js?v=23` (chaves `ct.*`), `contato.js?v=2`, `home.js?v=21`.
 
 ### LP do evento Bracerum Experience — `/experience` (2026-12-16)
 - Confirmação de presença no **Bracerum Experience (26/01/2027, BMW Top Car, Blumenau)**, gerada por

@@ -18,6 +18,13 @@ test('a lista de áreas do formulário é a mesma da função (mesma grafia)', (
   assert.deepStrictEqual(valores, CATEGORIAS);
 });
 
+test('a lista de áreas do formulário da home (home.js) também é a mesma', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'home.js'), 'utf8');
+  const bloco = js.slice(js.indexOf('const AREAS_FORN = ['), js.indexOf('];', js.indexOf('const AREAS_FORN = [')));
+  const valores = [...bloco.matchAll(/\{ pt: "([^"]+)"/g)].map((m) => m[1]);
+  assert.deepStrictEqual(valores, CATEGORIAS);
+});
+
 test('cadastro válido vira a linha da planilha', () => {
   const v = validar(BASE);
   assert.ok(!v.erro, v.erro);

@@ -26,7 +26,25 @@ envio da LP de corretores: **não vai para o CV CRM** — grava numa planilha do
 A área vai para a planilha **sempre em português** (o `value` da opção), em qualquer idioma da página —
 é o que faz a consulta por categoria funcionar igual para todos. A lista mora em dois lugares que têm que
 bater: `AREAS_FORNECEDOR` no `docs/build_lps.py` e `CATEGORIAS` no `api/fornecedor.js`
-(`tests/fornecedor.test.js` confere). **Área nova:** acrescentar nos dois, rodar o `build_lps.py` e `npm test`.
+(`tests/fornecedor.test.js` confere). **Área nova:** acrescentar nos dois (e em `AREAS_FORN` no `home.js`), rodar o `build_lps.py` e `npm test`.
+
+## Na home — "Fale conosco" com dois formulários (2026-12-18)
+
+O rodapé da home (`#contato`) ganhou o bloco **"Como podemos ajudar?"** com duas abas, antes do cartão do
+WhatsApp (que continua lá, sob "Prefere falar direto?"):
+
+- **Tenho interesse no Park** — o mesmo formulário do pop-up do `contato.js`, embutido na página
+  (`[data-ctf-inline]`): lead no CV por `/api/lead` com `lp: "site"` e o WhatsApp do Park abre no mesmo toque.
+  Origem do clique `formulario_contato_pagina` (o pop-up continua `formulario_contato`). Os links `wa.me` de
+  dentro do bloco não abrem o pop-up.
+- **Sou fornecedor** — o mesmo formulário da LP (empresa, responsável, cargo, telefone, área, "Outra"), em
+  `home.js` (`contatoHome()`), mandando para `/api/fornecedor` com `lp: "site"` e `pagina: "/"`. **Só o formulário**:
+  as seções a mais (números do Park, lista de áreas, como funciona, FAQ) ficam só na LP. Eventos `contato_aba`,
+  `fornecedor_cadastro` / `fornecedor_erro` com `lp: "site"`.
+
+`bracerumpark.com/#fornecedor` abre a home já na aba de fornecedor. No celular, tocar numa aba leva a tela até o
+formulário. A lista de áreas da home (`AREAS_FORN` no `home.js`) é a terceira cópia que tem que bater com
+`CATEGORIAS` — o teste confere também essa.
 
 ## Planilha
 
@@ -82,7 +100,9 @@ pessoa com o link" — pode (e deve, pela LGPD: são nomes e telefones) ficar re
 - `lp/lp.css` — `.areas` (lista de áreas) e `.field[hidden]`.
 - `api/fornecedor.js` — valida, formata o telefone, monta a linha e manda ao Apps Script.
 - `docs/fornecedores-planilha.gs` — o script que fica na planilha (inclui as abas de consulta).
-- `tests/fornecedor.test.js` — validação, linha, lista de áreas igual à da página.
+- `home.js` (`contatoHome()`), `contato.js` (modo embutido), `index.html` (`.contato` no rodapé), `style.css` (`.contato*`),
+  `i18n.js` (`ct.*`) — os formulários da home.
+- `tests/fornecedor.test.js` — validação, linha, lista de áreas igual à da LP e à da home.
 - Eventos de medição: `fornecedor_submit` (clique), `fornecedor_area` (área tocada na lista),
   `fornecedor_cadastro` / `fornecedor_erro` (resposta), `fornecedor_outra_area`, `fornecedor_whatsapp_fallback`.
   Não dispara `generate_lead`: fornecedor não é lead de cliente.

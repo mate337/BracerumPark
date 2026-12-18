@@ -12,6 +12,8 @@
         do Park do mesmo jeito.
    Quem já preencheu (localStorage "bp-lead", 90 dias) vai direto ao WhatsApp,
    com a mensagem do nome dele — sem lead em dobro.
+   O mesmo formulário também pode ficar embutido na página: qualquer
+   <div data-ctf-inline> (o contato da home) recebe-o no lugar, com o mesmo envio.
    Textos em {pt,en,es} pelo tr() do i18n.js; re-renderiza no "langchange".
    Carregado depois do script.js nas 7 páginas. Estilos: ".ctf" no style.css.
    ========================================================== */
@@ -87,19 +89,12 @@
     } catch (e) { return null; }
   }
 
-  /* ---------- montagem ---------- */
-  var dlg, form, T0 = 0, aberto = false;
-  function html() {
-    var pag = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-    var pre = PAGINA[pag];
+  /* ---------- montagem ----------
+     Uma "instância" = um lugar onde o formulário aparece: o <dialog> (todas as páginas)
+     ou um bloco [data-ctf-inline] embutido na página (o contato da home). As duas usam o
+     mesmo formulário, a mesma validação e o mesmo envio. */
+  function formHtml(pre) {
     return '' +
-      '<div class="ctf__box">' +
-        '<button type="button" class="ctf__x" data-close aria-label="' + esc(t(TX.close)) + '">×</button>' +
-        '<div class="ctf__head">' +
-          '<p class="eyebrow">' + esc(t(TX.eyebrow)) + '</p>' +
-          '<h2 class="ctf__title" id="ctf-title">' + t(TX.title) + '</h2>' +
-          '<p class="ctf__lead">' + esc(t(TX.lead)) + '</p>' +
-        '</div>' +
         '<form class="ctf__form" novalidate>' +
           '<fieldset class="ctf__areas"><legend>' + esc(t(TX.interest)) + ' <small>' + esc(t(TX.interestHint)) + '</small></legend>' +
             AREAS.map(function (a) {
@@ -121,17 +116,68 @@
           '<button type="submit" class="btn btn--light ctf__go"><span>' + esc(t(TX.submit)) + '</span> <span class="btn__arrow">→</span></button>' +
           '<p class="ctf__legal">' + esc(t(TX.legal)) + '</p>' +
         '</form>' +
-        '<div class="ctf__done" hidden></div>' +
+        '<div class="ctf__done" hidden></div>';
+  }
+  function paginaPre() {
+    var pag = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    return PAGINA[pag];
+  }
+  function dialogHtml() {
+    return '' +
+      '<div class="ctf__box">' +
+        '<button type="button" class="ctf__x" data-close aria-label="' + esc(t(TX.close)) + '">×</button>' +
+        '<div class="ctf__head">' +
+          '<p class="eyebrow">' + esc(t(TX.eyebrow)) + '</p>' +
+          '<h2 class="ctf__title" id="ctf-title">' + t(TX.title) + '</h2>' +
+          '<p class="ctf__lead">' + esc(t(TX.lead)) + '</p>' +
+        '</div>' +
+        formHtml(paginaPre()) +
       '</div>';
   }
+  function inlineHtml() {
+    return '' +
+      '<div class="ctf__head">' +
+        '<h3 class="ctf__title">' + t(TX.title) + '</h3>' +
+        '<p class="ctf__lead">' + esc(t(TX.lead)) + '</p>' +
+      '</div>' + formHtml(paginaPre());
+  }
 
+  // (Re)desenha a instância guardando o que já foi digitado (troca de idioma).
+  function render(inst) {
+    var antes = inst.form ? new FormData(inst.form) : null;
+    var areas = inst.form ? [].map.call(inst.form.querySelectorAll('input[name="area"]:checked'), function (i) { return i.value; }) : null;
+    var feito = inst.ultimo && !inst.root.querySelector('.ctf__done').hidden;
+    inst.root.innerHTML = inst.html();
+    var form = inst.form = inst.root.querySelector('form');
+    if (antes) {
+      antes.forEach(function (v, k) { var f = form.elements[k]; if (f && k !== 'area') f.value = v; });
+      form.querySelectorAll('input[name="area"]').forEach(function (i) { i.checked = areas.indexOf(i.value) > -1; });
+      outroDdi(form);
+    } else ddiPorIdioma(form);
+    if (feito) mostrarFeito(inst);
+    form.addEventListener('submit', function (e) { enviar(inst, e); });
+    form.elements.ddi.addEventListener('change', function () { form.elements.ddi.dataset.touched = '1'; outroDdi(form); });
+    form.addEventListener('input', function (e) {
+      if (e.target.name === 'area') form.querySelectorAll('input[name="area"]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+      else if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
+      if (!form.querySelector('[aria-invalid]')) form.querySelector('.ctf__err').textContent = '';
+    });
+  }
+  function ddiPorIdioma(form) {
+    var s = form.elements.ddi;
+    if (!s.dataset.touched) s.value = lang() === 'es' ? '595' : '55';
+    outroDdi(form);
+  }
+  function outroDdi(form) {
+    var o = form.elements.ddiOutro; o.hidden = form.elements.ddi.value !== '';
+  }
+
+  /* ---------- o <dialog> ---------- */
+  var dlg = null, aberto = false;
+  var caixa = { root: null, form: null, T0: 0, ultimo: null, html: dialogHtml };
   function montar() {
-    // guarda o que já foi digitado ao trocar de idioma
-    var antes = form ? new FormData(form) : null;
-    var areas = form ? [].map.call(form.querySelectorAll('input[name="area"]:checked'), function (i) { return i.value; }) : null;
-    var feito = dlg && !dlg.querySelector('.ctf__done').hidden;
     if (!dlg) {
-      dlg = D.createElement('dialog');
+      dlg = caixa.root = D.createElement('dialog');
       dlg.className = 'ctf';
       dlg.setAttribute('aria-labelledby', 'ctf-title');
       D.body.appendChild(dlg);
@@ -140,41 +186,20 @@
       });
       dlg.addEventListener('close', function () { aberto = false; D.documentElement.classList.remove('ctf-open'); });
     }
-    dlg.innerHTML = html();
-    form = dlg.querySelector('form');
-    if (antes) {
-      antes.forEach(function (v, k) { var f = form.elements[k]; if (f && k !== 'area') f.value = v; });
-      form.querySelectorAll('input[name="area"]').forEach(function (i) { i.checked = areas.indexOf(i.value) > -1; });
-      outroDdi();
-    } else ddiPorIdioma();
-    if (feito && ultimo) mostrarFeito(ultimo.nome, ultimo.url);
-    form.addEventListener('submit', enviar);
-    form.elements.ddi.addEventListener('change', function () { form.elements.ddi.dataset.touched = '1'; outroDdi(); });
-    form.addEventListener('input', function (e) {
-      if (e.target.name === 'area') form.querySelectorAll('input[name="area"]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
-      else if (e.target.removeAttribute) e.target.removeAttribute('aria-invalid');
-      if (!form.querySelector('[aria-invalid]')) form.querySelector('.ctf__err').textContent = '';
-    });
-  }
-  function ddiPorIdioma() {
-    var s = form.elements.ddi;
-    if (!s.dataset.touched) s.value = lang() === 'es' ? '595' : '55';
-    outroDdi();
-  }
-  function outroDdi() {
-    var o = form.elements.ddiOutro; o.hidden = form.elements.ddi.value !== '';
+    render(caixa);
   }
 
   /* ---------- abrir / fechar ---------- */
   var origem = null;
   function abrir(link) {
     if (!dlg) montar();
-    else if (!dlg.querySelector('.ctf__done').hidden) { ultimo = null; dlg.querySelector('.ctf__done').hidden = true; montar(); }   // novo contato: formulário de novo
+    else if (!dlg.querySelector('.ctf__done').hidden) { caixa.ultimo = null; montar(); }   // novo contato: formulário de novo
     origem = link || null;
     if (aberto) return;
-    aberto = true; T0 = Date.now();
+    aberto = true; caixa.T0 = Date.now();
     D.documentElement.classList.add('ctf-open');
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    var form = caixa.form;
     var foco = form.querySelector('input[name="area"]:checked') ? form.elements.nome : form.querySelector('input[name="area"]');
     if (!dlg.querySelector('.ctf__done').hidden) foco = dlg.querySelector('.ctf__done a');
     if (foco) setTimeout(function () { foco.focus({ preventScroll: true }); }, 40);
@@ -186,15 +211,23 @@
     if (origem && origem.focus) origem.focus({ preventScroll: true });
   }
 
+  /* ---------- embutido na página: <div data-ctf-inline> ---------- */
+  var embutidos = [];
+  function embutir(el) {
+    if (!el || el._ctf) return;
+    var inst = el._ctf = { root: el, form: null, T0: Date.now(), ultimo: null, html: inlineHtml, inline: true };
+    render(inst);
+    embutidos.push(inst);
+  }
+
   /* ---------- envio ---------- */
-  var ultimo = null;
-  function erro(msg, campo) {
+  function erro(form, msg, campo) {
     form.querySelector('.ctf__err').textContent = msg || '';
     if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
   }
-  function enviar(e) {
+  function enviar(inst, e) {
     e.preventDefault();
-    var f = form.elements;
+    var form = inst.form, f = form.elements;
     var marcadas = [].filter.call(form.querySelectorAll('input[name="area"]'), function (i) { return i.checked; })
       .map(function (i) { return AREAS.filter(function (a) { return a.v === i.value; })[0]; });
     var nome = f.nome.value.replace(/\s+/g, ' ').trim();
@@ -202,11 +235,11 @@
     var tel = f.telefone.value.replace(/\D/g, '');
     var email = f.email.value.trim();
     var empresa = f.empresa.value.replace(/\s+/g, ' ').trim();
-    if (!marcadas.length) return erro(t(TX.errPick), form.querySelector('input[name="area"]'));
-    if (nome.length < 2) return erro(t(TX.errName), f.nome);
-    if (tel.length < (ddi === '55' ? 10 : 7) || tel.length > 15) return erro(t(TX.errPhone), f.telefone);
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro(t(TX.errEmail), f.email);
-    erro('');
+    if (!marcadas.length) return erro(form, t(TX.errPick), form.querySelector('input[name="area"]'));
+    if (nome.length < 2) return erro(form, t(TX.errName), f.nome);
+    if (tel.length < (ddi === '55' ? 10 : 7) || tel.length > 15) return erro(form, t(TX.errPhone), f.telefone);
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro(form, t(TX.errEmail), f.email);
+    erro(form, '');
 
     var produtos = marcadas.map(function (a) { return a.produto || a.v; });
     var interesse = marcadas.map(function (a) { return a.rot.pt; }).join(', ');
@@ -216,18 +249,19 @@
       int: marcadas.map(function (a) { return t(a.rot); }).join(', ')
     });
     var url = waLink(msg);
+    var origemForm = inst.inline ? 'formulario_contato_pagina' : 'formulario_contato';
 
     // 1. WhatsApp no próprio toque (depois de um fetch o navegador bloquearia a janela)
     var win = null;
     try { win = W.open(url, '_blank'); if (win) win.opener = null; } catch (x) { win = null; }
-    track('whatsapp_click', { origem: 'formulario_contato', interesse: interesse });
+    track('whatsapp_click', { origem: origemForm, interesse: interesse });
 
     // 2. lead no CV, em segundo plano — keepalive termina mesmo se a página sair
     var body = {
       lp: 'site', produtos: produtos, interesse: interesse, idioma: lang(),
       pagina: location.pathname + location.search,
       nome: nome, telefone: tel, ddi: ddi, email: email, empresa: empresa,
-      consentimento: true, hp: f.website.value, t: Date.now() - T0,
+      consentimento: true, hp: f.website.value, t: Date.now() - inst.T0,
       attrib: (W.bpAttribution && W.bpAttribution()) || {}
     };
     try {
@@ -235,24 +269,25 @@
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .catch(function () { return { ok: false, erro: 'rede' }; })
         .then(function (d) {
-          if (d && d.ok) track('generate_lead', { lp: 'site', produto: produtos[0], interesse: interesse, value: 1, currency: 'USD' });
+          if (d && d.ok) track('generate_lead', { lp: 'site', produto: produtos[0], interesse: interesse, value: 1, currency: 'USD', origem: origemForm });
           else track('lead_error', { lp: 'site', erro: d && d.erro });
         });
     } catch (x) { /* o WhatsApp já abriu com os dados na mensagem */ }
 
     try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), nome: nome })); } catch (x) {}
-    ultimo = { nome: nome, url: url };
-    mostrarFeito(nome, url);
+    inst.ultimo = { nome: nome, url: url };
+    mostrarFeito(inst);
     if (!win) location.href = url;   // janela bloqueada (navegador de app): vai no mesmo separador
   }
-  function mostrarFeito(nome, url) {
-    var box = dlg.querySelector('.ctf__done');
+  function mostrarFeito(inst) {
+    var box = inst.root.querySelector('.ctf__done'), u = inst.ultimo;
+    var tag = inst.inline ? 'h3' : 'h2';
     box.innerHTML = '<p class="eyebrow">' + esc(t(TX.eyebrow)) + '</p>' +
-      '<h2 class="ctf__title">' + esc(fill(t(TX.okT), { nome: nome.split(' ')[0] })) + '</h2>' +
+      '<' + tag + ' class="ctf__title">' + esc(fill(t(TX.okT), { nome: u.nome.split(' ')[0] })) + '</' + tag + '>' +
       '<p class="ctf__lead">' + esc(t(TX.okP)) + '</p>' +
-      '<a class="btn btn--light" target="_blank" rel="noopener" data-track="whatsapp_click" data-ctf-pass href="' + esc(url) + '"><span>' + esc(t(TX.okWa)) + '</span> <span class="btn__arrow">→</span></a>';
-    form.hidden = true;
-    dlg.querySelector('.ctf__head').hidden = true;
+      '<a class="btn btn--light" target="_blank" rel="noopener" data-track="whatsapp_click" data-ctf-pass href="' + esc(u.url) + '"><span>' + esc(t(TX.okWa)) + '</span> <span class="btn__arrow">→</span></a>';
+    inst.form.hidden = true;
+    var head = inst.root.querySelector('.ctf__head'); if (head) head.hidden = true;
     box.hidden = false;
   }
 
@@ -262,7 +297,7 @@
   // clique que só abre o formulário não conta como whatsapp_click — conta como contact_form_open.
   W.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !ehWa(a) || a.hasAttribute('data-ctf-pass') || (dlg && dlg.contains(a))) return;
+    if (!a || !ehWa(a) || a.hasAttribute('data-ctf-pass') || (dlg && dlg.contains(a)) || a.closest('[data-ctf-inline]')) return;
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // nova aba/janela: deixa
     var s = salvo();
     if (s) {
@@ -275,8 +310,15 @@
     abrir(a);
   }, true);
 
-  // API pequena para outros botões: window.bpContato.open()
-  W.bpContato = { open: function () { if (salvo()) { W.open(waLink(fill(t(TX.msgVolta), { nome: salvo().nome })), '_blank'); } else abrir(null); } };
+  // API pequena para outros botões: window.bpContato.open(); .inline(el) embute o formulário num bloco.
+  W.bpContato = {
+    open: function () { if (salvo()) { W.open(waLink(fill(t(TX.msgVolta), { nome: salvo().nome })), '_blank'); } else abrir(null); },
+    inline: embutir
+  };
+  D.querySelectorAll('[data-ctf-inline]').forEach(embutir);
 
-  D.addEventListener('langchange', function () { if (dlg) montar(); });
+  D.addEventListener('langchange', function () {
+    if (dlg) montar();
+    embutidos.forEach(render);
+  });
 })();

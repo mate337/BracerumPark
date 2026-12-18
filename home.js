@@ -46,6 +46,230 @@
 })();
 
 /* ==========================================================
+   CONTATO — abas "Tenho interesse" / "Quero ser fornecedor"
+   ========================================================== */
+/* No rodapé da home (#contato), antes do cartão de WhatsApp. A aba de interesse é o
+   mesmo formulário do pop-up de contato (contato.js, [data-ctf-inline]: lead no CV +
+   WhatsApp do Park). A de fornecedor é o formulário da LP /fornecedores, sem o resto
+   da LP: grava na planilha "Fornecedores" por /api/fornecedor (docs/fornecedores.md)
+   e não abre o WhatsApp — só se a planilha falhar, como saída de reserva.
+   A lista de áreas tem que ser igual a CATEGORIAS de api/fornecedor.js (o "pt" é o
+   valor que vai para a planilha) — tests/fornecedor.test.js confere. */
+(function contatoHome(){
+  const box = document.querySelector("[data-contato]");
+  if (!box) return;
+  const WA = "5547991368987";
+  const track = (n, p) => { try { if (window.bpTrack) window.bpTrack(n, p || {}); } catch (e) {} };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] == null ? "" : o[k]);
+
+  /* ---------- abas ---------- */
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const escolher = (tab, foco) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (foco) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => {
+      escolher(t);
+      track("contato_aba", { aba: t.dataset.aba });
+      // no celular o formulário fica embaixo das abas: leva a tela até ele
+      if (window.matchMedia("(max-width: 900px)").matches)
+        box.querySelector(".contato__card").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+    t.addEventListener("keydown", e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      escolher(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+  // #fornecedor no link (ex.: bracerumpark.com/#fornecedor) já abre a aba de fornecedor
+  const pelaUrl = () => {
+    if (location.hash !== "#fornecedor") return;
+    const t = tabs.find(x => x.dataset.aba === "fornecedor");
+    if (t) { escolher(t); box.scrollIntoView({ block: "start" }); }
+  };
+  pelaUrl();
+  window.addEventListener("hashchange", pelaUrl);
+
+  /* ---------- formulário de fornecedor ---------- */
+  const el = box.querySelector("[data-forn-inline]");
+  if (!el) return;
+  const AREAS_FORN = [
+    { pt: "Construção civil e obras", en: "Civil construction and works", es: "Construcción civil y obras" },
+    { pt: "Estruturas metálicas e Steel Frame", en: "Steel structures and steel frame", es: "Estructuras metálicas y steel frame" },
+    { pt: "Materiais de construção", en: "Building materials", es: "Materiales de construcción" },
+    { pt: "Terraplenagem e pavimentação", en: "Earthworks and paving", es: "Movimiento de suelos y pavimentación" },
+    { pt: "Elétrica, iluminação e energia", en: "Electrical, lighting and power", es: "Eléctrica, iluminación y energía" },
+    { pt: "Hidráulica e saneamento", en: "Plumbing and sanitation", es: "Hidráulica y saneamiento" },
+    { pt: "Climatização e refrigeração", en: "HVAC and refrigeration", es: "Climatización y refrigeración" },
+    { pt: "Máquinas, equipamentos e locação", en: "Machinery, equipment and rental", es: "Máquinas, equipos y alquiler" },
+    { pt: "Projetos de arquitetura e engenharia", en: "Architecture and engineering design", es: "Proyectos de arquitectura e ingeniería" },
+    { pt: "Paisagismo e jardinagem", en: "Landscaping and gardening", es: "Paisajismo y jardinería" },
+    { pt: "Segurança e vigilância", en: "Security and surveillance", es: "Seguridad y vigilancia" },
+    { pt: "Limpeza e facilities", en: "Cleaning and facilities", es: "Limpieza y facilities" },
+    { pt: "Tecnologia e telecomunicações", en: "Technology and telecom", es: "Tecnología y telecomunicaciones" },
+    { pt: "Transporte e logística", en: "Transport and logistics", es: "Transporte y logística" },
+    { pt: "Alimentação", en: "Food service", es: "Alimentación" },
+    { pt: "Mobiliário e decoração", en: "Furniture and interiors", es: "Mobiliario y decoración" },
+    { pt: "Marketing, eventos e comunicação", en: "Marketing, events and communications", es: "Marketing, eventos y comunicación" },
+    { pt: "Consultoria, jurídico e contábil", en: "Consulting, legal and accounting", es: "Consultoría, jurídico y contable" },
+    { pt: "Outra", en: "Other", es: "Otra" }
+  ];
+  const DDI = [["55", "BR +55"], ["595", "PY +595"], ["54", "AR +54"], ["598", "UY +598"], ["56", "CL +56"], ["591", "BO +591"], ["1", "US +1"], ["351", "PT +351"], ["34", "ES +34"], ["49", "DE +49"], ["86", "CN +86"]];
+  const TX = {
+    title: { pt: "Cadastro de <em>fornecedor</em>", en: "Supplier <em>registration</em>", es: "Registro de <em>proveedor</em>" },
+    lead: { pt: "Um minuto. A sua empresa entra na base que a equipe do Bracerum Park consulta por área de atuação quando surge uma demanda.",
+            en: "One minute. Your company joins the database the Bracerum Park team searches by line of business when a need comes up.",
+            es: "Un minuto. Su empresa entra en la base que el equipo de Bracerum Park consulta por área de actuación cuando surge una demanda." },
+    empresa: { pt: "Nome da empresa", en: "Company name", es: "Nombre de la empresa" },
+    resp: { pt: "Nome do responsável", en: "Contact person", es: "Nombre del responsable" },
+    cargo: { pt: "Cargo", en: "Job title", es: "Cargo" },
+    tel: { pt: "Telefone / WhatsApp", en: "Phone / WhatsApp", es: "Teléfono / WhatsApp" },
+    ddi: { pt: "Código do país", en: "Country code", es: "Código de país" },
+    area: { pt: "Área de atuação", en: "Line of business", es: "Área de actuación" },
+    escolha: { pt: "Escolha a área", en: "Choose the area", es: "Elija el área" },
+    outra: { pt: "Qual área?", en: "Which area?", es: "¿Qué área?" },
+    outraPh: { pt: "Ex.: vidraçaria, topografia, uniformes", en: "E.g. glazing, land surveying, uniforms", es: "Ej.: vidriería, topografía, uniformes" },
+    enviar: { pt: "Cadastrar minha empresa", en: "Register my company", es: "Registrar mi empresa" },
+    busy: { pt: "Enviando…", en: "Sending…", es: "Enviando…" },
+    legal: { pt: "Ao enviar, você autoriza o Bracerum Park a guardar estes dados no cadastro de fornecedores e a falar com você sobre fornecimento. O cadastro não garante contratação.",
+             en: "By sending, you authorise Bracerum Park to keep these details in its supplier database and to contact you about supply. Registration does not guarantee a contract.",
+             es: "Al enviar, autoriza a Bracerum Park a guardar estos datos en el registro de proveedores y a contactarle sobre suministros. El registro no garantiza contratación." },
+    eEmp: { pt: "Escreva o nome da empresa.", en: "Please enter the company name.", es: "Escriba el nombre de la empresa." },
+    eResp: { pt: "Escreva o nome do responsável.", en: "Please enter the contact person.", es: "Escriba el nombre del responsable." },
+    eCargo: { pt: "Escreva o cargo.", en: "Please enter the job title.", es: "Escriba el cargo." },
+    eTel: { pt: "Confira o telefone, com DDD.", en: "Please check the phone number, with area code.", es: "Revise el teléfono, con el código de área." },
+    eArea: { pt: "Escolha a área de atuação.", en: "Please choose the line of business.", es: "Elija el área de actuación." },
+    eOutra: { pt: "Escreva qual é a área de atuação.", en: "Please write the line of business.", es: "Escriba cuál es el área de actuación." },
+    eyebrow: { pt: "Fornecedores", en: "Suppliers", es: "Proveedores" },
+    okT: { pt: "Pronto, {nome}. <em>Cadastro recebido.</em>", en: "Done, {nome}. <em>Registration received.</em>", es: "Listo, {nome}. <em>Registro recibido.</em>" },
+    okP: { pt: "{empresa} entrou no cadastro de fornecedores do Bracerum Park, na área “{area}”. Quando houver demanda nessa área, a equipe fala com você pelo telefone informado.",
+           en: "{empresa} is now in the Bracerum Park supplier database, under “{area}”. When a need comes up in that area, the team will contact you on the phone given.",
+           es: "{empresa} ya está en el registro de proveedores de Bracerum Park, en el área “{area}”. Cuando haya una demanda en esa área, el equipo le contactará por el teléfono informado." },
+    mais: { pt: "Cadastrar outra área", en: "Register another area", es: "Registrar otra área" },
+    failT: { pt: "Não conseguimos registrar agora.", en: "We could not register it right now.", es: "No pudimos registrarlo ahora." },
+    failP: { pt: "Seu cadastro não se perde: toque abaixo e ele segue pelo WhatsApp do Bracerum Park, já escrito.",
+             en: "Your registration is not lost: tap below and it goes to Bracerum Park on WhatsApp, already written.",
+             es: "Su registro no se pierde: toque abajo y sigue por el WhatsApp de Bracerum Park, ya escrito." },
+    failWa: { pt: "Enviar pelo WhatsApp", en: "Send via WhatsApp", es: "Enviar por WhatsApp" },
+    msg: { pt: "Olá! Sou {nome}, {cargo} da {empresa}, e quero cadastrar a empresa como fornecedora do Bracerum Park na área “{area}”. Telefone: {tel}.",
+           en: "Hello! I am {nome}, {cargo} at {empresa}, and I would like to register the company as a Bracerum Park supplier under “{area}”. Phone: {tel}.",
+           es: "¡Hola! Soy {nome}, {cargo} de {empresa}, y quiero registrar la empresa como proveedora de Bracerum Park en el área “{area}”. Teléfono: {tel}." }
+  };
+  const T0 = Date.now();
+  let form = null, estado = null;   // estado = { ok, ...dados } depois do envio
+
+  const campo = (nome, rot, extra) =>
+    `<label class="ctf__f"><span>${esc(tr(rot))}</span><input name="${nome}" maxlength="100" required ${extra || ""}/></label>`;
+  function html(){
+    return `<div class="ctf__head"><h3 class="ctf__title">${tr(TX.title)}</h3><p class="ctf__lead">${esc(tr(TX.lead))}</p></div>
+      <form class="ctf__form" novalidate>
+        ${campo("empresa", TX.empresa, 'autocomplete="organization"')}
+        <div class="ctf__row">${campo("responsavel", TX.resp, 'autocomplete="name"')}${campo("cargo", TX.cargo, 'autocomplete="organization-title"')}</div>
+        <label class="ctf__f"><span>${esc(tr(TX.tel))}</span>
+          <span class="ctf__tel"><select name="ddi" aria-label="${esc(tr(TX.ddi))}">${DDI.map(d => `<option value="${d[0]}">${d[1]}</option>`).join("")}</select>
+          <input name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required /></span></label>
+        <label class="ctf__f"><span>${esc(tr(TX.area))}</span><select name="area" required>
+          <option value="">${esc(tr(TX.escolha))}</option>${AREAS_FORN.map(a => `<option value="${esc(a.pt)}">${esc(tr(a))}</option>`).join("")}</select></label>
+        <label class="ctf__f" data-outra hidden><span>${esc(tr(TX.outra))}</span><input name="area_outra" maxlength="100" placeholder="${esc(tr(TX.outraPh))}" /></label>
+        <input class="ctf__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="ctf__err" role="alert" aria-live="assertive"></p>
+        <button type="submit" class="btn btn--light ctf__go" data-track="fornecedor_submit"><span>${esc(tr(TX.enviar))}</span> <span class="btn__arrow">→</span></button>
+        <p class="ctf__legal">${esc(tr(TX.legal))}</p>
+      </form>
+      <div class="ctf__done" hidden></div>`;
+  }
+  const syncOutra = () => { form.querySelector("[data-outra]").hidden = form.elements.area.value !== "Outra"; };
+  function render(){
+    const antes = form ? new FormData(form) : null;
+    el.innerHTML = html();
+    form = el.querySelector("form");
+    if (antes) antes.forEach((v, k) => { if (form.elements[k]) form.elements[k].value = v; });
+    else form.elements.ddi.value = getLang() === "es" ? "595" : "55";
+    syncOutra();
+    form.elements.ddi.addEventListener("change", () => { form.elements.ddi.dataset.touched = "1"; });
+    form.elements.area.addEventListener("change", syncOutra);
+    form.addEventListener("input", e => {
+      if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
+      if (!form.querySelector("[aria-invalid]")) form.querySelector(".ctf__err").textContent = "";
+    });
+    form.addEventListener("submit", enviar);
+    if (estado) feito();
+  }
+  function erro(msg, c){
+    form.querySelector(".ctf__err").textContent = msg || "";
+    if (c){ c.setAttribute("aria-invalid", "true"); c.focus(); }
+  }
+  function enviar(e){
+    e.preventDefault();
+    if (el.classList.contains("is-busy")) return;
+    const f = form.elements, sp = v => String(v || "").replace(/\s+/g, " ").trim();
+    const d = { empresa: sp(f.empresa.value), responsavel: sp(f.responsavel.value), cargo: sp(f.cargo.value),
+                ddi: f.ddi.value, telefone: f.telefone.value.replace(/\D/g, ""), area: f.area.value, area_outra: sp(f.area_outra.value) };
+    if (d.empresa.length < 2) return erro(tr(TX.eEmp), f.empresa);
+    if (d.responsavel.length < 2) return erro(tr(TX.eResp), f.responsavel);
+    if (d.cargo.length < 2) return erro(tr(TX.eCargo), f.cargo);
+    if (d.telefone.length < (d.ddi === "55" ? 10 : 7) || d.telefone.length > 15) return erro(tr(TX.eTel), f.telefone);
+    if (!d.area) return erro(tr(TX.eArea), f.area);
+    if (d.area === "Outra" && d.area_outra.length < 2) return erro(tr(TX.eOutra), f.area_outra);
+    if (d.area !== "Outra") d.area_outra = "";
+    erro("");
+    const btn = form.querySelector('button[type="submit"]'), txt = btn.innerHTML;
+    el.classList.add("is-busy"); btn.textContent = tr(TX.busy); btn.disabled = true;
+    const body = Object.assign({ lp: "site", idioma: getLang(), pagina: location.pathname + location.search,
+      hp: f.website.value, t: Date.now() - T0, attrib: (window.bpAttribution && window.bpAttribution()) || {} }, d);
+    const fim = ok => {
+      el.classList.remove("is-busy"); btn.innerHTML = txt; btn.disabled = false;
+      estado = Object.assign({ ok }, d);
+      feito();
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    fetch("/api/fornecedor", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(r => r.json().catch(() => ({ ok: false })))
+      .then(r => {
+        if (r && r.ok){ track("fornecedor_cadastro", { lp: "site", area: d.area }); fim(true); }
+        else { track("fornecedor_erro", { lp: "site", erro: r && r.erro }); fim(false); }
+      })
+      .catch(() => { track("fornecedor_erro", { lp: "site", erro: "rede" }); fim(false); });
+  }
+  function areaTxt(){
+    if (estado.area === "Outra") return estado.area_outra;
+    const a = AREAS_FORN.find(x => x.pt === estado.area);
+    return a ? tr(a) : estado.area;
+  }
+  function feito(){
+    const box = el.querySelector(".ctf__done"), s = estado;
+    if (s.ok){
+      box.innerHTML = `<p class="eyebrow">${esc(tr(TX.eyebrow))}</p>
+        <h3 class="ctf__title">${fill(tr(TX.okT), { nome: esc(s.responsavel.split(" ")[0]) })}</h3>
+        <p class="ctf__lead">${esc(fill(tr(TX.okP), { empresa: s.empresa, area: areaTxt() }))}</p>
+        <button type="button" class="btn btn--light" data-mais data-track="fornecedor_outra_area"><span>${esc(tr(TX.mais))}</span> <span class="btn__arrow">→</span></button>`;
+      box.querySelector("[data-mais]").addEventListener("click", () => {
+        estado = null;
+        form.elements.area.value = ""; form.elements.area_outra.value = ""; syncOutra();
+        form.hidden = false; el.querySelector(".ctf__head").hidden = false; box.hidden = true;
+        form.elements.area.focus();
+      });
+    } else {
+      const msg = fill(tr(TX.msg), { nome: s.responsavel, cargo: s.cargo, empresa: s.empresa, area: areaTxt(), tel: "+" + s.ddi + " " + s.telefone });
+      box.innerHTML = `<h3 class="ctf__title">${esc(tr(TX.failT))}</h3><p class="ctf__lead">${esc(tr(TX.failP))}</p>
+        <a class="btn btn--light" target="_blank" rel="noopener" data-ctf-pass data-track="fornecedor_whatsapp_fallback"
+           href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}"><span>${esc(tr(TX.failWa))}</span> <span class="btn__arrow">→</span></a>`;
+    }
+    form.hidden = true; el.querySelector(".ctf__head").hidden = true; box.hidden = false;
+  }
+  render();
+  document.addEventListener("langchange", render);
+})();
+
+/* ==========================================================
    05 · LOCALIZAÇÃO — mapa
    ========================================================== */
 const PARK = { lat: -25.771694, lng: -57.732389 };

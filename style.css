@@ -698,6 +698,35 @@ html.no-motion .step{opacity:1;filter:none;transform:none}
 .footer__cookies:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 @media (max-width: 720px){ .footer__contacts{grid-template-columns:1fr} }
 
+/* Contato da home: abas "interesse" / "fornecedor" com o formulário no cartão claro.
+   Interesse = o formulário do contato.js embutido ([data-ctf-inline]); fornecedor = home.js.
+   Os campos usam as mesmas classes .ctf__* do pop-up. */
+.contato{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:56px}
+.contato .eyebrow{color:var(--sand)}
+.contato__title{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:500;line-height:1.15;margin:.5em 0 1.1em;color:var(--t-dark)}
+.contato__title em{color:var(--sand)}
+.contato__tabs{display:grid;border-top:1px solid var(--line-dark)}
+.contato__tab{
+  display:grid;gap:6px;text-align:left;padding:20px 22px;background:none;border:0;border-bottom:1px solid var(--line-dark);
+  box-shadow:inset 3px 0 0 transparent;font:inherit;color:inherit;cursor:pointer;
+  transition:background var(--dur-s),box-shadow var(--dur-s);
+}
+.contato__tab b{font:500 1.15rem/1.25 var(--serif);color:var(--t-dark)}
+.contato__tab span{font-size:.86rem;line-height:1.5;color:var(--t-dark-mute)}
+.contato__tab:hover{background:rgba(247,243,234,.04)}
+.contato__tab[aria-selected="true"]{box-shadow:inset 3px 0 0 var(--sand);background:rgba(203,184,143,.08)}
+.contato__tab[aria-selected="true"] span{color:var(--t-dark-soft)}
+.contato__tab:focus-visible{outline:2px solid var(--sand);outline-offset:-2px}
+.contato__card{background:var(--paper);color:var(--t-light);padding:clamp(24px,3.5vw,44px);scroll-margin-top:calc(var(--nav-h) + 12px)}
+.contato__card [hidden]{display:none!important}
+.contato__card .ctf__title{margin-top:0}
+.contato__card .ctf__done .ctf__title{margin-top:.4em}
+.contato__card .is-busy .ctf__go{opacity:.6;cursor:progress}
+.contato__nojs a{text-decoration:underline}
+.contato__direto{margin-top:56px;font:700 .66rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--t-dark-mute)}
+.contato__direto + .footer__contacts{margin-top:14px}
+@media (max-width: 900px){ .contato{grid-template-columns:1fr} }
+
 /* WhatsApp flutuante — discreto, dentro da paleta */
 .wa-float{
   position:fixed;right:20px;bottom:20px;z-index:70;width:52px;height:52px;

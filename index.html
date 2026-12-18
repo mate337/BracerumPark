@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-<link rel="stylesheet" href="style.css?v=23" />
+<link rel="stylesheet" href="style.css?v=24" />
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.mask__in{transform:none!important}.step{opacity:1!important;filter:none!important;transform:none!important}#loader{display:none!important}</style></noscript>
 <script src="tracking.js?v=1" defer></script>
 </head>
@@ -541,6 +541,32 @@
       <img class="footer__brand" src="assets/logo/logo-horizontal-cream.svg" alt="Bracerum Park" />
       <h2 class="footer__cta" data-i18n="ft.cta">Vamos construir a porta de entrada industrial do <em>Mercosul</em>?</h2>
     </div>
+    <!-- Contato: abas com o formulário de interesse (contato.js, [data-ctf-inline]: lead no CV
+         + WhatsApp) e o de fornecedor (home.js, /api/fornecedor → planilha). O WhatsApp direto
+         continua no cartão logo abaixo. #fornecedor no link abre a segunda aba. -->
+    <section class="contato" data-contato aria-labelledby="ct-title">
+      <div class="contato__intro">
+        <p class="eyebrow" data-i18n="ct.eyebrow">Fale conosco</p>
+        <h3 class="contato__title" id="ct-title" data-i18n="ct.title">Como podemos <em>ajudar?</em></h3>
+        <div class="contato__tabs" role="tablist" aria-labelledby="ct-title">
+          <button type="button" class="contato__tab" role="tab" id="ct-tab-int" aria-controls="ct-int" aria-selected="true" data-aba="interesse">
+            <b data-i18n="ct.intTab">Tenho interesse no parque</b>
+            <span data-i18n="ct.intDesc">Lotes industriais, Residence, lojas no Outlet, hotel e convenções. A conversa continua no WhatsApp.</span>
+          </button>
+          <button type="button" class="contato__tab" role="tab" id="ct-tab-forn" aria-controls="ct-forn" aria-selected="false" tabindex="-1" data-aba="fornecedor">
+            <b data-i18n="ct.fornTab">Quero ser fornecedor</b>
+            <span data-i18n="ct.fornDesc">Cadastre a sua empresa na base de fornecedores do Bracerum Park, por área de atuação.</span>
+          </button>
+        </div>
+      </div>
+      <div class="contato__card">
+        <div class="contato__panel" role="tabpanel" id="ct-int" aria-labelledby="ct-tab-int" data-ctf-inline>
+          <p class="contato__nojs"><a href="https://wa.me/5547991368987">WhatsApp +55 47 99136-8987</a> · <a href="fornecedores/">Cadastro de fornecedores</a></p>
+        </div>
+        <div class="contato__panel" role="tabpanel" id="ct-forn" aria-labelledby="ct-tab-forn" data-forn-inline hidden></div>
+      </div>
+    </section>
+    <p class="contato__direto" data-i18n="ct.direto">Prefere falar direto?</p>
     <div class="footer__contacts footer__contacts--one">
       <div class="contact-card">
         <span class="contact-card__name">Bracerum Park</span>
@@ -573,10 +599,10 @@
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="i18n.js?v=22"></script>
+<script src="i18n.js?v=23"></script>
 <script src="script.js?v=20"></script>
-<script src="contato.js?v=1"></script>
-<script src="home.js?v=20"></script>
+<script src="contato.js?v=2"></script>
+<script src="home.js?v=21"></script>
 </body>
 </html>
 
