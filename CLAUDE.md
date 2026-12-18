@@ -51,6 +51,8 @@ maquete 3D embutida, que as seis páginas internas baixavam e interpretavam à t
 - Textos PT/EN/ES dentro do `contato.js` (`tr()`), re-renderiza no `langchange`. `window.bpContato.open()` abre de qualquer botão.
 - **Não cobre:** o número escrito no rodapé (`tel:`) e o e-mail continuam visíveis; linktree, cartões, LPs e maquete
   têm fluxos próprios. `style.css` em `?v=23`, `contato.js?v=1`. Teste: `tests/lead.test.js`.
+- **Conferido no CV real em 18/12:** `POST /api/lead` com `lp: "site"` devolveu lead **#111** ("TESTE Claude - apagar",
+  empreendimento 4, mídia `site-whatsapp`) — descartar no CV. O formulário de **fornecedor não vai ao CV** (planilha).
 
 ### Contato único do Bracerum Park (2026-11-24)
 - **Saíram os contatos do Cleber e do Sydney do site** (pedido do cliente). Em todo lugar o contato agora é
