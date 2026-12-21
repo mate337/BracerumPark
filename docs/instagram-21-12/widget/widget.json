@@ -1,0 +1,41 @@
+{
+ "skill": "b2231ac8.5e893bb2",
+ "harness": "1.1",
+ "name": "Posts Instagram",
+ "prompt": "Widget para acompanhar os 24 posts agendados do Instagram @bracerumpark (calendário de 21/12/2026 a 03/02/2027): próximo post, quantos já saíram e o status de cada um, lendo os posts publicados pelo Windsor.ai for Social Media.",
+ "look": {
+  "level": 2,
+  "style": "Departure board",
+  "idea": "Quando sai o próximo post e quantos já saíram",
+  "hero": "Data e hora do próximo post",
+  "archetype": "color-coded list",
+  "palette": "quadro escuro #0E0D0B, tinta papel #F7F3EA, acento areia #CBB88F",
+  "type": "default, herói bold, títulos semibold"
+ },
+ "hosts": [
+  "www.instagram.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Windsor.ai for Social Media",
+  "tools": [
+   "get_data"
+  ],
+  "reads": [
+   "get_data"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 240
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

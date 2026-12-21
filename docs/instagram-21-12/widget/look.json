@@ -1,0 +1,8 @@
+{"level": 2, "use": "office", "core": "next post date, time and title; how many of 24 are out; status of each post (published, queued, missing)", "asked": "", "theme": false, "build": "holidays",
+ "things": ["editorial calendar grid", "post-it on a planning board", "feed grid of square tiles", "shipping manifest with ticks", "departure board", "film contact sheet"],
+ "ideas": [
+  {"name": "Feed grid", "body": "24 small 4:5 tiles in a grid, filled ink for published, sand outline-filled for queued, brown for missing", "holds": "tile color = status of each post; big number = published of 24", "detail": "no captions in tiles", "own": false, "ground": "#F7F3EA #0E0D0B #CBB88F #473315 / dark #16140F", "type": "default", "rows": "date, time and first line of the caption", "fit": 5, "calm": false},
+  {"name": "Departure board", "body": "dark board with the next post's date and hour as large digits", "holds": "digits = next post; row list = upcoming", "detail": "no history chart", "own": false, "ground": "#0E0D0B #F7F3EA #CBB88F", "type": "default", "rows": "time column, title, status word", "fit": 4, "calm": false},
+  {"name": "Manifest", "body": "paper ground, ticked list with a thin sand rule", "holds": "tick = published, ring = queued", "detail": "no grid", "own": false, "ground": "#F7F3EA #0E0D0B #473315", "type": "default", "rows": "tick, date, title", "fit": 4, "calm": false},
+  {"name": "Plain card", "body": "white card, ink text, one sand accent on the count", "holds": "count of 24 and next post", "detail": "no shapes", "own": false, "ground": "#FFFFFF #0E0D0B #8A7448", "type": "default", "rows": "date and title", "fit": 3, "calm": true}
+ ]}
