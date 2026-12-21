@@ -990,6 +990,29 @@ COR: balanço de branco neutro, céu azul, verdes vivos, asfalto cinza, madeira 
 LUGAR: Villeta, Paraguai, planície plana, sem morro nem mar. REGRAS: zero vermelho, laranja ou rosa — nos carros, nas roupas, nas flores e no chão. Nenhum texto, placa, letreiro, logotipo, placa de carro legível ou marca d'água.
 ```
 
+**T6 — corrigir a imagem que saiu (21/12).** O T6 acertou o enquadramento, mas saiu com cara de render barato: céu
+ciano saturado, prédio inteiro iluminado por igual (sem sombra de verdade), a mesma palmeira de vaso repetida em
+toda jardineira, trepadeiras verde-limão, plantas do chão clonadas, nitidez exagerada com halo, carro e pessoas
+"colados". Correção por **edição da própria imagem**, com prompt curto que só fala de realismo — sem cena nova.
+Anexar (1) a imagem do T6 que saiu, (2) `ref-T1-aprovada.jpg` (qualidade de material e de céu que o cliente
+aprovou) e (3) `estilo-4-jardim-camadas` (cor de foto real).
+
+```text
+Edite a PRIMEIRA imagem anexada. Mantenha o enquadramento, a câmera, a arquitetura do prédio, a avenida, o carro, as duas pessoas, o ciclista, o espelho d'água e as árvores do primeiro plano no mesmo lugar. Não acrescente nada.
+
+Refaça só o acabamento, para parecer uma fotografia real tirada com câmera full-frame, e não um render:
+- LUZ: sol das 16h vindo da esquerda. A face do prédio voltada para a esquerda fica clara; a parte da direita e o fundo das varandas ficam em sombra de verdade, com detalhe. Sombras nítidas das lajes sobre o vidro e das árvores no asfalto e na calçada.
+- CÉU: azul natural, mais profundo no alto e clareando até quase branco perto do horizonte, como na segunda imagem. Nada de azul ciano saturado. Nuvens com bordas macias.
+- VIDRO: reflete principalmente o céu e as árvores; o interior aparece pouco, com a maior parte das luzes apagadas.
+- JARDINEIRAS DAS VARANDAS: menos plantas e todas diferentes entre si — algumas cheias, outras ralas, uma ou outra quase vazia. Folhagem pendente em verde escuro e verde-oliva, de comprimentos irregulares. Nenhuma planta repetida em série, nada verde-limão.
+- PAISAGISMO DO CHÃO: espécies variadas e alturas diferentes, terra e cobertura de casca aparecendo entre as plantas, nada clonado. As pedras com cara de pedra natural.
+- MATERIAIS: painéis das lajes com juntas visíveis e pequenas variações de tom, manchas leves de chuva; madeira do térreo castanha, com variação entre as réguas; asfalto com remendos e marcas de pneu.
+- CARRO E PESSOAS: iluminados pela mesma luz da cena, com sombra no chão; o carro com borrão de movimento natural.
+- COR E IMAGEM: saturação geral uns 25% menor, balanço de branco neutro, verdes naturais, nada amarelado. Nitidez natural de lente, sem contorno brilhante nas bordas, leve vinheta e grão fino de filme, como a terceira imagem. Sem HDR.
+```
+
+Se ainda vier "limpo demais": "Mantenha tudo e deixe a imagem mais crua, como foto sem tratamento: contraste mais suave nas sombras, céu mais claro, menos nitidez."
+
 ---
 
 ## 4. Ajustes (colar na mesma conversa, um por vez)
