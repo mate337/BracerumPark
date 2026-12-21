@@ -10,6 +10,11 @@ que são o que o cliente já aprovou. Muda a forma de fotografar.
 
 ## Como usar
 
+> **Desde 21/12 a regra "zero vermelho, laranja ou rosa" não vale para as imagens** (pedido do cliente: não faz
+> sentido nas fotos — flores, roupas e carros podem ter a cor que tiverem). Ela continua só no site. Ao usar um prompt
+> antigo, apague essa frase da linha REGRAS. Continua valendo: **nada amarelado ou alaranjado na luz**, e luz de
+> loja e de interior **branca e neutra**, nunca âmbar.
+
 1. Abra uma conversa nova no ChatGPT (Astra-6) para cada imagem, ou pelo menos uma para cada
    ambiente. Na mesma conversa, a imagem seguinte tende a copiar a anterior.
 2. Anexe a referência de arquitetura indicada no prompt (os arquivos `ref-*.jpg` desta pasta). Ela
@@ -753,6 +758,34 @@ REALISMO E COR: balanço de branco neutro de luz do dia, sem nenhum tom amarelad
 LUGAR: Villeta, Paraguai, planície totalmente plana. Nenhum morro, serra ou mar.
 REGRAS: zero vermelho, laranja ou rosa — nenhuma vitrine, roupa, sacola, letreiro ou placa de liquidação vermelha. Nenhum texto legível, nome de loja, logotipo ou marca d'água.
 ```
+
+**S1 v2 — A galeria com a sombra da árvore** (21/12). O S1 saiu com a galeria certa (pilares de pedra, forro de
+madeira, vitrines), mas o cliente achou a cor ruim e a ambientação fake. O amarelo de dentro das lojas incomodou
+muito — e a culpa era do próprio S1, que pedia vitrines "âmbar quentes" na hora azul. Nova versão: composição,
+ambientação e texturas da imagem do pergolado com hamaca (C3 aprovado: objeto desfocado em primeiro plano, copa
+de árvore fechando o alto, sol filtrado pelas folhas manchando o chão, materiais gastos de verdade); cor da imagem
+do C1-BMW (céu azul suave, fim de tarde, verdes naturais, luz quente só no horizonte). Lojas com **luz branca
+neutra**. Anexar: (1) a imagem do S1 que saiu (só a arquitetura), (2) a do pergolado e (3) a do C1-BMW. Antes do
+prompt: "a primeira imagem é só a arquitetura; a segunda é a composição, a ambientação e as texturas; a terceira é a cor".
+
+```text
+Crie uma única fotografia fotorrealista, formato vertical 4:5, no maior tamanho disponível. É uma foto editorial de arquitetura da galeria coberta do Bracerum Outlet Premium, no Bracerum Park, em Villeta, Paraguai, numa tarde de verão.
+
+IMAGENS ANEXADAS: (1) só a arquitetura: galeria coberta com forro de réguas de madeira escura, pilares revestidos de pedra calcária creme, vitrines altas de vidro com caixilho escuro, painéis de ripado de madeira, piso de travertino claro, floreiras elevadas de pedra com palmeiras e costela-de-adão. Mantenha essa arquitetura. (2) a composição, a ambientação e as texturas: um objeto desfocado em primeiro plano, copa de árvore fechando o alto, sol filtrado pelas folhas manchando o chão, materiais gastos de verdade, nada novo de loja. (3) a cor: céu azul suave, fim de tarde, verdes naturais, luz quente só junto ao horizonte.
+
+CENA: a câmera está sentada num banco da galeria, olhando ao longo dela. Primeiro plano, desfocado, no canto de baixo à esquerda: o braço de uma poltrona de madeira com uma almofada de linho e uma mesinha redonda de madeira com uma sacola de papel kraft e um copo de café. O forro de madeira e a fileira de pilares de pedra fogem em perspectiva para o fundo. À esquerda, as vitrines; à direita, entre os pilares, as floreiras, o jardim e o céu. Uma árvore grande do lado de fora (copa larga, folhas verdes médias) entra pelo alto à direita e passa por baixo da borda do forro. No fundo da galeria, uma única pessoa pequena caminha com uma sacola.
+
+LUZ: fim de tarde de verão, sol baixo vindo da direita, atravessando a copa da árvore e os vãos entre os pilares: manchas de sol recortadas pelas folhas no piso de travertino e na base dos pilares, faixas de sombra dos pilares. O forro fica em sombra com detalhe; spots do forro apagados.
+LUZ DAS LOJAS: branca e neutra, de dia, como uma loja de roupa iluminada com lâmpadas de 4000K, mais fraca que a luz de fora. Dentro das vitrines nada amarelo, nada âmbar, nada dourado: paredes brancas, roupas em cores naturais, madeira clara.
+
+ESTILO FOTOGRÁFICO: fotografia de arquitetura de revista de alto padrão, não render. Grão fino, leve vinheta, nitidez natural de lente, primeiro plano bem desfocado (f/4). Sem HDR, sem halo, sem aspecto de CGI.
+COR: como a terceira imagem: céu azul suave clareando no horizonte, verdes naturais, pedra creme, madeira escura castanha, balanço de branco neutro. Nenhum tom amarelado ou alaranjado no conjunto.
+TEXTURAS E IMPERFEIÇÕES: pedra dos pilares com relevo, juntas e manchas de chuva; travertino com poros, riscos e marcas de uso; madeira do forro com variação entre as réguas; algumas folhas secas no piso; a almofada amassada.
+LUGAR: Villeta, Paraguai, planície totalmente plana, sem morro nem mar.
+REGRAS: nenhum texto legível, nome de loja, logotipo ou marca d'água.
+```
+
+Se as lojas ainda vierem amarelas: "Mantenha tudo e corrija só a luz de dentro das lojas: branca e neutra, 4000K, mais fraca que a luz de fora, sem nenhum tom amarelo ou âmbar."
 
 **S2 — O pórtico de entrada, de baixo** (gramática da foto 5). Anexar `ref-S-outlet-entrada.jpg`.
 
